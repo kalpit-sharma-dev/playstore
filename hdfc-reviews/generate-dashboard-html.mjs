@@ -9,21 +9,17 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HDFC Bank App — Low-Star Review Intelligence</title>
+<title>HDFC Bank App — Android + iOS Low-Star Intelligence</title>
 <style>
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("data:font/woff2;base64,${fontDisplay}") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 200 800; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("data:font/woff2;base64,${fontBody}") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 200 800; font-style: normal; font-display: swap;
 }
 :root {
   --bg: #071018;
@@ -40,6 +36,12 @@ const html = `<!DOCTYPE html>
   --info: #5eb8ff;
   --one: #ff6b6b;
   --two: #f4b861;
+  --android: #3ddc84;
+  --android-dim: rgba(61, 220, 132, 0.14);
+  --android-border: rgba(61, 220, 132, 0.38);
+  --ios: #64b5f6;
+  --ios-dim: rgba(100, 181, 246, 0.14);
+  --ios-border: rgba(100, 181, 246, 0.4);
   --radius: 18px;
   --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
   --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -49,22 +51,16 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text);
+  font-size: 15px; line-height: 1.5; color: var(--text);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "ss01" on, "kern" on;
   background:
-    radial-gradient(1200px 600px at 8% -8%, rgba(62, 207, 191, 0.18), transparent 55%),
-    radial-gradient(900px 520px at 96% 0%, rgba(244, 184, 97, 0.14), transparent 50%),
+    radial-gradient(1100px 560px at 6% -10%, rgba(61, 220, 132, 0.12), transparent 55%),
+    radial-gradient(900px 520px at 96% 0%, rgba(100, 181, 246, 0.14), transparent 50%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg2) 42%, #08141c 100%);
   min-height: 100vh;
 }
 body::before {
-  content: "";
-  position: fixed; inset: 0; pointer-events: none; opacity: 0.28; z-index: 0;
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.22; z-index: 0;
   background-image:
     linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
@@ -73,13 +69,13 @@ body::before {
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; padding: 24px 20px 88px; }
+.wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 24px 20px 88px; }
 
 .topnav {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-  margin-bottom: 26px; padding: 10px 12px 10px 14px; border: 1px solid var(--stroke);
-  border-radius: 999px; background: rgba(12, 26, 36, 0.78); backdrop-filter: blur(14px);
-  position: sticky; top: 12px; z-index: 30;
+  margin-bottom: 18px; padding: 10px 12px 10px 14px; border: 1px solid var(--stroke);
+  border-radius: 999px; background: rgba(12, 26, 36, 0.82); backdrop-filter: blur(14px);
+  position: sticky; top: 12px; z-index: 40;
 }
 .brand-pill {
   display: flex; align-items: center; gap: 10px;
@@ -87,7 +83,7 @@ a:hover { text-decoration: underline; }
 }
 .brand-mark {
   width: 34px; height: 34px; border-radius: 11px;
-  background: linear-gradient(135deg, var(--accent), #ff7a59 48%, var(--accent2));
+  background: linear-gradient(135deg, var(--android), #f4b861 48%, var(--ios));
   display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #071018;
   font-family: var(--font-display);
 }
@@ -96,27 +92,45 @@ a:hover { text-decoration: underline; }
   color: var(--muted); font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 999px;
   text-decoration: none; transition: color .2s, background .2s, box-shadow .2s;
 }
-.nav-links a:hover, .nav-links a.active {
-  color: var(--text); background: rgba(255,255,255,0.07);
-}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.07); }
 .nav-links a.active { box-shadow: inset 0 0 0 1px rgba(62,207,191,0.35); color: var(--accent2); }
 
-.hero { margin: 10px 0 30px; animation: rise .7s ease both; }
+.platform-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin: 0 0 28px; padding: 8px 10px; border-radius: 16px;
+  background: rgba(8, 20, 28, 0.88); border: 1px solid var(--stroke);
+  position: sticky; top: 74px; z-index: 35; backdrop-filter: blur(14px);
+}
+.platform-bar .hint { color: var(--faint); font-size: 12px; font-weight: 600; margin: 0 6px 0 8px; }
+.plat-btn {
+  border: 1px solid var(--stroke); background: transparent; color: var(--muted);
+  border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: .2s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+.plat-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+.plat-btn.active[data-plat="all"] { color: #071018; background: var(--accent); border-color: var(--accent); }
+.plat-btn.active[data-plat="android"] { color: #071018; background: var(--android); border-color: var(--android); }
+.plat-btn.active[data-plat="ios"] { color: #071018; background: var(--ios); border-color: var(--ios); }
+.plat-count {
+  font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: rgba(0,0,0,0.18); font-variant-numeric: tabular-nums;
+}
+.plat-btn.active .plat-count { background: rgba(0,0,0,0.22); color: inherit; }
+
+.hero { margin: 6px 0 22px; animation: rise .7s ease both; scroll-margin-top: 150px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--accent2); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-  font-family: var(--font-body);
 }
 .hero h1 {
   font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em;
-  font-size: clamp(2.05rem, 4.8vw, 3.35rem); line-height: 1.08; margin: 14px 0 16px; max-width: 18ch;
+  font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.08; margin: 14px 0 14px; max-width: 22ch;
 }
 .hero h1 span {
-  color: var(--accent);
-  background: linear-gradient(120deg, var(--accent), #ff8f6b);
+  background: linear-gradient(120deg, var(--android), var(--accent), var(--ios));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-lead { color: var(--muted); font-size: 1.04rem; max-width: 68ch; line-height: 1.6; margin: 0 0 18px; }
+.hero-lead { color: var(--muted); font-size: 1.02rem; max-width: 70ch; line-height: 1.6; margin: 0 0 16px; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
@@ -125,13 +139,101 @@ a:hover { text-decoration: underline; }
 }
 .chip strong { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.section { margin: 44px 0; scroll-margin-top: 84px; }
+.lane-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 28px;
+}
+@media (max-width: 900px) { .lane-grid { grid-template-columns: 1fr; } }
+
+.lane {
+  position: relative; overflow: hidden;
+  border-radius: 22px; padding: 20px 20px 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--stroke);
+  animation: rise .65s ease both;
+}
+.lane.android {
+  background:
+    linear-gradient(160deg, rgba(61,220,132,0.12), transparent 42%),
+    var(--surface);
+  box-shadow: 0 0 0 1px var(--android-border), 0 18px 40px rgba(0,0,0,0.18);
+}
+.lane.ios {
+  background:
+    linear-gradient(160deg, rgba(100,181,246,0.14), transparent 42%),
+    var(--surface);
+  box-shadow: 0 0 0 1px var(--ios-border), 0 18px 40px rgba(0,0,0,0.18);
+}
+.lane::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+}
+.lane.android::before { background: linear-gradient(180deg, var(--android), #1faa59); }
+.lane.ios::before { background: linear-gradient(180deg, var(--ios), #2f7ec7); }
+.lane-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;
+}
+.lane-title {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em;
+}
+.lane-icon {
+  width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+  font-size: 15px; font-weight: 800; font-family: var(--font-display);
+}
+.lane.android .lane-icon { background: var(--android-dim); color: var(--android); }
+.lane.ios .lane-icon { background: var(--ios-dim); color: var(--ios); }
+.lane-kicker { color: var(--faint); font-size: 12px; font-weight: 600; }
+.lane-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.lane-metric {
+  padding: 12px; border-radius: 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--stroke);
+}
+.lane-metric .lm-label { color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.lane-metric .lm-value {
+  font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em;
+  margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.lane.android .lane-metric .lm-value { color: var(--android); }
+.lane.ios .lane-metric .lm-value { color: var(--ios); }
+.lane-metric .lm-sub { color: var(--muted); font-size: 11px; margin-top: 6px; }
+.lane-themes { display: flex; flex-direction: column; gap: 8px; }
+.mini-bar { display: grid; grid-template-columns: 1fr 48px; gap: 8px; align-items: center; }
+.mini-bar .name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-bar .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; grid-column: 1 / -1; }
+.mini-bar .fill { height: 100%; border-radius: 999px; width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.lane.android .mini-bar .fill { background: linear-gradient(90deg, #1faa59, var(--android)); }
+.lane.ios .mini-bar .fill { background: linear-gradient(90deg, #2f7ec7, var(--ios)); }
+.mini-bar .val { font-size: 11px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.lane-foot { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lane-link {
+  font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--stroke); color: var(--text); text-decoration: none;
+}
+.lane.android .lane-link:hover { border-color: var(--android); color: var(--android); text-decoration: none; }
+.lane.ios .lane-link:hover { border-color: var(--ios); color: var(--ios); text-decoration: none; }
+
+.section { margin: 44px 0; scroll-margin-top: 150px; }
+.section[data-platform] { transition: opacity .25s ease; }
+body.view-android .section[data-platform="ios"],
+body.view-ios .section[data-platform="android"] { display: none; }
+body.view-android #compare,
+body.view-ios #compare { display: none; }
+body.view-android .lane-grid .lane.ios,
+body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); transform: scale(0.985); }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .section-head h2 {
-  font-family: var(--font-display); font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 1.9rem);
   letter-spacing: -0.03em; margin: 0; font-weight: 700;
 }
 .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+
+.platform-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px;
+}
+.platform-tag.android { color: var(--android); background: var(--android-dim); border: 1px solid var(--android-border); }
+.platform-tag.ios { color: var(--ios); background: var(--ios-dim); border: 1px solid var(--ios-border); }
+.platform-tag.shared { color: var(--accent); background: rgba(244,184,97,0.12); border: 1px solid rgba(244,184,97,0.35); }
+
 .grid { display: grid; gap: 14px; }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -140,10 +242,12 @@ a:hover { text-decoration: underline; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .topnav { border-radius: 20px; }
+  .lane-metrics { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
   .grid-4 { grid-template-columns: 1fr; }
   .hero h1 { max-width: none; }
+  .lane-metrics { grid-template-columns: 1fr; }
 }
 
 .stat {
@@ -152,24 +256,24 @@ a:hover { text-decoration: underline; }
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .stat:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(62,207,191,0.28); }
-.stat::after {
-  content: ""; position: absolute; right: -24px; top: -24px; width: 100px; height: 100px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(62,207,191,0.16), transparent 70%);
-}
 .stat .label { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
 .stat .value {
-  font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; letter-spacing: -0.04em;
+  font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; letter-spacing: -0.04em;
   margin-top: 8px; font-variant-numeric: tabular-nums; line-height: 1;
 }
 .stat .sub { color: var(--faint); font-size: 12px; margin-top: 8px; line-height: 1.35; }
 .stat.accent .value { color: var(--accent); }
 .stat.teal .value { color: var(--accent2); }
 .stat.danger .value { color: var(--danger); }
+.stat.android .value { color: var(--android); }
+.stat.ios .value { color: var(--ios); }
 
 .panel {
   background: var(--surface); border-radius: var(--radius);
   box-shadow: 0 0 0 1px var(--stroke); padding: 18px;
 }
+.panel.android-panel { box-shadow: 0 0 0 1px var(--android-border); }
+.panel.ios-panel { box-shadow: 0 0 0 1px var(--ios-border); }
 .panel h3 {
   font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 12px;
   letter-spacing: -0.02em; font-weight: 700;
@@ -181,20 +285,13 @@ a:hover { text-decoration: underline; }
   padding: 16px; border-radius: 16px;
   background: linear-gradient(165deg, #163246 0%, #122230 70%);
   border: 1px solid var(--stroke); height: 100%;
-  transition: border-color .2s ease, transform .2s ease;
 }
-.insight:hover { border-color: rgba(62,207,191,0.35); transform: translateY(-1px); }
-.insight .n {
-  font-family: var(--font-display); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-}
-.insight h4 {
-  margin: 8px 0; font-size: 1.02rem; letter-spacing: -0.02em;
-  font-family: var(--font-display); font-weight: 700; line-height: 1.25;
-}
+.insight .n { font-family: var(--font-display); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.insight h4 { margin: 8px 0; font-size: 1.02rem; letter-spacing: -0.02em; font-family: var(--font-display); font-weight: 700; }
 .insight p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
 
 .bars { display: flex; flex-direction: column; gap: 10px; }
-.bar-row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 56px; gap: 10px; align-items: center; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 240px) 1fr 56px; gap: 10px; align-items: center; }
 .bar-label { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
 .bar-fill {
@@ -204,12 +301,115 @@ a:hover { text-decoration: underline; }
 }
 .bar-fill.one { background: linear-gradient(90deg, #ff8a8a, var(--one)); }
 .bar-fill.two { background: linear-gradient(90deg, #ffd089, var(--two)); }
+.bar-fill.android { background: linear-gradient(90deg, #1faa59, var(--android)); }
+.bar-fill.ios { background: linear-gradient(90deg, #2f7ec7, var(--ios)); }
 .bar-val { font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
 .week-chart {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(28px, 1fr);
   gap: 6px; align-items: end; min-height: 180px; padding-top: 8px;
   overflow-x: auto; padding-bottom: 4px;
 }
+.week-col { display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: end; }
+.week-stack { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; min-height: 120px; justify-content: end; }
+.week-seg { width: 100%; border-radius: 6px 6px 4px 4px; transition: height .8s ease; }
+.week-seg.one { background: var(--one); }
+.week-seg.two { background: var(--two); }
+.week-label { font-size: 10px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.compare {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+  padding: 14px; border-radius: 14px; background: rgba(0,0,0,0.18); border: 1px solid var(--stroke);
+}
+.compare .side h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.compare .side .num {
+  font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.compare .vs { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: 0.08em; }
+
+.compare-theme {
+  display: grid; grid-template-columns: minmax(140px, 1.1fr) 1fr 1fr; gap: 10px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.compare-theme:last-child { border-bottom: 0; }
+.compare-theme .theme-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.compare-theme .side-bar { display: grid; grid-template-columns: 1fr 42px; gap: 8px; align-items: center; }
+.compare-theme .side-bar .track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.compare-theme .side-bar .fill { height: 100%; border-radius: 999px; }
+.compare-theme .side-bar .n { font-size: 11px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.compare-head {
+  display: grid; grid-template-columns: minmax(140px, 1.1fr) 1fr 1fr; gap: 10px;
+  margin-bottom: 6px; color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn {
+  border: 1px solid var(--stroke); background: rgba(255,255,255,0.03); color: var(--muted);
+  border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.chip-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.chip-btn.active { color: #071018; background: var(--accent2); border-color: var(--accent2); }
+
+.issue {
+  border-radius: var(--radius); background: var(--surface);
+  box-shadow: 0 0 0 1px var(--stroke); overflow: hidden; margin-bottom: 12px;
+}
+.issue-head {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px 18px;
+  cursor: pointer; align-items: start; user-select: none;
+}
+.issue-head:hover { background: rgba(255,255,255,0.025); }
+.issue-title { font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 6px; letter-spacing: -0.02em; font-weight: 700; }
+.issue-summary { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.issue-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; letter-spacing: 0.03em;
+  border: 1px solid var(--stroke);
+}
+.badge.P0 { color: #ffd0d0; background: rgba(255,107,107,0.12); border-color: rgba(255,107,107,0.35); }
+.badge.P1 { color: #ffe4b8; background: rgba(244,184,97,0.12); border-color: rgba(244,184,97,0.35); }
+.badge.P2 { color: #cfefff; background: rgba(94,184,255,0.12); border-color: rgba(94,184,255,0.35); }
+.badge.neutral { color: var(--muted); }
+.badge.android { color: var(--android); background: var(--android-dim); border-color: var(--android-border); }
+.badge.ios { color: var(--ios); background: var(--ios-dim); border-color: var(--ios-border); }
+.issue-stats { text-align: right; min-width: 110px; }
+.issue-stats .big {
+  font-family: var(--font-display); font-size: 1.85rem; font-weight: 700;
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+}
+.issue-body { display: none; border-top: 1px solid var(--stroke); padding: 0 18px 18px; }
+.issue.open .issue-body { display: block; animation: rise .35s ease both; }
+.sev-bar { height: 3px; width: 100%; background: rgba(255,255,255,0.05); }
+.sev-bar > i { display: block; height: 100%; }
+.sev-bar.P0 > i { width: 100%; background: var(--danger); }
+.sev-bar.P1 > i { width: 70%; background: var(--accent); }
+.sev-bar.P2 > i { width: 40%; background: var(--info); }
+.chev { transition: transform .25s ease; color: var(--muted); font-size: 18px; line-height: 1; }
+.issue.open .chev { transform: rotate(180deg); }
+
+.review { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.review:last-child { border-bottom: 0; }
+.review-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.star {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.star svg { width: 11px; height: 11px; flex: none; }
+.star.s1 { background: rgba(255,107,107,0.18); color: #ffb4b4; }
+.star.s2 { background: rgba(244,184,97,0.18); color: #ffd9a0; }
+.review-text { margin: 0; line-height: 1.55; font-size: 0.94rem; color: var(--text); }
+.review-text mark { background: rgba(244,184,97,0.28); color: var(--text); border-radius: 3px; padding: 0 2px; }
+.show-more, .btn {
+  margin-top: 12px; background: transparent; border: 1px solid var(--stroke); color: var(--text);
+  border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.show-more:hover, .btn:hover { border-color: var(--accent2); color: var(--accent2); }
+
 .playbook-grid { display: grid; gap: 12px; }
 .playbook-card {
   background: var(--surface); border-radius: var(--radius);
@@ -236,97 +436,6 @@ a:hover { text-decoration: underline; }
   color: var(--muted); font-size: 0.9rem; line-height: 1.45;
 }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent2); }
-.week-col { display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: end; }
-.week-stack { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; min-height: 120px; justify-content: end; }
-.week-seg { width: 100%; border-radius: 6px 6px 4px 4px; transition: height .8s ease; }
-.week-seg.one { background: var(--one); }
-.week-seg.two { background: var(--two); }
-.week-label { font-size: 10px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.dot { width: 8px; height: 8px; border-radius: 50%; }
-
-.compare {
-  display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
-  padding: 14px; border-radius: 14px; background: rgba(0,0,0,0.18); border: 1px solid var(--stroke);
-}
-.compare .side h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
-.compare .side .num {
-  font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.compare .vs {
-  font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--faint);
-  letter-spacing: 0.08em;
-}
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip-btn {
-  border: 1px solid var(--stroke); background: rgba(255,255,255,0.03); color: var(--muted);
-  border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-  transition: .2s ease;
-}
-.chip-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-.chip-btn.active { color: #071018; background: var(--accent2); border-color: var(--accent2); }
-
-.issue {
-  border-radius: var(--radius); background: var(--surface);
-  box-shadow: 0 0 0 1px var(--stroke); overflow: hidden; margin-bottom: 12px;
-}
-.issue-head {
-  display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px 18px;
-  cursor: pointer; align-items: start; user-select: none;
-}
-.issue-head:hover { background: rgba(255,255,255,0.025); }
-.issue-title {
-  font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 6px;
-  letter-spacing: -0.02em; font-weight: 700;
-}
-.issue-summary { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-.issue-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.badge {
-  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; letter-spacing: 0.03em;
-  border: 1px solid var(--stroke); font-family: var(--font-body);
-}
-.badge.P0 { color: #ffd0d0; background: rgba(255,107,107,0.12); border-color: rgba(255,107,107,0.35); }
-.badge.P1 { color: #ffe4b8; background: rgba(244,184,97,0.12); border-color: rgba(244,184,97,0.35); }
-.badge.P2 { color: #cfefff; background: rgba(94,184,255,0.12); border-color: rgba(94,184,255,0.35); }
-.badge.neutral { color: var(--muted); }
-.issue-stats { text-align: right; min-width: 110px; }
-.issue-stats .big {
-  font-family: var(--font-display); font-size: 1.85rem; font-weight: 700;
-  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
-}
-.issue-body { display: none; border-top: 1px solid var(--stroke); padding: 0 18px 18px; }
-.issue.open .issue-body { display: block; animation: rise .35s ease both; }
-.sev-bar { height: 3px; width: 100%; background: rgba(255,255,255,0.05); }
-.sev-bar > i { display: block; height: 100%; }
-.sev-bar.P0 > i { width: 100%; background: var(--danger); }
-.sev-bar.P1 > i { width: 70%; background: var(--accent); }
-.sev-bar.P2 > i { width: 40%; background: var(--info); }
-.chev { transition: transform .25s ease; color: var(--muted); font-size: 18px; line-height: 1; }
-.issue.open .chev { transform: rotate(180deg); }
-
-.review { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.review:last-child { border-bottom: 0; }
-.review-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
-.star {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-  font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
-}
-.star svg { width: 11px; height: 11px; flex: none; }
-.star.s1 { background: rgba(255,107,107,0.18); color: #ffb4b4; }
-.star.s2 { background: rgba(244,184,97,0.18); color: #ffd9a0; }
-.review-text { margin: 0; line-height: 1.55; font-size: 0.94rem; color: var(--text); }
-.review-text mark {
-  background: rgba(244,184,97,0.28); color: var(--text); border-radius: 3px; padding: 0 2px;
-}
-.show-more, .btn {
-  margin-top: 12px; background: transparent; border: 1px solid var(--stroke); color: var(--text);
-  border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer;
-}
-.show-more:hover, .btn:hover { border-color: var(--accent2); color: var(--accent2); }
 
 .fix {
   padding: 16px; border-radius: 16px; background: var(--surface);
@@ -339,13 +448,12 @@ a:hover { text-decoration: underline; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
 input[type="search"], select {
   background: var(--bg); border: 1px solid var(--stroke); color: var(--text);
-  border-radius: 12px; padding: 10px 12px; font: inherit; min-width: 160px;
+  border-radius: 12px; padding: 10px 12px; font: inherit; min-width: 140px;
 }
-input[type="search"] { flex: 1; min-width: 220px; }
+input[type="search"] { flex: 1; min-width: 200px; }
 input[type="search"]:focus, select:focus {
   outline: 2px solid rgba(62,207,191,0.35); border-color: var(--accent2);
 }
-
 .table-wrap { overflow: auto; max-height: 560px; border-radius: 14px; border: 1px solid var(--stroke); }
 table.reviews { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.reviews th {
@@ -355,8 +463,7 @@ table.reviews th {
 }
 table.reviews td { padding: 10px; border-top: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
 table.reviews tr:hover td { background: rgba(255,255,255,0.025); }
-td.text-cell { max-width: 520px; line-height: 1.45; }
-
+td.text-cell { max-width: 480px; line-height: 1.45; }
 .words { display: flex; flex-wrap: wrap; gap: 8px; }
 .word {
   padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.04);
@@ -375,101 +482,109 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
   opacity: 0; transform: translateY(8px); transition: .25s ease; pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
-
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media print {
   body { background: white; color: #111; }
-  .topnav, .show-more, .btn, .toast { display: none !important; }
-  .panel, .stat, .issue, .fix, .insight { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  .topnav, .platform-bar, .show-more, .btn, .toast { display: none !important; }
 }
 </style>
 </head>
-<body>
+<body class="view-all">
 <div class="wrap">
   <nav class="topnav">
     <div class="brand-pill"><div class="brand-mark">HB</div> HDFC Review Intelligence</div>
     <div class="nav-links" id="navLinks">
       <a href="#overview" data-nav="overview">Overview</a>
-      <a href="#insights" data-nav="insights">Insights</a>
-      <a href="#trends" data-nav="trends">Trends</a>
-      <a href="#issues" data-nav="issues">All issues</a>
-      <a href="#platforms" data-nav="platforms">iOS + Console</a>
+      <a href="#android" data-nav="android">Android</a>
+      <a href="#ios" data-nav="ios">iOS</a>
+      <a href="#compare" data-nav="compare">Compare</a>
       <a href="#playbook" data-nav="playbook">Fix playbook</a>
-      <a href="#fix" data-nav="fix">Fix plan</a>
       <a href="#explorer" data-nav="explorer">Explorer</a>
     </div>
   </nav>
 
+  <div class="platform-bar" id="platformBar">
+    <span class="hint">Focus</span>
+    <button type="button" class="plat-btn active" data-plat="all">Both platforms</button>
+    <button type="button" class="plat-btn" data-plat="android">Android <span class="plat-count" id="androidCountBtn">0</span></button>
+    <button type="button" class="plat-btn" data-plat="ios">iOS <span class="plat-count" id="iosCountBtn">0</span></button>
+  </div>
+
   <header class="hero" id="overview">
-    <div class="eyebrow" id="eyebrow">Play Store · India · Low-star intelligence</div>
+    <div class="eyebrow">Android Play · iOS App Store · Last 200 days</div>
     <h1>Low-star voice of the customer for <span>HDFC Bank App</span></h1>
     <p class="hero-lead" id="heroLead"></p>
     <div class="meta-row" id="metaChips"></div>
   </header>
 
-  <section class="grid grid-4" id="kpiRow"></section>
+  <div class="lane-grid" id="platformLanes"></div>
 
-  <section class="section" id="insights">
+  <section class="section" id="compare">
     <div class="section-head">
       <div>
-        <h2>Strategic insights</h2>
-        <p>What the combined 1-star + 2-star corpus is really saying — beyond raw counts.</p>
+        <div class="platform-tag shared">Cross-platform</div>
+        <h2>Android vs iOS compare</h2>
+        <p>Same window, side-by-side theme pressure — use this to prioritize shared reliability work.</p>
       </div>
     </div>
-    <div class="grid grid-3" id="insightGrid"></div>
+    <div class="grid grid-3" id="compareKpis" style="margin-bottom:14px"></div>
+    <div class="panel">
+      <div class="compare-head">
+        <div>Theme</div>
+        <div style="color:var(--android)">Android</div>
+        <div style="color:var(--ios)">iOS</div>
+      </div>
+      <div id="compareThemes"></div>
+    </div>
+    <div class="grid grid-3" id="insightGrid" style="margin-top:14px"></div>
   </section>
 
-  <section class="section" id="trends">
+  <section class="section" id="android" data-platform="android">
     <div class="section-head">
       <div>
-        <h2>Volume &amp; theme trends</h2>
-        <p>Weekly mix of ratings, theme share, 1-star vs 2-star comparison, and lexical hotspots.</p>
+        <div class="platform-tag android">Android · Google Play</div>
+        <h2>Android deep dive</h2>
+        <p>Full public 1★ + 2★ comment set for <code style="color:var(--android)">com.hdfcbank.android.now</code> — themes, weekly volume, and issue detail.</p>
       </div>
     </div>
-    <div class="panel" style="margin-bottom:14px" id="ratingCompare"></div>
+    <div class="grid grid-4" id="androidKpis" style="margin-bottom:14px"></div>
+    <div class="panel android-panel" style="margin-bottom:14px" id="androidRatingCompare"></div>
     <div class="grid grid-2">
-      <div class="panel">
-        <h3>Weekly 1-star + 2-star volume</h3>
+      <div class="panel android-panel">
+        <h3>Weekly 1★ + 2★ volume (Android)</h3>
         <div class="week-chart" id="weekChart"></div>
         <div class="legend">
           <span><i class="dot" style="background:var(--one)"></i> 1-star</span>
           <span><i class="dot" style="background:var(--two)"></i> 2-star</span>
         </div>
       </div>
-      <div class="panel">
-        <h3>Primary theme share</h3>
+      <div class="panel android-panel">
+        <h3>Primary theme share (Android)</h3>
         <div class="bars" id="themeBars"></div>
       </div>
     </div>
     <div class="grid grid-2" style="margin-top:14px">
-      <div class="panel">
-        <h3>Top terms in comments</h3>
+      <div class="panel android-panel">
+        <h3>Top terms in Android comments</h3>
         <div class="words" id="wordCloud"></div>
       </div>
-      <div class="panel">
+      <div class="panel android-panel">
         <h3>Comment length &amp; app versions</h3>
         <div id="auxStats"></div>
       </div>
     </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>Theme mix: 1-star vs 2-star (multi-tag mentions)</h3>
-      <div class="bars" id="vsThemeBars"></div>
+    <div class="panel android-panel" style="margin-top:14px">
+      <h3>Developer replies &amp; Play Console</h3>
+      <div id="androidEnrich"></div>
+      <div id="playConsoleStatus" style="margin-top:12px"></div>
     </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>Fix-relevant signal lexicon</h3>
-      <p class="faint" style="margin:0 0 10px">Keyword hits across the full corpus — use these to write monitors and acceptance checks.</p>
-      <div class="bars" id="signalBars"></div>
-    </div>
-  </section>
-
-  <section class="section" id="issues">
-    <div class="section-head">
+    <div class="section-head" style="margin-top:28px">
       <div>
-        <h2>All issues in detail</h2>
-        <p>Every primary-tagged review, grouped by issue. Expand a theme to read comments in full.</p>
+        <h2 style="font-size:1.45rem">Android issues in detail</h2>
+        <p>Every primary-tagged Android review, grouped by issue.</p>
       </div>
       <div class="toolbar" style="margin:0">
         <div class="chips" id="severityChips"></div>
@@ -480,31 +595,29 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
     <div id="issueList"></div>
   </section>
 
-  <section class="section" id="platforms">
+  <section class="section" id="ios" data-platform="ios">
     <div class="section-head">
       <div>
-        <h2>iOS App Store + Play Console</h2>
-        <p>Cross-platform parity for the same 200-day window, plus what a true Play Console export would unlock.</p>
+        <div class="platform-tag ios">iOS · App Store</div>
+        <h2>iOS deep dive</h2>
+        <p>Public Customer Reviews API sample for App Store id <code style="color:var(--ios)">6504402552</code> — same 200-day 1★/2★ filter.</p>
       </div>
     </div>
-    <div class="grid grid-2" id="platformKpis"></div>
-    <div class="grid grid-2" style="margin-top:14px">
-      <div class="panel">
-        <h3>iOS low-star themes (public API)</h3>
+    <div class="grid grid-4" id="iosKpis" style="margin-bottom:14px"></div>
+    <div class="grid grid-2">
+      <div class="panel ios-panel">
+        <h3>Primary theme share (iOS)</h3>
         <div class="bars" id="iosThemeBars"></div>
         <div class="faint" id="iosApiNote" style="margin-top:10px"></div>
       </div>
-      <div class="panel">
-        <h3>Android public enrichment</h3>
-        <div id="androidEnrich"></div>
+      <div class="panel ios-panel">
+        <h3>Top terms &amp; versions (iOS)</h3>
+        <div class="words" id="iosWordCloud" style="margin-bottom:14px"></div>
+        <div class="bars" id="iosVersionBars"></div>
       </div>
     </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>Play Console status</h3>
-      <div id="playConsoleStatus"></div>
-    </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>iOS customer evidence (sample)</h3>
+    <div class="panel ios-panel" style="margin-top:14px">
+      <h3>iOS customer evidence</h3>
       <div id="iosSamples"></div>
     </div>
   </section>
@@ -512,18 +625,16 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
   <section class="section" id="playbook">
     <div class="section-head">
       <div>
+        <div class="platform-tag shared">Shared fix backlog</div>
         <h2>Fix playbook</h2>
-        <p>Everything needed to fix each major issue: root causes, verification steps, done-when criteria, telemetry, and customer evidence.</p>
+        <p>Root causes, verification, done-when, telemetry, and evidence — primarily sized from Android volume, validated against iOS themes.</p>
       </div>
     </div>
     <div class="playbook-grid" id="playbookList"></div>
-  </section>
-
-  <section class="section" id="fix">
-    <div class="section-head">
+    <div class="section-head" style="margin-top:28px">
       <div>
-        <h2>Fix plan backlog</h2>
-        <p>Assignable actions mapped from customer themes — start with P0 reliability.</p>
+        <h2 style="font-size:1.45rem">Fix plan backlog</h2>
+        <p>Assignable actions — start with P0 reliability.</p>
       </div>
     </div>
     <div id="fixList"></div>
@@ -532,12 +643,17 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
   <section class="section" id="explorer">
     <div class="section-head">
       <div>
-        <h2>Full comment explorer</h2>
-        <p>Search and filter every 1-star and 2-star comment in the 60-day window. Press <kbd>/</kbd> to focus search.</p>
+        <h2>Comment explorer</h2>
+        <p>Search Android and iOS 1★/2★ comments. Filter by platform. Press <kbd>/</kbd> to focus search.</p>
       </div>
     </div>
     <div class="toolbar">
       <input type="search" id="q" placeholder="Search comments, users, versions…" autocomplete="off" />
+      <select id="platformFilter">
+        <option value="all">Both platforms</option>
+        <option value="android">Android only</option>
+        <option value="ios">iOS only</option>
+      </select>
       <select id="scoreFilter">
         <option value="all">All ratings</option>
         <option value="1">1-star only</option>
@@ -557,6 +673,7 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       <table class="reviews">
         <thead>
           <tr>
+            <th>Platform</th>
             <th>Date</th>
             <th>Rating</th>
             <th>Theme</th>
@@ -579,7 +696,13 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
 <script>
 const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
 const m = DATA.meta;
+const x = DATA.crossPlatform || {};
+const androidReviews = DATA.reviews.filter(r => r.platform === 'android');
+const iosReviews = DATA.reviews.filter(r => r.platform === 'ios');
 const STAR = (n) => \`<span class="star s\${n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.7.9-4.8 4.6 1.2 6.6L12 17.8 6 20.7l1.2-6.6L2.4 9.5l6.7-.9L12 2.5z"/></svg>\${n}</span>\`;
+const PLAT = (p) => p === 'ios'
+  ? '<span class="badge ios">iOS</span>'
+  : '<span class="badge android">Android</span>';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -589,56 +712,137 @@ function toast(msg) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
-function formatKpi(target) {
-  const isPct = String(target).includes('%');
-  const num = parseFloat(String(target).replace(/[,%]/g, ''));
-  if (!isFinite(num)) return String(target);
-  return isPct ? num.toFixed(1) + '%' : Math.round(num).toLocaleString();
+function shortTheme(name) {
+  return String(name || '').replace(' / ', ' · ').replace(' failures', '').replace('App ', '');
 }
 
-document.getElementById('eyebrow').textContent =
-  \`Play Store · India · Last \${m.days || 200} days\`;
+document.getElementById('androidCountBtn').textContent = (m.androidTotal || androidReviews.length).toLocaleString();
+document.getElementById('iosCountBtn').textContent = (m.iosTotal || iosReviews.length).toLocaleString();
+
 document.getElementById('heroLead').innerHTML =
-  \`Public Google Play comments for <a href="\${m.playUrl}" target="_blank" rel="noopener">\${esc(m.appName)}</a>
-  (<code style="font-size:0.9em;color:var(--accent2)">\${esc(m.appId)}</code>). Combined <strong>\${m.total.toLocaleString()}</strong> low-star reviews with text —
-  <strong>\${m.byScore[1].toLocaleString()}</strong> at 1-star and <strong>\${m.byScore[2].toLocaleString()}</strong> at 2-star —
-  over <strong>\${m.days || 200} days</strong>, used to prioritize reliability and journey fixes.\`;
+  \`Separated views for <strong style="color:var(--android)">Android Play</strong> (\${(m.androidTotal||0).toLocaleString()} low-star comments)
+  and <strong style="color:var(--ios)">iOS App Store</strong> (\${(m.iosTotal||0).toLocaleString()} low-star comments)
+  over <strong>\${m.days || 200} days</strong>. Use the focus control above to switch platforms — nothing is mixed into one pile.\`;
 
 document.getElementById('metaChips').innerHTML = [
   ['Window', m.windowLabel],
   ['Fetched', m.fetchedLabel],
-  ['Store score', Number(m.appScore).toFixed(2)],
-  ['App version', m.appVersion || '—'],
-  ['Ratings in store', Number(m.appRatings||0).toLocaleString()],
+  ['Android package', m.appId],
+  ['iOS app id', m.iosAppId],
 ].map(([k,v]) => \`<span class="chip">\${esc(k)}: <strong>\${esc(v)}</strong></span>\`).join('');
 
-const loginPct = DATA.issueDetails.find(i=>i.id==='login_auth')?.pctPrimary || 0;
-const crashPct = DATA.issueDetails.find(i=>i.id==='crash_stability')?.pctPrimary || 0;
-document.getElementById('kpiRow').innerHTML = [
-  { value: m.total, label: 'Low-star comments', sub: '1-star + 2-star with text', cls: 'teal', raw: m.total },
-  { value: m.slowPct, label: 'Mention slow / loading', sub: 'Strongest lexical signal', cls: 'danger', raw: m.slowPct, pct: true },
-  { value: loginPct, label: 'Primary: login / auth', sub: 'Cannot enter the product', cls: 'accent', raw: loginPct, pct: true },
-  { value: crashPct, label: "Primary: crash / won't open", sub: 'Blocks all journeys', cls: 'accent', raw: crashPct, pct: true },
-].map((s) => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value">\${esc(formatKpi(s.pct ? (s.raw + '%') : s.raw))}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
+/* Dual platform lanes */
+(function(){
+  const aThemes = (x.android?.themes || DATA.combined.primaryCounts || []).filter(t => t.id !== 'other').slice(0, 5);
+  const iThemes = (DATA.iosThemes || []).filter(t => t.id !== 'other').slice(0, 5);
+  const aMax = Math.max(...aThemes.map(t => t.count), 1);
+  const iMax = Math.max(...iThemes.map(t => t.count), 1);
+  const a1 = m.androidByScore?.[1] ?? m.byScore?.[1] ?? 0;
+  const a2 = m.androidByScore?.[2] ?? m.byScore?.[2] ?? 0;
+  const i1 = m.iosByScore?.[1] ?? 0;
+  const i2 = m.iosByScore?.[2] ?? 0;
+  document.getElementById('platformLanes').innerHTML = \`
+    <article class="lane android">
+      <div class="lane-head">
+        <div class="lane-title"><span class="lane-icon">A</span> Android · Play Store</div>
+        <div class="lane-kicker">Public feed</div>
+      </div>
+      <div class="lane-metrics">
+        <div class="lane-metric"><div class="lm-label">Low-star</div><div class="lm-value">\${(m.androidTotal||0).toLocaleString()}</div><div class="lm-sub">with comments</div></div>
+        <div class="lane-metric"><div class="lm-label">1-star</div><div class="lm-value">\${Number(a1).toLocaleString()}</div><div class="lm-sub">\${((100*a1)/(m.androidTotal||1)).toFixed(0)}% of set</div></div>
+        <div class="lane-metric"><div class="lm-label">2-star</div><div class="lm-value">\${Number(a2).toLocaleString()}</div><div class="lm-sub">Score \${Number(m.appScore||0).toFixed(2)}</div></div>
+      </div>
+      <div class="lane-themes">
+        \${aThemes.map(t => \`
+          <div class="mini-bar">
+            <div class="name">\${esc(shortTheme(t.name))}</div>
+            <div class="val">\${t.count}</div>
+            <div class="track"><div class="fill" data-w="\${(100*t.count/aMax).toFixed(1)}%"></div></div>
+          </div>\`).join('')}
+      </div>
+      <div class="lane-foot">
+        <a class="lane-link" href="#android">Open Android section →</a>
+        <span class="faint">v\${esc(m.appVersion || '—')} · replies ~\${x.android?.developerReplies?.withReplyPct ?? '—'}%</span>
+      </div>
+    </article>
+    <article class="lane ios">
+      <div class="lane-head">
+        <div class="lane-title"><span class="lane-icon"></span> iOS · App Store</div>
+        <div class="lane-kicker">Public API sample</div>
+      </div>
+      <div class="lane-metrics">
+        <div class="lane-metric"><div class="lm-label">Low-star</div><div class="lm-value">\${(m.iosTotal||0).toLocaleString()}</div><div class="lm-sub">1★/2★ filtered</div></div>
+        <div class="lane-metric"><div class="lm-label">1-star</div><div class="lm-value">\${Number(i1).toLocaleString()}</div><div class="lm-sub">\${((100*i1)/(m.iosTotal||1)).toFixed(0)}% of set</div></div>
+        <div class="lane-metric"><div class="lm-label">2-star</div><div class="lm-value">\${Number(i2).toLocaleString()}</div><div class="lm-sub">Score \${m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—'}</div></div>
+      </div>
+      <div class="lane-themes">
+        \${iThemes.map(t => \`
+          <div class="mini-bar">
+            <div class="name">\${esc(shortTheme(t.name))}</div>
+            <div class="val">\${t.count}</div>
+            <div class="track"><div class="fill" data-w="\${(100*t.count/iMax).toFixed(1)}%"></div></div>
+          </div>\`).join('')}
+      </div>
+      <div class="lane-foot">
+        <a class="lane-link" href="#ios">Open iOS section →</a>
+        <span class="faint">v\${esc(m.iosVersion || '—')} · API capped ~500</span>
+      </div>
+    </article>\`;
+  requestAnimationFrame(() => document.querySelectorAll('#platformLanes .fill').forEach(el => { el.style.width = el.dataset.w; }));
+})();
 
-document.getElementById('insightGrid').innerHTML = DATA.insights.map((ins, i) => \`
-  <div class="insight">
-    <div class="n">0\${i+1}</div>
-    <h4>\${esc(ins.title)}</h4>
-    <p>\${esc(ins.body)}</p>
-  </div>\`).join('');
+/* Platform focus switcher */
+(function(){
+  const bar = document.getElementById('platformBar');
+  function setPlat(plat, { syncExplorer = true, announce = true } = {}) {
+    document.body.classList.remove('view-all','view-android','view-ios');
+    document.body.classList.add('view-' + plat);
+    bar.querySelectorAll('.plat-btn').forEach(b => b.classList.toggle('active', b.dataset.plat === plat));
+    if (syncExplorer) {
+      const pf = document.getElementById('platformFilter');
+      if (pf) {
+        pf.value = plat === 'all' ? 'all' : plat;
+        explorerPage = 0;
+        if (typeof renderExplorer === 'function') renderExplorer();
+      }
+    }
+    if (announce) {
+      toast(plat === 'all' ? 'Showing both platforms' : 'Focused on ' + (plat === 'ios' ? 'iOS' : 'Android'));
+    }
+  }
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-plat]'); if (!btn) return;
+    setPlat(btn.dataset.plat);
+  });
+  document.getElementById('navLinks').addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-nav]'); if (!a) return;
+    const nav = a.dataset.nav;
+    if (nav === 'android') setPlat('android', { announce: false });
+    else if (nav === 'ios') setPlat('ios', { announce: false });
+    else if (nav === 'overview' || nav === 'compare') setPlat('all', { announce: false });
+  });
+  window.setPlatformFocus = setPlat;
+})();
 
-document.getElementById('ratingCompare').innerHTML = \`
+/* Android KPIs + enrich */
+document.getElementById('androidKpis').innerHTML = [
+  { label: 'Android low-star', value: (m.androidTotal||0).toLocaleString(), sub: '1★ + 2★ with text', cls: 'android' },
+  { label: 'Mention slow / loading', value: (m.slowPct||0) + '%', sub: 'Strongest lexical signal', cls: 'danger' },
+  { label: 'Primary: login / auth', value: (DATA.issueDetails.find(i=>i.id==='login_auth')?.pctPrimary||0) + '%', sub: 'Cannot enter the product', cls: 'accent' },
+  { label: "Primary: crash / won't open", value: (DATA.issueDetails.find(i=>i.id==='crash_stability')?.pctPrimary||0) + '%', sub: 'Blocks all journeys', cls: 'accent' },
+].map(s => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value" style="font-size:1.7rem">\${esc(s.value)}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
+
+document.getElementById('androidRatingCompare').innerHTML = \`
   <div class="compare">
     <div class="side">
-      <h4>1-star comments</h4>
-      <div class="num" style="color:var(--one)">\${Number(m.byScore[1]).toLocaleString()}</div>
-      <div class="faint">\${((100*m.byScore[1])/m.total).toFixed(1)}% of low-star set</div>
+      <h4>Android 1-star</h4>
+      <div class="num" style="color:var(--one)">\${Number(m.androidByScore?.[1]||m.byScore[1]).toLocaleString()}</div>
+      <div class="faint">Play Store public comments</div>
     </div>
     <div class="vs">VS</div>
     <div class="side" style="text-align:right">
-      <h4>2-star comments</h4>
-      <div class="num" style="color:var(--two)">\${Number(m.byScore[2]).toLocaleString()}</div>
+      <h4>Android 2-star</h4>
+      <div class="num" style="color:var(--two)">\${Number(m.androidByScore?.[2]||m.byScore[2]).toLocaleString()}</div>
       <div class="faint">Same failure stack, often more descriptive</div>
     </div>
   </div>\`;
@@ -653,7 +857,7 @@ document.getElementById('ratingCompare').innerHTML = \`
     const two = byWeek2[w.weekStart] || 0;
     const h1 = Math.max(4, Math.round((one / max) * 140));
     const h2 = Math.max(two ? 4 : 0, Math.round((two / max) * 140));
-    return \`<div class="week-col" title="\${w.weekStart}: \${one}×1-star, \${two}×2-star">
+    return \`<div class="week-col" title="\${w.weekStart}: \${one}×1★, \${two}×2★">
       <div class="week-stack">
         <div class="week-seg one" style="height:\${h1}px"></div>
         <div class="week-seg two" style="height:\${h2}px"></div>
@@ -668,14 +872,14 @@ document.getElementById('ratingCompare').innerHTML = \`
   const max = Math.max(...rows.map(r => r.count), 1);
   document.getElementById('themeBars').innerHTML = rows.map(r => \`
     <div class="bar-row">
-      <div class="bar-label" title="\${esc(r.name)}">\${esc(r.name.replace(' / ', ' · '))}</div>
-      <div class="bar-track"><div class="bar-fill" data-w="\${(100*r.count/max).toFixed(1)}%"></div></div>
+      <div class="bar-label" title="\${esc(r.name)}">\${esc(shortTheme(r.name))}</div>
+      <div class="bar-track"><div class="bar-fill android" data-w="\${(100*r.count/max).toFixed(1)}%"></div></div>
       <div class="bar-val">\${r.count}</div>
     </div>\`).join('');
   requestAnimationFrame(() => document.querySelectorAll('#themeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
 })();
 
-document.getElementById('wordCloud').innerHTML = DATA.words.slice(0, 36).map(w =>
+document.getElementById('wordCloud').innerHTML = (DATA.words||[]).slice(0, 36).map(w =>
   \`<span class="word"><b>\${esc(w.word)}</b> · \${w.count}</span>\`
 ).join('');
 
@@ -688,58 +892,140 @@ document.getElementById('wordCloud').innerHTML = DATA.words.slice(0, 36).map(w =
       \${[['Short (<80 chars)', lb.short],['Medium (80–249)', lb.medium],['Long (250+)', lb.long]].map(([label, n]) => \`
         <div class="bar-row">
           <div class="bar-label">\${label}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:\${(100*n/total).toFixed(1)}%"></div></div>
+          <div class="bar-track"><div class="bar-fill android" style="width:\${(100*n/total).toFixed(1)}%"></div></div>
           <div class="bar-val">\${n}</div>
         </div>\`).join('')}
     </div>
-    <div class="faint" style="margin-bottom:8px">Top reported app versions in low-star comments</div>
+    <div class="faint" style="margin-bottom:8px">Top reported Android app versions</div>
     <div class="bars">
       \${versions.map(v => \`
         <div class="bar-row">
           <div class="bar-label">\${esc(v.version)}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:\${(100*v.count/DATA.meta.total).toFixed(1)}%; background:linear-gradient(90deg,#5eb8ff,#3ecfbf)"></div></div>
+          <div class="bar-track"><div class="bar-fill android" style="width:\${(100*v.count/(m.androidTotal||1)).toFixed(1)}%"></div></div>
           <div class="bar-val">\${v.count}</div>
         </div>\`).join('')}
     </div>\`;
 })();
 
 (function(){
-  const rows = DATA.issueDetails.filter(i => i.id !== 'other').slice(0, 8);
-  const max = Math.max(...rows.map(r => Math.max(r.oneStar, r.twoStar)), 1);
-  document.getElementById('vsThemeBars').innerHTML = rows.map(r => \`
-    <div style="margin-bottom:10px">
-      <div class="bar-label" style="margin-bottom:4px">\${esc(r.name)}</div>
-      <div class="bar-row" style="grid-template-columns: 52px 1fr 40px">
-        <div class="faint">1-star</div>
-        <div class="bar-track"><div class="bar-fill one" data-w="\${(100*r.oneStar/max).toFixed(1)}%"></div></div>
-        <div class="bar-val">\${r.oneStar}</div>
-      </div>
-      <div class="bar-row" style="grid-template-columns: 52px 1fr 40px; margin-top:4px">
-        <div class="faint">2-star</div>
-        <div class="bar-track"><div class="bar-fill two" data-w="\${(100*r.twoStar/max).toFixed(1)}%"></div></div>
-        <div class="bar-val">\${r.twoStar}</div>
-      </div>
-    </div>\`).join('');
-  requestAnimationFrame(() => document.querySelectorAll('#vsThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
+  const dr = x.android?.developerReplies || {};
+  const vers = (x.android?.versions || DATA.versions || []).slice(0, 5);
+  const pc = x.playConsole || {};
+  document.getElementById('androidEnrich').innerHTML = \`
+    <p class="muted" style="margin-top:0">Public Play already includes developer replies (<strong style="color:var(--android)">\${dr.withReplyPct ?? '—'}%</strong>) and app version. Device model / OS still need Console.</p>
+    <div class="faint" style="margin:8px 0 12px">Generic template reply rate: <strong style="color:var(--text)">\${dr.genericTemplatePct ?? '—'}%</strong></div>
+    <div class="bars">\${vers.map(v => \`
+      <div class="bar-row">
+        <div class="bar-label">v\${esc(v.version)}</div>
+        <div class="bar-track"><div class="bar-fill android" style="width:\${v.pct || (100*v.count/(m.androidTotal||1)).toFixed(1)}%"></div></div>
+        <div class="bar-val">\${v.count}</div>
+      </div>\`).join('')}</div>
+    \${(dr.sampleReplies||[]).slice(0,2).map(s => \`<div class="quote">\${STAR(s.score)} <span class="faint">\${esc(s.date)}</span><br><strong style="color:var(--text)">Review:</strong> \${esc(s.review)}<br><strong style="color:var(--android)">Reply:</strong> \${esc(s.reply)}</div>\`).join('')}
+  \`;
+  document.getElementById('playConsoleStatus').innerHTML = pc.available
+    ? \`<p class="muted">Play Console connected.</p>\`
+    : \`<p class="muted" style="margin:0"><strong style="color:var(--accent)">Play Console not connected.</strong> Bind <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span> for device/OS export — see PLAY-CONSOLE.md.</p>\`;
 })();
+
+/* iOS section */
+document.getElementById('iosKpis').innerHTML = [
+  { label: 'iOS low-star', value: (m.iosTotal||0).toLocaleString(), sub: 'Public API · 200d filter', cls: 'ios' },
+  { label: '1-star', value: Number(m.iosByScore?.[1]||0).toLocaleString(), sub: 'of iOS low-star set', cls: 'danger' },
+  { label: 'Top theme', value: shortTheme((DATA.iosThemes||[]).find(t=>t.id!=='other')?.name || '—'), sub: 'Primary tag leader', cls: 'accent' },
+  { label: 'Store score', value: m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—', sub: 'App version ' + (m.iosVersion || '—'), cls: 'teal' },
+].map(s => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value" style="font-size:1.55rem">\${esc(s.value)}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
 
 (function(){
-  const rows = DATA.signalLexicon || [];
-  if (!rows.length) return;
+  const rows = (DATA.iosThemes || []).filter(t => t.id !== 'other').slice(0, 8);
   const max = Math.max(...rows.map(r => r.count), 1);
-  document.getElementById('signalBars').innerHTML = rows.map(r => \`
+  document.getElementById('iosThemeBars').innerHTML = rows.map(r => \`
     <div class="bar-row">
-      <div class="bar-label" title="\${esc(r.name)}">\${esc(r.name)}</div>
-      <div class="bar-track"><div class="bar-fill" data-w="\${(100*r.count/max).toFixed(1)}%"></div></div>
-      <div class="bar-val">\${r.count} · \${r.pct}%</div>
-    </div>\`).join('');
-  requestAnimationFrame(() => document.querySelectorAll('#signalBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
+      <div class="bar-label" title="\${esc(r.name)}">\${esc(shortTheme(r.name))}</div>
+      <div class="bar-track"><div class="bar-fill ios" data-w="\${(100*r.count/max).toFixed(1)}%"></div></div>
+      <div class="bar-val">\${r.count}</div>
+    </div>\`).join('') || '<p class="muted">No iOS themes.</p>';
+  requestAnimationFrame(() => document.querySelectorAll('#iosThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
+  document.getElementById('iosApiNote').textContent = m.iosApiNote || x.ios?.apiNote || '';
 })();
 
+document.getElementById('iosWordCloud').innerHTML = (DATA.iosWords||[]).slice(0, 24).map(w =>
+  \`<span class="word"><b>\${esc(w.word)}</b> · \${w.count}</span>\`
+).join('') || '<p class="muted">No iOS terms.</p>';
+
+(function(){
+  const vers = DATA.iosVersions || [];
+  const max = Math.max(...vers.map(v => v.count), 1);
+  document.getElementById('iosVersionBars').innerHTML = \`<div class="faint" style="margin-bottom:8px">Top iOS app versions in low-star reviews</div>\` +
+    vers.slice(0,6).map(v => \`
+      <div class="bar-row">
+        <div class="bar-label">v\${esc(v.version)}</div>
+        <div class="bar-track"><div class="bar-fill ios" style="width:\${(100*v.count/max).toFixed(1)}%"></div></div>
+        <div class="bar-val">\${v.count}</div>
+      </div>\`).join('');
+})();
+
+document.getElementById('iosSamples').innerHTML = iosReviews
+  .filter(r => (r.text||'').length > 30)
+  .sort((a,b) => (b.text||'').length - (a.text||'').length)
+  .slice(0, 14)
+  .map(s => \`
+    <div class="review">
+      <div class="review-top">
+        \${PLAT('ios')}
+        \${STAR(s.score)}
+        <span class="faint">\${esc(s.date)}</span>
+        <span class="faint">v\${esc(s.version || '—')}</span>
+        <span class="badge neutral">\${esc(shortTheme(s.primaryName))}</span>
+      </div>
+      \${s.title ? \`<div style="font-weight:700;margin-bottom:4px">\${esc(s.title)}</div>\` : ''}
+      <p class="review-text">\${esc(s.text)}</p>
+    </div>\`).join('') || '<p class="muted">No iOS samples.</p>';
+
+/* Compare */
+document.getElementById('compareKpis').innerHTML = [
+  { label: 'Android comments', value: (m.androidTotal||0).toLocaleString(), sub: 'Play public feed', cls: 'android' },
+  { label: 'iOS comments', value: (m.iosTotal||0).toLocaleString(), sub: 'App Store public API', cls: 'ios' },
+  { label: 'Shared P0 themes', value: 'Login · Crash · Network', sub: 'Appear on both platforms', cls: 'accent' },
+].map(s => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value" style="font-size:1.45rem">\${esc(s.value)}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
+
+(function(){
+  const aMap = Object.fromEntries((DATA.combined.primaryCounts || []).map(t => [t.id, t]));
+  const iMap = Object.fromEntries((DATA.iosThemes || []).map(t => [t.id, t]));
+  const ids = [...new Set([
+    ...Object.keys(aMap).filter(id => id !== 'other'),
+    ...Object.keys(iMap).filter(id => id !== 'other'),
+  ])].slice(0, 8);
+  const aMax = Math.max(...ids.map(id => aMap[id]?.count || 0), 1);
+  const iMax = Math.max(...ids.map(id => iMap[id]?.count || 0), 1);
+  document.getElementById('compareThemes').innerHTML = ids.map(id => {
+    const name = aMap[id]?.name || iMap[id]?.name || id;
+    const ac = aMap[id]?.count || 0;
+    const ic = iMap[id]?.count || 0;
+    return \`<div class="compare-theme">
+      <div class="theme-name">\${esc(shortTheme(name))}</div>
+      <div class="side-bar">
+        <div class="track"><div class="fill" style="width:\${(100*ac/aMax).toFixed(1)}%;background:linear-gradient(90deg,#1faa59,var(--android))"></div></div>
+        <div class="n" style="color:var(--android)">\${ac}</div>
+      </div>
+      <div class="side-bar">
+        <div class="track"><div class="fill" style="width:\${(100*ic/iMax).toFixed(1)}%;background:linear-gradient(90deg,#2f7ec7,var(--ios))"></div></div>
+        <div class="n" style="color:var(--ios)">\${ic}</div>
+      </div>
+    </div>\`;
+  }).join('');
+})();
+
+document.getElementById('insightGrid').innerHTML = DATA.insights.map((ins, i) => \`
+  <div class="insight">
+    <div class="n">0\${i+1}</div>
+    <h4>\${esc(ins.title)}</h4>
+    <p>\${esc(ins.body)}</p>
+  </div>\`).join('');
+
+/* Android issues */
 const PAGE = 25;
 const issueState = {};
 let severityFilter = 'all';
-
 document.getElementById('severityChips').innerHTML = ['all','P0','P1','P2'].map(v =>
   \`<button type="button" class="chip-btn \${v==='all'?'active':''}" data-sev="\${v}">\${v==='all'?'All priorities':v}</button>\`
 ).join('');
@@ -765,11 +1051,11 @@ function renderIssues() {
           <h3 class="issue-title">\${esc(issue.name)}</h3>
           <p class="issue-summary">\${esc(issue.summary)}</p>
           <div class="issue-meta">
+            <span class="badge android">Android</span>
             <span class="badge \${issue.severity}">\${issue.severity}</span>
             <span class="badge neutral">Owner: \${esc(issue.ownerHint)}</span>
-            <span class="badge neutral">1-star \${issue.oneStar}</span>
-            <span class="badge neutral">2-star \${issue.twoStar}</span>
-            <span class="badge neutral">Multi-tag \${issue.multiCount}</span>
+            <span class="badge neutral">1★ \${issue.oneStar}</span>
+            <span class="badge neutral">2★ \${issue.twoStar}</span>
           </div>
         </div>
         <div style="display:flex;gap:12px;align-items:start">
@@ -781,10 +1067,11 @@ function renderIssues() {
         </div>
       </div>
       <div class="issue-body">
-        <div class="faint" style="padding:12px 0 4px">All primary-tagged comments for this issue (\${issue.reviews.length})</div>
+        <div class="faint" style="padding:12px 0 4px">Android primary-tagged comments (\${issue.reviews.length})</div>
         \${slice.map(r => \`
           <div class="review">
             <div class="review-top">
+              \${PLAT('android')}
               \${STAR(r.score)}
               <span class="faint">\${esc(r.date)}</span>
               <span class="faint">\${esc(r.userName)}</span>
@@ -792,35 +1079,22 @@ function renderIssues() {
               <span class="faint">v\${esc(r.version || '—')}</span>
             </div>
             <p class="review-text">\${esc(r.text)}</p>
-          </div>\`).join('') || '<p class="muted">No reviews in this primary bucket.</p>'}
+          </div>\`).join('') || '<p class="muted">No reviews.</p>'}
         <div class="detail-cols">
-          <div class="detail-box">
-            <h4>Likely root causes</h4>
-            <ul>\${(issue.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD from telemetry</li>'}</ul>
-          </div>
-          <div class="detail-box">
-            <h4>How to verify / repro</h4>
-            <ul>\${(issue.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul>
-          </div>
-          <div class="detail-box">
-            <h4>Done when</h4>
-            <ul>\${(issue.doneWhen||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul>
-          </div>
-          <div class="detail-box">
-            <h4>Telemetry to add / watch</h4>
-            <ul>\${(issue.telemetry||[]).map(x=>\`<li><span class="mono">\${esc(x)}</span></li>\`).join('') || '<li>TBD</li>'}</ul>
-          </div>
+          <div class="detail-box"><h4>Likely root causes</h4><ul>\${(issue.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul></div>
+          <div class="detail-box"><h4>How to verify / repro</h4><ul>\${(issue.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul></div>
+          <div class="detail-box"><h4>Done when</h4><ul>\${(issue.doneWhen||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul></div>
+          <div class="detail-box"><h4>Telemetry</h4><ul>\${(issue.telemetry||[]).map(x=>\`<li><span class="mono">\${esc(x)}</span></li>\`).join('') || '<li>TBD</li>'}</ul></div>
         </div>
         <div class="detail-box" style="margin-top:12px">
           <h4>Top customer evidence</h4>
-          \${(issue.evidence||[]).map(q => \`<div class="quote">\${STAR(q.score)} <span class="faint">\${esc(q.date)} · helpful \${q.thumbsUp}</span><br>\${esc(q.text)}</div>\`).join('') || '<p class="muted">No long evidence quotes.</p>'}
+          \${(issue.evidence||[]).map(q => \`<div class="quote">\${STAR(q.score)} <span class="faint">\${esc(q.date)} · helpful \${q.thumbsUp}</span><br>\${esc(q.text)}</div>\`).join('') || '<p class="muted">No evidence.</p>'}
         </div>
         \${remaining > 0 ? \`<button class="show-more" type="button" data-more="\${issue.id}">Show \${Math.min(PAGE, remaining)} more (\${remaining} left)</button>\` : ''}
       </div>
     </article>\`;
   }).join('');
 }
-
 document.getElementById('issueList').addEventListener('click', (e) => {
   const toggle = e.target.closest('[data-toggle]');
   if (toggle) {
@@ -841,7 +1115,7 @@ document.getElementById('issueList').addEventListener('click', (e) => {
 });
 document.getElementById('expandAll').addEventListener('click', () => {
   DATA.issueDetails.forEach(i => { issueState[i.id] = { open: true, shown: issueState[i.id]?.shown || PAGE }; });
-  renderIssues(); toast('Expanded all issue themes');
+  renderIssues(); toast('Expanded Android issues');
 });
 document.getElementById('collapseAll').addEventListener('click', () => {
   DATA.issueDetails.forEach(i => { issueState[i.id] = { open: false, shown: issueState[i.id]?.shown || PAGE }; });
@@ -849,34 +1123,28 @@ document.getElementById('collapseAll').addEventListener('click', () => {
 });
 renderIssues();
 
+/* Playbook + fix list */
 document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => \`
   <article class="playbook-card" id="\${esc(f.id)}">
     <div class="issue-meta" style="margin-bottom:8px">
       <span class="badge \${f.priority}">\${f.priority}</span>
+      <span class="badge android">Android-sized</span>
       <span class="badge neutral">\${esc(f.theme)}</span>
       <span class="badge neutral">\${f.reviews} primary reviews</span>
-      <a class="badge neutral" href="#issue-\${esc(f.issueId||'')}">Open issue detail</a>
+      <a class="badge neutral" href="#issue-\${esc(f.issueId||'')}">Android issue</a>
     </div>
     <h3>\${esc(f.title)}</h3>
     <div class="detail-cols">
-      <div class="detail-box">
-        <h4>Root causes to investigate</h4>
-        <ul>\${(f.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul>
-      </div>
-      <div class="detail-box">
-        <h4>How engineering should verify</h4>
-        <ul>\${(f.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul>
-      </div>
+      <div class="detail-box"><h4>Root causes</h4><ul>\${(f.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul></div>
+      <div class="detail-box"><h4>How to verify</h4><ul>\${(f.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul></div>
     </div>
     <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem">
       <thead><tr><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Owner</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Fix action</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Done when</th></tr></thead>
-      <tbody>
-        \${f.actions.map(a => \`<tr>
-          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[0])}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[1])}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:var(--muted)">\${esc(a[2]||'')}</td>
-        </tr>\`).join('')}
-      </tbody>
+      <tbody>\${f.actions.map(a => \`<tr>
+        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[0])}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[1])}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:var(--muted)">\${esc(a[2]||'')}</td>
+      </tr>\`).join('')}</tbody>
     </table>
     <div class="detail-box" style="margin-top:12px">
       <h4>Telemetry</h4>
@@ -892,8 +1160,8 @@ document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => \`
   <div class="fix">
     <div class="issue-meta" style="margin-bottom:8px">
       <span class="badge \${f.priority}">\${f.priority}</span>
+      <span class="badge android">Android-sized</span>
       <span class="badge neutral">\${esc(f.theme)}</span>
-      <span class="badge neutral">\${f.reviews} primary reviews</span>
       <a class="badge neutral" href="#\${esc(f.id)}">Playbook</a>
     </div>
     <h3 style="margin:0 0 4px;font-family:var(--font-display);letter-spacing:-0.02em;font-weight:700">\${esc(f.title)}</h3>
@@ -903,6 +1171,7 @@ document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => \`
     </table>
   </div>\`).join('');
 
+/* Explorer */
 const themeSelect = document.getElementById('themeFilter');
 DATA.issueDetails.forEach(i => {
   const opt = document.createElement('option');
@@ -914,19 +1183,21 @@ let explorerPage = 0;
 const EX_PAGE = 100;
 function filteredReviews() {
   const q = document.getElementById('q').value.trim().toLowerCase();
+  const plat = document.getElementById('platformFilter').value;
   const score = document.getElementById('scoreFilter').value;
   const theme = document.getElementById('themeFilter').value;
   const sort = document.getElementById('sortFilter').value;
   let rows = DATA.reviews.filter(r => {
+    if (plat !== 'all' && r.platform !== plat) return false;
     if (score !== 'all' && String(r.score) !== score) return false;
     if (theme !== 'all' && r.primary !== theme) return false;
     if (!q) return true;
-    return (r.text + ' ' + r.userName + ' ' + (r.version||'') + ' ' + r.primaryName).toLowerCase().includes(q);
+    return ((r.title||'') + ' ' + r.text + ' ' + r.userName + ' ' + (r.version||'') + ' ' + r.primaryName + ' ' + r.platform).toLowerCase().includes(q);
   });
   rows = rows.slice().sort((a,b) => {
     if (sort === 'date-asc') return a.date.localeCompare(b.date);
-    if (sort === 'thumbs-desc') return b.thumbsUp - a.thumbsUp;
-    if (sort === 'len-desc') return (b.text||'').length - (a.text||'').length;
+    if (sort === 'thumbs-desc') return (b.thumbsUp||0) - (a.thumbsUp||0);
+    if (sort === 'len-desc') return ((b.text||'')+(b.title||'')).length - ((a.text||'')+(a.title||'')).length;
     return b.date.localeCompare(a.date);
   });
   return { rows, q };
@@ -939,18 +1210,21 @@ function highlight(text, q) {
 }
 function renderExplorer() {
   const { rows, q } = filteredReviews();
+  const aN = rows.filter(r => r.platform === 'android').length;
+  const iN = rows.filter(r => r.platform === 'ios').length;
   document.getElementById('explorerCount').textContent =
-    \`Showing \${Math.min(rows.length, (explorerPage+1)*EX_PAGE).toLocaleString()} of \${rows.length.toLocaleString()} matching comments (dataset total \${DATA.reviews.length.toLocaleString()})\`;
+    \`Showing \${Math.min(rows.length, (explorerPage+1)*EX_PAGE).toLocaleString()} of \${rows.length.toLocaleString()} matching · Android \${aN.toLocaleString()} · iOS \${iN.toLocaleString()} (dataset \${DATA.reviews.length.toLocaleString()})\`;
   const slice = rows.slice(0, (explorerPage + 1) * EX_PAGE);
   document.getElementById('explorerBody').innerHTML = slice.map(r => \`
     <tr>
+      <td>\${PLAT(r.platform)}</td>
       <td>\${esc(r.date)}</td>
       <td>\${STAR(r.score)}</td>
-      <td>\${esc(r.primaryName)}</td>
+      <td>\${esc(shortTheme(r.primaryName))}</td>
       <td>\${esc(r.userName)}</td>
-      <td>\${r.thumbsUp}</td>
+      <td>\${r.thumbsUp || '—'}</td>
       <td>\${esc(r.version || '—')}</td>
-      <td class="text-cell">\${highlight(r.text, q)}</td>
+      <td class="text-cell">\${r.title ? \`<strong>\${highlight(r.title, q)}</strong><br>\` : ''}\${highlight(r.text, q)}</td>
     </tr>\`).join('');
   let moreBtn = document.getElementById('exMore');
   if (slice.length < rows.length) {
@@ -961,10 +1235,10 @@ function renderExplorer() {
       moreBtn.addEventListener('click', () => { explorerPage++; renderExplorer(); });
     }
     moreBtn.style.display = '';
-    moreBtn.textContent = \`Load more comments (\${rows.length - slice.length} remaining)\`;
+    moreBtn.textContent = \`Load more (\${rows.length - slice.length} remaining)\`;
   } else if (moreBtn) moreBtn.style.display = 'none';
 }
-['q','scoreFilter','themeFilter','sortFilter'].forEach(id => {
+['q','platformFilter','scoreFilter','themeFilter','sortFilter'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => { explorerPage = 0; renderExplorer(); });
   document.getElementById(id).addEventListener('change', () => { explorerPage = 0; renderExplorer(); });
 });
@@ -973,8 +1247,8 @@ renderExplorer();
 document.getElementById('exportCsv').addEventListener('click', () => {
   const { rows } = filteredReviews();
   const escCsv = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const lines = [['score','date','theme','userName','thumbsUp','version','text'].join(',')].concat(
-    rows.map(r => [r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.text].map(escCsv).join(','))
+  const lines = [['platform','score','date','theme','userName','thumbsUp','version','title','text'].join(',')].concat(
+    rows.map(r => [r.platform, r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.title, r.text].map(escCsv).join(','))
   );
   const blob = new Blob([lines.join('\\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
@@ -986,80 +1260,13 @@ document.getElementById('exportCsv').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA' && document.activeElement?.tagName !== 'SELECT') {
+  if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
     e.preventDefault();
     document.getElementById('q').focus();
   }
 });
 
-const sections = ['overview','insights','trends','issues','platforms','playbook','fix','explorer'];
-
-/* Platforms / iOS / Play Console */
-(function(){
-  const x = DATA.crossPlatform;
-  if (!x) {
-    document.getElementById('platforms').style.display = 'none';
-    return;
-  }
-  document.getElementById('platformKpis').innerHTML = [
-    { label: 'Android low-star (public)', value: x.android.count.toLocaleString(), sub: \`1★ \${x.android.byScore[1]} · 2★ \${x.android.byScore[2]}\`, cls: 'teal' },
-    { label: 'iOS low-star (public API)', value: x.ios.count.toLocaleString(), sub: \`1★ \${x.ios.byScore[1]} · 2★ \${x.ios.byScore[2]}\`, cls: 'accent' },
-    { label: 'Android developer replies', value: (x.android.developerReplies?.withReplyPct || 0) + '%', sub: 'of public low-star reviews', cls: 'accent' },
-    { label: 'Play Console device export', value: x.playConsole?.available ? 'Ready' : 'Needs secret', sub: x.playConsole?.available ? 'Connected' : 'Bind GOOGLE_PLAY_SERVICE_ACCOUNT_JSON', cls: 'danger' },
-  ].map(s => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value" style="font-size:1.7rem">\${esc(s.value)}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
-
-  const iosThemes = x.ios.themes || [];
-  const maxI = Math.max(...iosThemes.map(t => t.count), 1);
-  document.getElementById('iosThemeBars').innerHTML = iosThemes.slice(0, 8).map(t => \`
-    <div class="bar-row">
-      <div class="bar-label">\${esc(t.name)}</div>
-      <div class="bar-track"><div class="bar-fill" data-w="\${(100*t.count/maxI).toFixed(1)}%"></div></div>
-      <div class="bar-val">\${t.count}</div>
-    </div>\`).join('');
-  requestAnimationFrame(() => document.querySelectorAll('#iosThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
-  document.getElementById('iosApiNote').textContent = x.ios.apiNote || x.parity?.iosApiCap || '';
-
-  const dr = x.android.developerReplies || {};
-  const vers = (x.android.versions || []).slice(0, 6);
-  document.getElementById('androidEnrich').innerHTML = \`
-    <p class="muted" style="margin-top:0">Public feed already includes developer replies (~\${dr.withReplyPct}%) and app version (~\${vers[0] ? 'yes' : 'partial'}). Device model / OS still need Console.</p>
-    <div class="faint" style="margin:8px 0">Generic template reply rate: <strong style="color:var(--text)">\${dr.genericTemplatePct || 0}%</strong></div>
-    <div class="bars">
-      \${vers.map(v => \`
-        <div class="bar-row">
-          <div class="bar-label">v\${esc(v.version)}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:\${v.pct}%"></div></div>
-          <div class="bar-val">\${v.count}</div>
-        </div>\`).join('')}
-    </div>
-    <div class="faint" style="margin-top:10px">Sample bank replies</div>
-    \${(dr.sampleReplies||[]).slice(0,3).map(s => \`<div class="quote">\${STAR(s.score)} <span class="faint">\${esc(s.date)}</span><br><strong style="color:var(--text)">Review:</strong> \${esc(s.review)}<br><strong style="color:var(--accent2)">Reply:</strong> \${esc(s.reply)}</div>\`).join('')}
-  \`;
-
-  const pc = x.playConsole || {};
-  document.getElementById('playConsoleStatus').innerHTML = pc.available
-    ? \`<p class="muted">Play Console connected. Exported reviews: <strong>\${pc.count || 'see play-console-export.json'}</strong>.</p>\`
-    : \`<p class="muted" style="margin-top:0"><strong style="color:var(--accent)">Not connected.</strong> \${esc(pc.reason || 'No service-account secret bound')}.</p>
-       <ul style="color:var(--muted);font-size:0.92rem">
-         <li>Device model + Android OS per review are <em>not</em> in the public API</li>
-         <li>Bind Cursor secret <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span></li>
-         <li>Then run <span class="mono">node fetch-play-console.mjs</span> (see <span class="mono">PLAY-CONSOLE.md</span>)</li>
-         <li>Until then, use public reply + version enrichment above</li>
-       </ul>\`;
-
-  document.getElementById('iosSamples').innerHTML = (x.ios.samples || []).slice(0, 12).map(s => \`
-    <div class="review">
-      <div class="review-top">
-        \${STAR(s.score)}
-        <span class="faint">\${esc(s.date)}</span>
-        <span class="faint">v\${esc(s.version || '—')}</span>
-        <span class="badge neutral">\${esc(s.primaryName || '')}</span>
-      </div>
-      \${s.title ? \`<div style="font-weight:700;margin-bottom:4px">\${esc(s.title)}</div>\` : ''}
-      <p class="review-text">\${esc(s.text)}</p>
-    </div>\`).join('') || '<p class="muted">No iOS samples.</p>';
-})();
-
+const sections = ['overview','compare','android','ios','playbook','explorer'];
 const navLinks = [...document.querySelectorAll('#navLinks a')];
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1071,10 +1278,10 @@ const io = new IntersectionObserver((entries) => {
 sections.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 document.getElementById('footerNote').innerHTML =
-  \`Source: \${esc(m.note)} Generated \${esc(m.generatedLabel)}. Fonts: Bricolage Grotesque + Plus Jakarta Sans (embedded). Android + iOS public 1★/2★ (200d) embedded; Play Console device export optional via PLAY-CONSOLE.md.\`;
+  \`Android Play + iOS App Store public 1★/2★ (\${m.days||200}d). Generated \${esc(m.generatedLabel)}. Platform lanes are separated — use Focus to switch. Play Console device export optional via PLAY-CONSOLE.md.\`;
 </script>
 </body>
 </html>`;
 
 fs.writeFileSync('./dashboard.html', html);
-console.log('Wrote dashboard.html', (fs.statSync('./dashboard.html').size / 1024 / 1024).toFixed(2), 'MB');
+console.log('Wrote dashboard.html', (fs.statSync('./dashboard.html').size / 1e6).toFixed(2), 'MB');

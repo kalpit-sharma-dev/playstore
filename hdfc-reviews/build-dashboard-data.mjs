@@ -202,17 +202,54 @@ const reviews = low.reviews.map((r) => {
   const tags = categorize(r.text || '');
   return {
     id: r.id,
+    platform: 'android',
     score: r.score,
     date: (r.date || '').slice(0, 10),
     userName: r.userName || 'Anonymous',
     thumbsUp: r.thumbsUp || 0,
     version: r.version || null,
+    title: null,
     text: r.text || '',
+    replyText: r.replyText || null,
     primary: tags[0],
     tags,
     primaryName: names[tags[0]],
   };
 });
+
+const iosRaw = fs.existsSync('./ios-low-star.json')
+  ? JSON.parse(fs.readFileSync('./ios-low-star.json', 'utf8'))
+  : null;
+const iosReviews = (iosRaw?.reviews || []).map((r) => {
+  const blob = `${r.title || ''} ${r.text || ''}`;
+  const tags = categorize(blob);
+  return {
+    id: r.id,
+    platform: 'ios',
+    score: r.score,
+    date: (r.date || '').slice(0, 10),
+    userName: r.userName || 'Anonymous',
+    thumbsUp: 0,
+    version: r.version || null,
+    title: r.title || null,
+    text: r.text || '',
+    replyText: null,
+    primary: tags[0],
+    tags,
+    primaryName: names[tags[0]],
+  };
+});
+
+function themePrimaryCounts(list) {
+  const m = {};
+  for (const r of list) {
+    if (!m[r.primary]) m[r.primary] = { id: r.primary, name: r.primaryName, count: 0, one: 0, two: 0 };
+    m[r.primary].count++;
+    if (r.score === 1) m[r.primary].one++;
+    else m[r.primary].two++;
+  }
+  return Object.values(m).sort((a, b) => b.count - a.count);
+}
 
 function topWords(list, n = 45) {
   const stop = new Set(
@@ -698,6 +735,10 @@ const cross = fs.existsSync('./cross-platform.json')
   ? JSON.parse(fs.readFileSync('./cross-platform.json', 'utf8'))
   : null;
 
+const allReviews = [...reviews, ...iosReviews].sort((a, b) =>
+  (b.date || '').localeCompare(a.date || '')
+);
+
 const payload = {
   meta: {
     appName: report.meta.appName || low.appName,
@@ -705,17 +746,31 @@ const payload = {
     playUrl:
       report.meta.playUrl ||
       `https://play.google.com/store/apps/details?id=${low.appId}&hl=en_IN&gl=IN`,
+    iosAppId: iosRaw?.appId || 6504402552,
+    iosBundleId: iosRaw?.bundleId || 'com.hdfcbank.ios.now',
+    iosUrl:
+      iosRaw?.url ||
+      'https://apps.apple.com/in/app/hdfc-bank-app-banking-cards/id6504402552',
+    iosTitle: iosRaw?.title || 'HDFC Bank App: Banking & Cards',
+    iosScore: iosRaw?.score || null,
+    iosVersion: iosRaw?.version || null,
     appScore: report.meta.appScore || low.appScore,
     appVersion: report.meta.appVersion || low.appVersion,
     appRatings: report.meta.appRatings || low.appRatings,
     total: reviews.length,
     byScore: report.meta.byScore || low.byScore,
+    androidTotal: reviews.length,
+    androidByScore: report.meta.byScore || low.byScore,
+    iosTotal: iosReviews.length,
+    iosByScore: iosRaw?.byScore || { 1: 0, 2: 0 },
+    combinedTotal: allReviews.length,
     days: low.days || 200,
     windowLabel: `${fmtIST(cutoffDate)} → ${fmtIST(fetchedDate)} (Asia/Calcutta)`,
     fetchedLabel:
       fetchedDate.toLocaleString('en-IN', { timeZone: 'Asia/Calcutta' }) + ' IST',
     generatedLabel: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Calcutta' }) + ' IST',
     note: report.meta.note,
+    iosApiNote: iosRaw?.apiNote || null,
     slowPct,
   },
   combined: report.combined,
@@ -725,20 +780,24 @@ const payload = {
   issueDetails,
   signalLexicon,
   words: topWords(reviews, 48),
+  iosWords: topWords(iosReviews, 24),
   lengthBuckets: {
     all: lengthBuckets(reviews),
     one: lengthBuckets(reviews.filter((r) => r.score === 1)),
     two: lengthBuckets(reviews.filter((r) => r.score === 2)),
   },
   versions: versionTop(reviews, 12),
+  iosVersions: versionTop(iosReviews, 8),
+  iosThemes: themePrimaryCounts(iosReviews),
   daily: daily(reviews),
-  reviews,
+  reviews: allReviews,
   crossPlatform: cross,
 };
 
 fs.writeFileSync('./dashboard-data.json', JSON.stringify(payload));
 console.log('Wrote dashboard-data.json', {
   bytes: fs.statSync('./dashboard-data.json').size,
-  reviews: reviews.length,
+  android: reviews.length,
+  ios: iosReviews.length,
   issues: issueDetails.length,
 });
