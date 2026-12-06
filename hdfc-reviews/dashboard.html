@@ -114,11 +114,12 @@ a:hover { text-decoration: underline; }
   position: sticky; top: 12px; z-index: 40; box-shadow: var(--panel-shadow);
 }
 .theme-toggle {
-  border: 1px solid var(--stroke); background: var(--surface); color: var(--text);
+  border: 1px solid var(--stroke); background: var(--surface2); color: var(--text);
   border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700;
   cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  box-shadow: var(--panel-shadow);
 }
-.theme-toggle:hover { border-color: var(--accent2); color: var(--accent2); }
+.theme-toggle:hover { border-color: var(--accent2); color: var(--accent2); background: var(--surface); }
 .brand-pill {
   display: flex; align-items: center; gap: 10px;
   font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em;
@@ -146,19 +147,19 @@ a:hover { text-decoration: underline; }
 }
 .platform-bar .hint { color: var(--faint); font-size: 12px; font-weight: 600; margin: 0 6px 0 8px; }
 .plat-btn {
-  border: 1px solid var(--stroke); background: transparent; color: var(--muted);
+  border: 1px solid var(--stroke); background: var(--surface); color: var(--muted);
   border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700;
   cursor: pointer; transition: .2s ease; display: inline-flex; align-items: center; gap: 8px;
 }
-.plat-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
-.plat-btn.active[data-plat="all"] { color: #071018; background: var(--accent); border-color: var(--accent); }
-.plat-btn.active[data-plat="android"] { color: #071018; background: var(--android); border-color: var(--android); }
-.plat-btn.active[data-plat="ios"] { color: #071018; background: var(--ios); border-color: var(--ios); }
+.plat-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent2) 45%, transparent); background: var(--surface2); }
+.plat-btn.active[data-plat="all"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.plat-btn.active[data-plat="android"] { color: #fff; background: var(--android); border-color: var(--android); }
+.plat-btn.active[data-plat="ios"] { color: #fff; background: var(--ios); border-color: var(--ios); }
 .plat-count {
   font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-  background: rgba(0,0,0,0.18); font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--muted) 16%, transparent); font-variant-numeric: tabular-nums;
 }
-.plat-btn.active .plat-count { background: rgba(0,0,0,0.22); color: inherit; }
+.plat-btn.active .plat-count { background: rgba(255,255,255,0.22); color: inherit; }
 
 .hero { margin: 6px 0 22px; animation: rise .7s ease both; scroll-margin-top: 150px; }
 .eyebrow {
@@ -178,9 +179,19 @@ a:hover { text-decoration: underline; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 12px; border-radius: 999px; border: 1px solid var(--stroke);
-  background: rgba(18, 34, 48, 0.85); color: var(--muted); font-size: 12px; font-weight: 600;
+  background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600;
+  box-shadow: var(--panel-shadow);
 }
 .chip strong { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+kbd, code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--surface2);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: var(--text);
+}
 
 .lane-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 28px;
@@ -249,6 +260,7 @@ a:hover { text-decoration: underline; }
 .lane-link {
   font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px;
   border: 1px solid var(--stroke); color: var(--text); text-decoration: none;
+  background: var(--surface2);
 }
 .lane.android .lane-link:hover { border-color: var(--android); color: var(--android); text-decoration: none; }
 .lane.ios .lane-link:hover { border-color: var(--ios); color: var(--ios); text-decoration: none; }
@@ -414,7 +426,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
   border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .chip-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent2) 40%, transparent); }
-.chip-btn.active { color: #071018; background: var(--accent2); border-color: var(--accent2); }
+.chip-btn.active { color: #fff; background: var(--accent2); border-color: var(--accent2); }
 
 .issue {
   border-radius: var(--radius); background: var(--surface);
@@ -436,7 +448,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .badge.P1 { color: #b76e00; background: color-mix(in srgb, var(--two) 16%, transparent); border-color: color-mix(in srgb, var(--two) 40%, transparent); }
 .badge.P2 { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
 [data-theme="dark"] .badge.P1 { color: #ffe4b8; }
-.badge.neutral { color: var(--muted); }
+.badge.neutral { color: var(--muted); background: var(--surface2); }
 .badge.android { color: var(--android); background: var(--android-dim); border-color: var(--android-border); }
 .badge.ios { color: var(--ios); background: var(--ios-dim); border-color: var(--ios-border); }
 .issue-stats { text-align: right; min-width: 110px; }
@@ -469,10 +481,11 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .review-text { margin: 0; line-height: 1.55; font-size: 0.94rem; color: var(--text); }
 .review-text mark { background: rgba(244,184,97,0.28); color: var(--text); border-radius: 3px; padding: 0 2px; }
 .show-more, .btn {
-  margin-top: 12px; background: transparent; border: 1px solid var(--stroke); color: var(--text);
+  margin-top: 12px; background: var(--surface); border: 1px solid var(--stroke); color: var(--text);
   border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer;
+  box-shadow: var(--panel-shadow);
 }
-.show-more:hover, .btn:hover { border-color: var(--accent2); color: var(--accent2); }
+.show-more:hover, .btn:hover { border-color: var(--accent2); color: var(--accent2); background: var(--surface2); }
 
 .playbook-grid { display: grid; gap: 12px; }
 .playbook-card {
@@ -511,8 +524,9 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
 input[type="search"], select {
-  background: var(--bg); border: 1px solid var(--stroke); color: var(--text);
+  background: var(--surface); border: 1px solid var(--stroke); color: var(--text);
   border-radius: 12px; padding: 10px 12px; font: inherit; min-width: 140px;
+  box-shadow: var(--panel-shadow);
 }
 input[type="search"] { flex: 1; min-width: 200px; }
 input[type="search"]:focus, select:focus {
@@ -1290,9 +1304,9 @@ document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => `
     <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem">
       <thead><tr><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Owner</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Fix action</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Done when</th></tr></thead>
       <tbody>${f.actions.map(a => `<tr>
-        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">${esc(a[0])}</td>
-        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">${esc(a[1])}</td>
-        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:var(--muted)">${esc(a[2]||'')}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top">${esc(a[0])}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top">${esc(a[1])}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top;color:var(--muted)">${esc(a[2]||'')}</td>
       </tr>`).join('')}</tbody>
     </table>
     <div class="detail-box" style="margin-top:12px">
