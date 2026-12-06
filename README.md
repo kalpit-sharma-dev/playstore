@@ -20,8 +20,15 @@ node categorize.mjs      # themes + CSVs + report JSON
 
 | File | Description |
 |------|-------------|
+| `hdfc-reviews/dashboard.html` | **Interactive HTML dashboard** (open in browser) |
 | `hdfc-reviews/low-star-60d.csv` | All **1★ + 2★** comments |
 | `hdfc-reviews/one-star-60d.csv` | 1★ only |
 | `hdfc-reviews/two-star-60d.csv` | 2★ only |
 | `hdfc-reviews/categorized-report.json` | Theme counts (combined + by rating) |
 | `hdfc-reviews/FIX-PLAN.md` | Prioritized fix backlog |
+
+```bash
+# Rebuild dashboard after re-fetch
+node build-dashboard-data.mjs && node generate-dashboard-html.mjs
+# Then open dashboard.html (or: python3 -m http.server 8765)
+```
