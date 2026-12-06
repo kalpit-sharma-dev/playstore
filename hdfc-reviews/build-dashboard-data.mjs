@@ -772,6 +772,19 @@ const payload = {
     note: report.meta.note,
     iosApiNote: iosRaw?.apiNote || null,
     slowPct,
+    versionCoverage: {
+      androidWithVersion: reviews.filter((r) => r.version).length,
+      androidWithVersionPct: +(
+        (100 * reviews.filter((r) => r.version).length) / Math.max(reviews.length, 1)
+      ).toFixed(1),
+      iosWithVersion: iosReviews.filter((r) => r.version).length,
+      iosWithVersionPct: +(
+        (100 * iosReviews.filter((r) => r.version).length) / Math.max(iosReviews.length, 1)
+      ).toFixed(1),
+      deviceModelAvailable: false,
+      deviceModelNote:
+        'Device model + Android OS are not in the public Play/App Store feeds. Bind GOOGLE_PLAY_SERVICE_ACCOUNT_JSON and run fetch-play-console.mjs to import them.',
+    },
   },
   combined: report.combined,
   byRating: report.byRating,

@@ -21,7 +21,41 @@ const html = `<!DOCTYPE html>
   src: url("data:font/woff2;base64,${fontBody}") format("woff2");
   font-weight: 200 800; font-style: normal; font-display: swap;
 }
-:root {
+:root, [data-theme="light"] {
+  --bg: #f3f8ff;
+  --bg2: #eef7f2;
+  --surface: #ffffff;
+  --surface2: #f7fbff;
+  --stroke: rgba(15, 50, 80, 0.12);
+  --text: #12263a;
+  --muted: #4d6478;
+  --faint: #7a90a4;
+  --accent: #ff8a3d;
+  --accent2: #0f9f8a;
+  --danger: #e5484d;
+  --info: #2f80ed;
+  --one: #e5484d;
+  --two: #f5a524;
+  --android: #1faa59;
+  --android-dim: rgba(31, 170, 89, 0.12);
+  --android-border: rgba(31, 170, 89, 0.35);
+  --ios: #2f80ed;
+  --ios-dim: rgba(47, 128, 237, 0.12);
+  --ios-border: rgba(47, 128, 237, 0.35);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --bar-bg: rgba(255, 255, 255, 0.9);
+  --panel-shadow: 0 10px 30px rgba(18, 48, 80, 0.08);
+  --grid-line: rgba(18, 48, 80, 0.05);
+  --table-head: #e8f2ff;
+  --radius: 18px;
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --hero-grad: linear-gradient(120deg, #1faa59, #ff8a3d 45%, #2f80ed);
+  --bg-glow-a: rgba(31, 170, 89, 0.18);
+  --bg-glow-b: rgba(47, 128, 237, 0.16);
+  --bg-glow-c: rgba(255, 138, 61, 0.12);
+}
+[data-theme="dark"] {
   --bg: #071018;
   --bg2: #0c1a24;
   --surface: #122230;
@@ -42,9 +76,15 @@ const html = `<!DOCTYPE html>
   --ios: #64b5f6;
   --ios-dim: rgba(100, 181, 246, 0.14);
   --ios-border: rgba(100, 181, 246, 0.4);
-  --radius: 18px;
-  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --nav-bg: rgba(12, 26, 36, 0.82);
+  --bar-bg: rgba(8, 20, 28, 0.88);
+  --panel-shadow: 0 0 0 1px var(--stroke);
+  --grid-line: rgba(255,255,255,0.035);
+  --table-head: #153044;
+  --hero-grad: linear-gradient(120deg, var(--android), var(--accent), var(--ios));
+  --bg-glow-a: rgba(61, 220, 132, 0.12);
+  --bg-glow-b: rgba(100, 181, 246, 0.14);
+  --bg-glow-c: rgba(244, 184, 97, 0.1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -54,16 +94,18 @@ body {
   font-size: 15px; line-height: 1.5; color: var(--text);
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(1100px 560px at 6% -10%, rgba(61, 220, 132, 0.12), transparent 55%),
-    radial-gradient(900px 520px at 96% 0%, rgba(100, 181, 246, 0.14), transparent 50%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 42%, #08141c 100%);
+    radial-gradient(1100px 560px at 6% -10%, var(--bg-glow-a), transparent 55%),
+    radial-gradient(900px 520px at 96% 0%, var(--bg-glow-b), transparent 50%),
+    radial-gradient(700px 420px at 50% 100%, var(--bg-glow-c), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 48%, var(--bg) 100%);
   min-height: 100vh;
+  transition: background .35s ease, color .25s ease;
 }
 body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.22; z-index: 0;
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.35; z-index: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at center, black 18%, transparent 72%);
 }
@@ -74,9 +116,15 @@ a:hover { text-decoration: underline; }
 .topnav {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   margin-bottom: 18px; padding: 10px 12px 10px 14px; border: 1px solid var(--stroke);
-  border-radius: 999px; background: rgba(12, 26, 36, 0.82); backdrop-filter: blur(14px);
-  position: sticky; top: 12px; z-index: 40;
+  border-radius: 999px; background: var(--nav-bg); backdrop-filter: blur(14px);
+  position: sticky; top: 12px; z-index: 40; box-shadow: var(--panel-shadow);
 }
+.theme-toggle {
+  border: 1px solid var(--stroke); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.theme-toggle:hover { border-color: var(--accent2); color: var(--accent2); }
 .brand-pill {
   display: flex; align-items: center; gap: 10px;
   font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em;
@@ -92,14 +140,15 @@ a:hover { text-decoration: underline; }
   color: var(--muted); font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 999px;
   text-decoration: none; transition: color .2s, background .2s, box-shadow .2s;
 }
-.nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.07); }
-.nav-links a.active { box-shadow: inset 0 0 0 1px rgba(62,207,191,0.35); color: var(--accent2); }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: color-mix(in srgb, var(--accent2) 10%, transparent); }
+.nav-links a.active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent2) 45%, transparent); color: var(--accent2); }
 
 .platform-bar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   margin: 0 0 28px; padding: 8px 10px; border-radius: 16px;
-  background: rgba(8, 20, 28, 0.88); border: 1px solid var(--stroke);
+  background: var(--bar-bg); border: 1px solid var(--stroke);
   position: sticky; top: 74px; z-index: 35; backdrop-filter: blur(14px);
+  box-shadow: var(--panel-shadow);
 }
 .platform-bar .hint { color: var(--faint); font-size: 12px; font-weight: 600; margin: 0 6px 0 8px; }
 .plat-btn {
@@ -127,7 +176,7 @@ a:hover { text-decoration: underline; }
   font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.08; margin: 14px 0 14px; max-width: 22ch;
 }
 .hero h1 span {
-  background: linear-gradient(120deg, var(--android), var(--accent), var(--ios));
+  background: var(--hero-grad);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero-lead { color: var(--muted); font-size: 1.02rem; max-width: 70ch; line-height: 1.6; margin: 0 0 16px; }
@@ -148,20 +197,20 @@ a:hover { text-decoration: underline; }
   position: relative; overflow: hidden;
   border-radius: 22px; padding: 20px 20px 18px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--stroke);
+  box-shadow: var(--panel-shadow);
   animation: rise .65s ease both;
 }
 .lane.android {
   background:
-    linear-gradient(160deg, rgba(61,220,132,0.12), transparent 42%),
+    linear-gradient(160deg, var(--android-dim), transparent 42%),
     var(--surface);
-  box-shadow: 0 0 0 1px var(--android-border), 0 18px 40px rgba(0,0,0,0.18);
+  box-shadow: 0 0 0 1px var(--android-border), var(--panel-shadow);
 }
 .lane.ios {
   background:
-    linear-gradient(160deg, rgba(100,181,246,0.14), transparent 42%),
+    linear-gradient(160deg, var(--ios-dim), transparent 42%),
     var(--surface);
-  box-shadow: 0 0 0 1px var(--ios-border), 0 18px 40px rgba(0,0,0,0.18);
+  box-shadow: 0 0 0 1px var(--ios-border), var(--panel-shadow);
 }
 .lane::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
@@ -184,7 +233,7 @@ a:hover { text-decoration: underline; }
 .lane-kicker { color: var(--faint); font-size: 12px; font-weight: 600; }
 .lane-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
 .lane-metric {
-  padding: 12px; border-radius: 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--stroke);
+  padding: 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--stroke);
 }
 .lane-metric .lm-label { color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .lane-metric .lm-value {
@@ -197,7 +246,7 @@ a:hover { text-decoration: underline; }
 .lane-themes { display: flex; flex-direction: column; gap: 8px; }
 .mini-bar { display: grid; grid-template-columns: 1fr 48px; gap: 8px; align-items: center; }
 .mini-bar .name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mini-bar .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; grid-column: 1 / -1; }
+.mini-bar .track { height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; grid-column: 1 / -1; }
 .mini-bar .fill { height: 100%; border-radius: 999px; width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
 .lane.android .mini-bar .fill { background: linear-gradient(90deg, #1faa59, var(--android)); }
 .lane.ios .mini-bar .fill { background: linear-gradient(90deg, #2f7ec7, var(--ios)); }
@@ -252,10 +301,11 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .stat {
   padding: 18px; border-radius: var(--radius); background: var(--surface);
-  box-shadow: 0 0 0 1px var(--stroke); position: relative; overflow: hidden;
+  box-shadow: var(--panel-shadow); position: relative; overflow: hidden;
   transition: transform .25s ease, box-shadow .25s ease;
+  border: 1px solid var(--stroke);
 }
-.stat:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(62,207,191,0.28); }
+.stat:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--accent2), var(--panel-shadow); }
 .stat .label { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
 .stat .value {
   font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; letter-spacing: -0.04em;
@@ -270,10 +320,27 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .panel {
   background: var(--surface); border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--stroke); padding: 18px;
+  box-shadow: var(--panel-shadow); padding: 18px; border: 1px solid var(--stroke);
 }
-.panel.android-panel { box-shadow: 0 0 0 1px var(--android-border); }
-.panel.ios-panel { box-shadow: 0 0 0 1px var(--ios-border); }
+.panel.android-panel { border-color: var(--android-border); }
+.panel.ios-panel { border-color: var(--ios-border); }
+.panel.meta-panel {
+  border-color: rgba(255, 138, 61, 0.35);
+  background:
+    linear-gradient(135deg, rgba(255,138,61,0.08), rgba(47,128,237,0.06) 50%, rgba(31,170,89,0.08)),
+    var(--surface);
+}
+.coverage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 900px) { .coverage-grid { grid-template-columns: repeat(2, 1fr); } }
+.coverage-card {
+  padding: 14px; border-radius: 14px; border: 1px solid var(--stroke); background: var(--surface2);
+}
+.coverage-card .c-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.coverage-card .c-value { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; margin-top: 6px; letter-spacing: -0.03em; }
+.coverage-card .c-sub { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.4; }
+.coverage-card.ok .c-value { color: var(--android); }
+.coverage-card.warn .c-value { color: var(--accent); }
+.coverage-card.missing .c-value { color: var(--danger); }
 .panel h3 {
   font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 12px;
   letter-spacing: -0.02em; font-weight: 700;
@@ -283,8 +350,9 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .insight {
   padding: 16px; border-radius: 16px;
-  background: linear-gradient(165deg, #163246 0%, #122230 70%);
+  background: linear-gradient(165deg, var(--surface2) 0%, var(--surface) 70%);
   border: 1px solid var(--stroke); height: 100%;
+  box-shadow: var(--panel-shadow);
 }
 .insight .n { font-family: var(--font-display); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
 .insight h4 { margin: 8px 0; font-size: 1.02rem; letter-spacing: -0.02em; font-family: var(--font-display); font-weight: 700; }
@@ -293,7 +361,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .bars { display: flex; flex-direction: column; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: minmax(150px, 240px) 1fr 56px; gap: 10px; align-items: center; }
 .bar-label { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.bar-track { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
 .bar-fill {
   height: 100%; border-radius: 999px; width: 0;
   background: linear-gradient(90deg, var(--accent2), var(--accent));
@@ -322,7 +390,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .compare {
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
-  padding: 14px; border-radius: 14px; background: rgba(0,0,0,0.18); border: 1px solid var(--stroke);
+  padding: 14px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--stroke);
 }
 .compare .side h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
 .compare .side .num {
@@ -333,12 +401,12 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .compare-theme {
   display: grid; grid-template-columns: minmax(140px, 1.1fr) 1fr 1fr; gap: 10px; align-items: center;
-  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 0; border-bottom: 1px solid var(--stroke);
 }
 .compare-theme:last-child { border-bottom: 0; }
 .compare-theme .theme-name { font-size: 13px; font-weight: 700; color: var(--text); }
 .compare-theme .side-bar { display: grid; grid-template-columns: 1fr 42px; gap: 8px; align-items: center; }
-.compare-theme .side-bar .track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.compare-theme .side-bar .track { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
 .compare-theme .side-bar .fill { height: 100%; border-radius: 999px; }
 .compare-theme .side-bar .n { font-size: 11px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .compare-head {
@@ -348,21 +416,21 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-btn {
-  border: 1px solid var(--stroke); background: rgba(255,255,255,0.03); color: var(--muted);
+  border: 1px solid var(--stroke); background: var(--surface2); color: var(--muted);
   border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
 }
-.chip-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.chip-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent2) 40%, transparent); }
 .chip-btn.active { color: #071018; background: var(--accent2); border-color: var(--accent2); }
 
 .issue {
   border-radius: var(--radius); background: var(--surface);
-  box-shadow: 0 0 0 1px var(--stroke); overflow: hidden; margin-bottom: 12px;
+  box-shadow: var(--panel-shadow); border: 1px solid var(--stroke); overflow: hidden; margin-bottom: 12px;
 }
 .issue-head {
   display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px 18px;
   cursor: pointer; align-items: start; user-select: none;
 }
-.issue-head:hover { background: rgba(255,255,255,0.025); }
+.issue-head:hover { background: color-mix(in srgb, var(--accent2) 6%, transparent); }
 .issue-title { font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 6px; letter-spacing: -0.02em; font-weight: 700; }
 .issue-summary { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 .issue-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -370,9 +438,10 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
   font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; letter-spacing: 0.03em;
   border: 1px solid var(--stroke);
 }
-.badge.P0 { color: #ffd0d0; background: rgba(255,107,107,0.12); border-color: rgba(255,107,107,0.35); }
-.badge.P1 { color: #ffe4b8; background: rgba(244,184,97,0.12); border-color: rgba(244,184,97,0.35); }
-.badge.P2 { color: #cfefff; background: rgba(94,184,255,0.12); border-color: rgba(94,184,255,0.35); }
+.badge.P0 { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.badge.P1 { color: #b76e00; background: color-mix(in srgb, var(--two) 16%, transparent); border-color: color-mix(in srgb, var(--two) 40%, transparent); }
+.badge.P2 { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
+[data-theme="dark"] .badge.P1 { color: #ffe4b8; }
 .badge.neutral { color: var(--muted); }
 .badge.android { color: var(--android); background: var(--android-dim); border-color: var(--android-border); }
 .badge.ios { color: var(--ios); background: var(--ios-dim); border-color: var(--ios-border); }
@@ -383,7 +452,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 }
 .issue-body { display: none; border-top: 1px solid var(--stroke); padding: 0 18px 18px; }
 .issue.open .issue-body { display: block; animation: rise .35s ease both; }
-.sev-bar { height: 3px; width: 100%; background: rgba(255,255,255,0.05); }
+.sev-bar { height: 3px; width: 100%; background: color-mix(in srgb, var(--muted) 16%, transparent); }
 .sev-bar > i { display: block; height: 100%; }
 .sev-bar.P0 > i { width: 100%; background: var(--danger); }
 .sev-bar.P1 > i { width: 70%; background: var(--accent); }
@@ -391,7 +460,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .chev { transition: transform .25s ease; color: var(--muted); font-size: 18px; line-height: 1; }
 .issue.open .chev { transform: rotate(180deg); }
 
-.review { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.review { padding: 12px 0; border-bottom: 1px solid var(--stroke); }
 .review:last-child { border-bottom: 0; }
 .review-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .star {
@@ -400,8 +469,9 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
   font-variant-numeric: tabular-nums;
 }
 .star svg { width: 11px; height: 11px; flex: none; }
-.star.s1 { background: rgba(255,107,107,0.18); color: #ffb4b4; }
-.star.s2 { background: rgba(244,184,97,0.18); color: #ffd9a0; }
+.star.s1 { background: color-mix(in srgb, var(--one) 16%, transparent); color: var(--one); }
+.star.s2 { background: color-mix(in srgb, var(--two) 18%, transparent); color: #b76e00; }
+[data-theme="dark"] .star.s2 { color: #ffd9a0; }
 .review-text { margin: 0; line-height: 1.55; font-size: 0.94rem; color: var(--text); }
 .review-text mark { background: rgba(244,184,97,0.28); color: var(--text); border-radius: 3px; padding: 0 2px; }
 .show-more, .btn {
@@ -413,7 +483,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .playbook-grid { display: grid; gap: 12px; }
 .playbook-card {
   background: var(--surface); border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--stroke); padding: 16px 18px;
+  box-shadow: var(--panel-shadow); border: 1px solid var(--stroke); padding: 16px 18px;
 }
 .playbook-card h3 {
   font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 8px;
@@ -422,7 +492,7 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .detail-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
 @media (max-width: 800px) { .detail-cols { grid-template-columns: 1fr; } }
 .detail-box {
-  background: rgba(0,0,0,0.18); border: 1px solid var(--stroke);
+  background: var(--surface2); border: 1px solid var(--stroke);
   border-radius: 12px; padding: 12px;
 }
 .detail-box h4 {
@@ -439,10 +509,10 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 
 .fix {
   padding: 16px; border-radius: 16px; background: var(--surface);
-  box-shadow: 0 0 0 1px var(--stroke); margin-bottom: 12px;
+  box-shadow: var(--panel-shadow); border: 1px solid var(--stroke); margin-bottom: 12px;
 }
 .fix table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
-.fix th, .fix td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+.fix th, .fix td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--stroke); vertical-align: top; }
 .fix th { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -457,16 +527,16 @@ input[type="search"]:focus, select:focus {
 .table-wrap { overflow: auto; max-height: 560px; border-radius: 14px; border: 1px solid var(--stroke); }
 table.reviews { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.reviews th {
-  position: sticky; top: 0; background: #153044; z-index: 1;
+  position: sticky; top: 0; background: var(--table-head); z-index: 1;
   text-align: left; padding: 10px; color: var(--muted); font-size: 11px;
   letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700;
 }
-table.reviews td { padding: 10px; border-top: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
-table.reviews tr:hover td { background: rgba(255,255,255,0.025); }
+table.reviews td { padding: 10px; border-top: 1px solid var(--stroke); vertical-align: top; }
+table.reviews tr:hover td { background: color-mix(in srgb, var(--accent2) 6%, transparent); }
 td.text-cell { max-width: 480px; line-height: 1.45; }
 .words { display: flex; flex-wrap: wrap; gap: 8px; }
 .word {
-  padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.04);
+  padding: 6px 10px; border-radius: 999px; background: var(--surface2);
   border: 1px solid var(--stroke); font-size: 12px; color: var(--muted);
 }
 .word b { color: var(--text); font-weight: 700; }
@@ -477,9 +547,10 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 }
 .toast {
   position: fixed; bottom: 20px; right: 20px; z-index: 50;
-  background: #163246; border: 1px solid rgba(62,207,191,0.4); color: var(--text);
+  background: var(--surface); border: 1px solid var(--accent2); color: var(--text);
   padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
   opacity: 0; transform: translateY(8px); transition: .25s ease; pointer-events: none;
+  box-shadow: var(--panel-shadow);
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 @keyframes rise {
@@ -491,18 +562,28 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
   .topnav, .platform-bar, .show-more, .btn, .toast { display: none !important; }
 }
 </style>
+<script>
+(function(){
+  const saved = localStorage.getItem('hdfc-theme');
+  document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+})();
+</script>
 </head>
 <body class="view-all">
 <div class="wrap">
   <nav class="topnav">
     <div class="brand-pill"><div class="brand-mark">HB</div> HDFC Review Intelligence</div>
-    <div class="nav-links" id="navLinks">
-      <a href="#overview" data-nav="overview">Overview</a>
-      <a href="#android" data-nav="android">Android</a>
-      <a href="#ios" data-nav="ios">iOS</a>
-      <a href="#compare" data-nav="compare">Compare</a>
-      <a href="#playbook" data-nav="playbook">Fix playbook</a>
-      <a href="#explorer" data-nav="explorer">Explorer</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="nav-links" id="navLinks">
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#android" data-nav="android">Android</a>
+        <a href="#ios" data-nav="ios">iOS</a>
+        <a href="#compare" data-nav="compare">Compare</a>
+        <a href="#versions" data-nav="versions">Versions</a>
+        <a href="#playbook" data-nav="playbook">Fix playbook</a>
+        <a href="#explorer" data-nav="explorer">Explorer</a>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Light</button>
     </div>
   </nav>
 
@@ -521,6 +602,30 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
   </header>
 
   <div class="lane-grid" id="platformLanes"></div>
+
+  <section class="section" id="versions">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Metadata coverage</div>
+        <h2>App version &amp; device model</h2>
+        <p>What we have from public feeds today, and what still needs Play Console credentials.</p>
+      </div>
+    </div>
+    <div class="panel meta-panel">
+      <div class="coverage-grid" id="coverageCards"></div>
+      <p class="muted" id="deviceNote" style="margin:14px 0 0"></p>
+    </div>
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="panel android-panel">
+        <h3>Top Android app versions</h3>
+        <div class="bars" id="androidVersionBars"></div>
+      </div>
+      <div class="panel ios-panel">
+        <h3>Top iOS app versions</h3>
+        <div class="bars" id="iosVersionOverviewBars"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="compare">
     <div class="section-head">
@@ -660,6 +765,7 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
         <option value="2">2-star only</option>
       </select>
       <select id="themeFilter"><option value="all">All themes</option></select>
+      <select id="versionFilter"><option value="all">All versions</option></select>
       <select id="sortFilter">
         <option value="date-desc">Newest first</option>
         <option value="date-asc">Oldest first</option>
@@ -679,7 +785,8 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
             <th>Theme</th>
             <th>User</th>
             <th>Helpful</th>
-            <th>Version</th>
+            <th>App version</th>
+            <th>Device</th>
             <th>Comment</th>
           </tr>
         </thead>
@@ -697,6 +804,7 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
 const m = DATA.meta;
 const x = DATA.crossPlatform || {};
+const vc = m.versionCoverage || {};
 const androidReviews = DATA.reviews.filter(r => r.platform === 'android');
 const iosReviews = DATA.reviews.filter(r => r.platform === 'ios');
 const STAR = (n) => \`<span class="star s\${n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.7.9-4.8 4.6 1.2 6.6L12 17.8 6 20.7l1.2-6.6L2.4 9.5l6.7-.9L12 2.5z"/></svg>\${n}</span>\`;
@@ -715,9 +823,56 @@ function toast(msg) {
 function shortTheme(name) {
   return String(name || '').replace(' / ', ' · ').replace(' failures', '').replace('App ', '');
 }
+function syncThemeButton() {
+  const theme = document.documentElement.getAttribute('data-theme') || 'light';
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'dark' ? 'Dark' : 'Light';
+}
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('hdfc-theme', next);
+  syncThemeButton();
+  toast(next === 'light' ? 'Switched to light theme' : 'Switched to dark theme');
+});
+syncThemeButton();
 
 document.getElementById('androidCountBtn').textContent = (m.androidTotal || androidReviews.length).toLocaleString();
 document.getElementById('iosCountBtn').textContent = (m.iosTotal || iosReviews.length).toLocaleString();
+
+/* Version + device coverage */
+document.getElementById('coverageCards').innerHTML = [
+  { cls: 'ok', label: 'Android app version', value: (vc.androidWithVersionPct ?? 0) + '%', sub: \`\${Number(vc.androidWithVersion||0).toLocaleString()} of \${(m.androidTotal||0).toLocaleString()} reviews\` },
+  { cls: 'ok', label: 'iOS app version', value: (vc.iosWithVersionPct ?? 0) + '%', sub: \`\${Number(vc.iosWithVersion||0).toLocaleString()} of \${(m.iosTotal||0).toLocaleString()} reviews\` },
+  { cls: 'missing', label: 'Device model', value: 'Not in public API', sub: 'Needs Play Console export' },
+  { cls: 'warn', label: 'Android OS version', value: 'Not in public API', sub: 'Same Console credential path' },
+].map(c => \`<div class="coverage-card \${c.cls}"><div class="c-label">\${esc(c.label)}</div><div class="c-value" style="font-size:1.2rem">\${esc(c.value)}</div><div class="c-sub">\${esc(c.sub)}</div></div>\`).join('');
+document.getElementById('deviceNote').innerHTML =
+  \`<strong style="color:var(--accent)">Device model is not included</strong> in the public Google Play or App Store feeds we scraped.
+  App <strong>version is included</strong> (Android \${vc.androidWithVersionPct ?? 0}%, iOS \${vc.iosWithVersionPct ?? 0}%).
+  To add device + Android OS, bind <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span> and run <span class="mono">node fetch-play-console.mjs</span> — see PLAY-CONSOLE.md.\`;
+
+(function(){
+  const aVers = (DATA.versions || []).slice(0, 8);
+  const iVers = (DATA.iosVersions || []).slice(0, 8);
+  const aMax = Math.max(...aVers.map(v => v.count), 1);
+  const iMax = Math.max(...iVers.map(v => v.count), 1);
+  document.getElementById('androidVersionBars').innerHTML = aVers.map(v => \`
+    <div class="bar-row">
+      <div class="bar-label">v\${esc(v.version)}</div>
+      <div class="bar-track"><div class="bar-fill android" data-w="\${(100*v.count/aMax).toFixed(1)}%"></div></div>
+      <div class="bar-val">\${v.count}</div>
+    </div>\`).join('') || '<p class="muted">No Android versions.</p>';
+  document.getElementById('iosVersionOverviewBars').innerHTML = iVers.map(v => \`
+    <div class="bar-row">
+      <div class="bar-label">v\${esc(v.version)}</div>
+      <div class="bar-track"><div class="bar-fill ios" data-w="\${(100*v.count/iMax).toFixed(1)}%"></div></div>
+      <div class="bar-val">\${v.count}</div>
+    </div>\`).join('') || '<p class="muted">No iOS versions.</p>';
+  requestAnimationFrame(() => {
+    document.querySelectorAll('#androidVersionBars .bar-fill, #iosVersionOverviewBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; });
+  });
+})();
 
 document.getElementById('heroLead').innerHTML =
   \`Separated views for <strong style="color:var(--android)">Android Play</strong> (\${(m.androidTotal||0).toLocaleString()} low-star comments)
@@ -1178,6 +1333,20 @@ DATA.issueDetails.forEach(i => {
   opt.value = i.id; opt.textContent = i.name;
   themeSelect.appendChild(opt);
 });
+const versionSelect = document.getElementById('versionFilter');
+[...new Set(DATA.reviews.map(r => r.version).filter(Boolean))]
+  .sort((a,b) => String(b).localeCompare(String(a), undefined, { numeric: true }))
+  .slice(0, 40)
+  .forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v; opt.textContent = 'v' + v;
+    versionSelect.appendChild(opt);
+  });
+{
+  const opt = document.createElement('option');
+  opt.value = '__none__'; opt.textContent = 'Missing version';
+  versionSelect.appendChild(opt);
+}
 
 let explorerPage = 0;
 const EX_PAGE = 100;
@@ -1186,13 +1355,16 @@ function filteredReviews() {
   const plat = document.getElementById('platformFilter').value;
   const score = document.getElementById('scoreFilter').value;
   const theme = document.getElementById('themeFilter').value;
+  const version = document.getElementById('versionFilter').value;
   const sort = document.getElementById('sortFilter').value;
   let rows = DATA.reviews.filter(r => {
     if (plat !== 'all' && r.platform !== plat) return false;
     if (score !== 'all' && String(r.score) !== score) return false;
     if (theme !== 'all' && r.primary !== theme) return false;
+    if (version === '__none__' && r.version) return false;
+    if (version !== 'all' && version !== '__none__' && r.version !== version) return false;
     if (!q) return true;
-    return ((r.title||'') + ' ' + r.text + ' ' + r.userName + ' ' + (r.version||'') + ' ' + r.primaryName + ' ' + r.platform).toLowerCase().includes(q);
+    return ((r.title||'') + ' ' + r.text + ' ' + r.userName + ' ' + (r.version||'') + ' ' + (r.device||'') + ' ' + r.primaryName + ' ' + r.platform).toLowerCase().includes(q);
   });
   rows = rows.slice().sort((a,b) => {
     if (sort === 'date-asc') return a.date.localeCompare(b.date);
@@ -1224,6 +1396,7 @@ function renderExplorer() {
       <td>\${esc(r.userName)}</td>
       <td>\${r.thumbsUp || '—'}</td>
       <td>\${esc(r.version || '—')}</td>
+      <td class="faint">\${esc(r.device || r.deviceModel || '—')}</td>
       <td class="text-cell">\${r.title ? \`<strong>\${highlight(r.title, q)}</strong><br>\` : ''}\${highlight(r.text, q)}</td>
     </tr>\`).join('');
   let moreBtn = document.getElementById('exMore');
@@ -1238,7 +1411,7 @@ function renderExplorer() {
     moreBtn.textContent = \`Load more (\${rows.length - slice.length} remaining)\`;
   } else if (moreBtn) moreBtn.style.display = 'none';
 }
-['q','platformFilter','scoreFilter','themeFilter','sortFilter'].forEach(id => {
+['q','platformFilter','scoreFilter','themeFilter','versionFilter','sortFilter'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => { explorerPage = 0; renderExplorer(); });
   document.getElementById(id).addEventListener('change', () => { explorerPage = 0; renderExplorer(); });
 });
@@ -1247,8 +1420,8 @@ renderExplorer();
 document.getElementById('exportCsv').addEventListener('click', () => {
   const { rows } = filteredReviews();
   const escCsv = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const lines = [['platform','score','date','theme','userName','thumbsUp','version','title','text'].join(',')].concat(
-    rows.map(r => [r.platform, r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.title, r.text].map(escCsv).join(','))
+  const lines = [['platform','score','date','theme','userName','thumbsUp','version','device','title','text'].join(',')].concat(
+    rows.map(r => [r.platform, r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.device || r.deviceModel || '', r.title, r.text].map(escCsv).join(','))
   );
   const blob = new Blob([lines.join('\\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
@@ -1266,7 +1439,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const sections = ['overview','compare','android','ios','playbook','explorer'];
+const sections = ['overview','versions','compare','android','ios','playbook','explorer'];
 const navLinks = [...document.querySelectorAll('#navLinks a')];
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
