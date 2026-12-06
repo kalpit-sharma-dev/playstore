@@ -396,6 +396,7 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       <a href="#insights" data-nav="insights">Insights</a>
       <a href="#trends" data-nav="trends">Trends</a>
       <a href="#issues" data-nav="issues">All issues</a>
+      <a href="#platforms" data-nav="platforms">iOS + Console</a>
       <a href="#playbook" data-nav="playbook">Fix playbook</a>
       <a href="#fix" data-nav="fix">Fix plan</a>
       <a href="#explorer" data-nav="explorer">Explorer</a>
@@ -477,6 +478,35 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       </div>
     </div>
     <div id="issueList"></div>
+  </section>
+
+  <section class="section" id="platforms">
+    <div class="section-head">
+      <div>
+        <h2>iOS App Store + Play Console</h2>
+        <p>Cross-platform parity for the same 200-day window, plus what a true Play Console export would unlock.</p>
+      </div>
+    </div>
+    <div class="grid grid-2" id="platformKpis"></div>
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="panel">
+        <h3>iOS low-star themes (public API)</h3>
+        <div class="bars" id="iosThemeBars"></div>
+        <div class="faint" id="iosApiNote" style="margin-top:10px"></div>
+      </div>
+      <div class="panel">
+        <h3>Android public enrichment</h3>
+        <div id="androidEnrich"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Play Console status</h3>
+      <div id="playConsoleStatus"></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>iOS customer evidence (sample)</h3>
+      <div id="iosSamples"></div>
+    </div>
   </section>
 
   <section class="section" id="playbook">
@@ -962,7 +992,74 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const sections = ['overview','insights','trends','issues','playbook','fix','explorer'];
+const sections = ['overview','insights','trends','issues','platforms','playbook','fix','explorer'];
+
+/* Platforms / iOS / Play Console */
+(function(){
+  const x = DATA.crossPlatform;
+  if (!x) {
+    document.getElementById('platforms').style.display = 'none';
+    return;
+  }
+  document.getElementById('platformKpis').innerHTML = [
+    { label: 'Android low-star (public)', value: x.android.count.toLocaleString(), sub: \`1★ \${x.android.byScore[1]} · 2★ \${x.android.byScore[2]}\`, cls: 'teal' },
+    { label: 'iOS low-star (public API)', value: x.ios.count.toLocaleString(), sub: \`1★ \${x.ios.byScore[1]} · 2★ \${x.ios.byScore[2]}\`, cls: 'accent' },
+    { label: 'Android developer replies', value: (x.android.developerReplies?.withReplyPct || 0) + '%', sub: 'of public low-star reviews', cls: 'accent' },
+    { label: 'Play Console device export', value: x.playConsole?.available ? 'Ready' : 'Needs secret', sub: x.playConsole?.available ? 'Connected' : 'Bind GOOGLE_PLAY_SERVICE_ACCOUNT_JSON', cls: 'danger' },
+  ].map(s => \`<div class="stat \${s.cls}"><div class="label">\${esc(s.label)}</div><div class="value" style="font-size:1.7rem">\${esc(s.value)}</div><div class="sub">\${esc(s.sub)}</div></div>\`).join('');
+
+  const iosThemes = x.ios.themes || [];
+  const maxI = Math.max(...iosThemes.map(t => t.count), 1);
+  document.getElementById('iosThemeBars').innerHTML = iosThemes.slice(0, 8).map(t => \`
+    <div class="bar-row">
+      <div class="bar-label">\${esc(t.name)}</div>
+      <div class="bar-track"><div class="bar-fill" data-w="\${(100*t.count/maxI).toFixed(1)}%"></div></div>
+      <div class="bar-val">\${t.count}</div>
+    </div>\`).join('');
+  requestAnimationFrame(() => document.querySelectorAll('#iosThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
+  document.getElementById('iosApiNote').textContent = x.ios.apiNote || x.parity?.iosApiCap || '';
+
+  const dr = x.android.developerReplies || {};
+  const vers = (x.android.versions || []).slice(0, 6);
+  document.getElementById('androidEnrich').innerHTML = \`
+    <p class="muted" style="margin-top:0">Public feed already includes developer replies (~\${dr.withReplyPct}%) and app version (~\${vers[0] ? 'yes' : 'partial'}). Device model / OS still need Console.</p>
+    <div class="faint" style="margin:8px 0">Generic template reply rate: <strong style="color:var(--text)">\${dr.genericTemplatePct || 0}%</strong></div>
+    <div class="bars">
+      \${vers.map(v => \`
+        <div class="bar-row">
+          <div class="bar-label">v\${esc(v.version)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:\${v.pct}%"></div></div>
+          <div class="bar-val">\${v.count}</div>
+        </div>\`).join('')}
+    </div>
+    <div class="faint" style="margin-top:10px">Sample bank replies</div>
+    \${(dr.sampleReplies||[]).slice(0,3).map(s => \`<div class="quote">\${STAR(s.score)} <span class="faint">\${esc(s.date)}</span><br><strong style="color:var(--text)">Review:</strong> \${esc(s.review)}<br><strong style="color:var(--accent2)">Reply:</strong> \${esc(s.reply)}</div>\`).join('')}
+  \`;
+
+  const pc = x.playConsole || {};
+  document.getElementById('playConsoleStatus').innerHTML = pc.available
+    ? \`<p class="muted">Play Console connected. Exported reviews: <strong>\${pc.count || 'see play-console-export.json'}</strong>.</p>\`
+    : \`<p class="muted" style="margin-top:0"><strong style="color:var(--accent)">Not connected.</strong> \${esc(pc.reason || 'No service-account secret bound')}.</p>
+       <ul style="color:var(--muted);font-size:0.92rem">
+         <li>Device model + Android OS per review are <em>not</em> in the public API</li>
+         <li>Bind Cursor secret <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span></li>
+         <li>Then run <span class="mono">node fetch-play-console.mjs</span> (see <span class="mono">PLAY-CONSOLE.md</span>)</li>
+         <li>Until then, use public reply + version enrichment above</li>
+       </ul>\`;
+
+  document.getElementById('iosSamples').innerHTML = (x.ios.samples || []).slice(0, 12).map(s => \`
+    <div class="review">
+      <div class="review-top">
+        \${STAR(s.score)}
+        <span class="faint">\${esc(s.date)}</span>
+        <span class="faint">v\${esc(s.version || '—')}</span>
+        <span class="badge neutral">\${esc(s.primaryName || '')}</span>
+      </div>
+      \${s.title ? \`<div style="font-weight:700;margin-bottom:4px">\${esc(s.title)}</div>\` : ''}
+      <p class="review-text">\${esc(s.text)}</p>
+    </div>\`).join('') || '<p class="muted">No iOS samples.</p>';
+})();
+
 const navLinks = [...document.querySelectorAll('#navLinks a')];
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -974,7 +1071,7 @@ const io = new IntersectionObserver((entries) => {
 sections.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 document.getElementById('footerNote').innerHTML =
-  \`Source: \${esc(m.note)} Generated \${esc(m.generatedLabel)}. Fonts: Bricolage Grotesque + Plus Jakarta Sans (embedded). Full public 1-star + 2-star comment set embedded for offline use. Artifacts: low-star-60d.csv, FIX-PLAN.md, categorized-report.json.\`;
+  \`Source: \${esc(m.note)} Generated \${esc(m.generatedLabel)}. Fonts: Bricolage Grotesque + Plus Jakarta Sans (embedded). Android + iOS public 1★/2★ (200d) embedded; Play Console device export optional via PLAY-CONSOLE.md.\`;
 </script>
 </body>
 </html>`;

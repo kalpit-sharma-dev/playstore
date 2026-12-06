@@ -694,6 +694,10 @@ const fmtIST = (d) =>
     year: 'numeric',
   });
 
+const cross = fs.existsSync('./cross-platform.json')
+  ? JSON.parse(fs.readFileSync('./cross-platform.json', 'utf8'))
+  : null;
+
 const payload = {
   meta: {
     appName: report.meta.appName || low.appName,
@@ -729,6 +733,7 @@ const payload = {
   versions: versionTop(reviews, 12),
   daily: daily(reviews),
   reviews,
+  crossPlatform: cross,
 };
 
 fs.writeFileSync('./dashboard-data.json', JSON.stringify(payload));

@@ -1,0 +1,12 @@
+{
+  "available": false,
+  "reason": "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON not set",
+  "packageName": "com.hdfcbank.android.now",
+  "publicFallback": {
+    "replies": true,
+    "versions": true,
+    "devices": false,
+    "fullExport": false
+  },
+  "checkedAt": "2026-12-06T13:27:11.665Z"
+}
