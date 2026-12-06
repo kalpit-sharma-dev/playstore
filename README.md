@@ -1,34 +1,33 @@
 # Play Store review analysis
 
-## HDFC Bank App: Banking & Cards (1★ + 2★, last 60 days)
+## HDFC Bank App: Banking & Cards (1★ + 2★, last 200 days)
 
 Analysis of public Google Play **1-star and 2-star reviews with comments** for
 [`com.hdfcbank.android.now`](https://play.google.com/store/apps/details?id=com.hdfcbank.android.now&hl=en_IN&gl=IN).
 
-See **[`hdfc-reviews/FIX-PLAN.md`](hdfc-reviews/FIX-PLAN.md)** for the categorized backlog and fix form.
+### Open first
 
-### Quick start
+- **`hdfc-reviews/dashboard.html`** — interactive dashboard + **fix playbook** (root causes, verify steps, done-when, telemetry, evidence)
+- **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
+- **`hdfc-reviews/low-star.csv`** — all comments
+
+### Rebuild
 
 ```bash
 cd hdfc-reviews
 npm install
-node fetch-reviews.mjs   # pulls 1★ + 2★ reviews (IN, last 60 days)
-node categorize.mjs      # themes + CSVs + report JSON
+node fetch-reviews.mjs                                    # last 200 days, 1★+2★
+node categorize.mjs
+node build-dashboard-data.mjs && node generate-dashboard-html.mjs
 ```
 
 ### Key artifacts
 
 | File | Description |
 |------|-------------|
-| `hdfc-reviews/dashboard.html` | **Interactive HTML dashboard** (open in browser) |
-| `hdfc-reviews/low-star-60d.csv` | All **1★ + 2★** comments |
-| `hdfc-reviews/one-star-60d.csv` | 1★ only |
-| `hdfc-reviews/two-star-60d.csv` | 2★ only |
-| `hdfc-reviews/categorized-report.json` | Theme counts (combined + by rating) |
-| `hdfc-reviews/FIX-PLAN.md` | Prioritized fix backlog |
-
-```bash
-# Rebuild dashboard after re-fetch
-node build-dashboard-data.mjs && node generate-dashboard-html.mjs
-# Then open dashboard.html (or: python3 -m http.server 8765)
-```
+| `dashboard.html` | Full intelligence + fix playbook UI |
+| `low-star.json` / `low-star-200d.json` | Combined raw reviews |
+| `low-star.csv` / `low-star-200d.csv` | Combined CSV |
+| `one-star.csv` / `two-star.csv` | Per-rating CSV |
+| `categorized-report.json` | Theme counts + samples |
+| `FIX-PLAN.md` | Prioritized fix backlog |

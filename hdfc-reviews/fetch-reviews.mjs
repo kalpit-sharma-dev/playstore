@@ -2,8 +2,8 @@ import gplay from 'google-play-scraper';
 import fs from 'fs';
 
 const APP_ID = 'com.hdfcbank.android.now';
-const DAYS = 60;
-const MAX_PAGES = 80;
+const DAYS = 200;
+const MAX_PAGES = 250; // 1★ volume is high; paginate until cutoff
 const PAGE_SIZE = 150;
 const STARS = [1, 2];
 const cutoff = Date.now() - DAYS * 24 * 60 * 60 * 1000;
@@ -129,9 +129,11 @@ for (const stars of STARS) {
     count: list.length,
     reviews: list,
   };
-  const name = stars === 1 ? 'one-star-60d.json' : 'two-star-60d.json';
+  const name = stars === 1 ? `one-star-${DAYS}d.json` : `two-star-${DAYS}d.json`;
+  const canonical = stars === 1 ? 'one-star.json' : 'two-star.json';
   fs.writeFileSync(`/workspace/hdfc-reviews/${name}`, JSON.stringify(single, null, 2));
-  console.log(`Saved ${list.length} ${stars}★ → ${name}`);
+  fs.writeFileSync(`/workspace/hdfc-reviews/${canonical}`, JSON.stringify(single, null, 2));
+  console.log(`Saved ${list.length} ${stars}★ → ${name} (+ ${canonical})`);
 }
 
 allReviews.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -146,5 +148,8 @@ const combined = {
   byScore,
   reviews: allReviews,
 };
+fs.writeFileSync(`/workspace/hdfc-reviews/low-star-${DAYS}d.json`, JSON.stringify(combined, null, 2));
+fs.writeFileSync('/workspace/hdfc-reviews/low-star.json', JSON.stringify(combined, null, 2));
+// Keep legacy filename for older scripts during transition
 fs.writeFileSync('/workspace/hdfc-reviews/low-star-60d.json', JSON.stringify(combined, null, 2));
-console.log(`\nCombined ${allReviews.length} reviews (byScore=${JSON.stringify(byScore)}) → low-star-60d.json`);
+console.log(`\nCombined ${allReviews.length} reviews (byScore=${JSON.stringify(byScore)}) → low-star-${DAYS}d.json / low-star.json`);

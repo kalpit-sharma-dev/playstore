@@ -3,123 +3,203 @@
     "appId": "com.hdfcbank.android.now",
     "appName": "HDFC Bank App: Banking & Cards",
     "developer": "HDFC BANK",
-    "appScore": 4.545102,
-    "appRatings": 1408892,
+    "appScore": 4.5450263,
+    "appRatings": 1408897,
     "appVersion": "11.1.0",
     "playUrl": "https://play.google.com/store/apps/details?id=com.hdfcbank.android.now&hl=en_IN&gl=IN",
-    "days": 60,
-    "cutoffISO": "2026-10-07T11:59:11.728Z",
-    "fetchedAt": "2026-12-06T11:59:13.158Z",
+    "days": 200,
+    "cutoffISO": "2026-05-20T12:51:33.665Z",
+    "fetchedAt": "2026-12-06T12:52:17.166Z",
     "ratingsIncluded": [
       1,
       2
     ],
-    "totalReviews": 2391,
+    "totalReviews": 6976,
     "byScore": {
-      "1": 2128,
-      "2": 263
+      "1": 6080,
+      "2": 896
     },
     "note": "Source: public Google Play review feed filtered to 1★ and 2★, sorted newest, country=IN."
   },
   "combined": {
     "primaryCounts": [
       {
-        "id": "network_errors",
-        "name": "Network / connectivity / timeout errors",
-        "count": 560,
-        "pct": 23.4
-      },
-      {
         "id": "other",
         "name": "Other / unclear / general dissatisfaction",
-        "count": 525,
-        "pct": 22
+        "count": 1911,
+        "pct": 27.4
       },
       {
-        "id": "login_auth",
-        "name": "Login / Authentication failures",
-        "count": 484,
-        "pct": 20.2
+        "id": "network_errors",
+        "name": "Network / connectivity / timeout errors",
+        "count": 1338,
+        "pct": 19.2
       },
       {
         "id": "crash_stability",
         "name": "App crash / freeze / won't open",
-        "count": 388,
-        "pct": 16.2
+        "count": 1162,
+        "pct": 16.7
       },
       {
-        "id": "ux_performance",
-        "name": "Poor UX / design / performance",
-        "count": 136,
-        "pct": 5.7
+        "id": "login_auth",
+        "name": "Login / Authentication failures",
+        "count": 1118,
+        "pct": 16
       },
       {
         "id": "update_install",
         "name": "Update / install / device compatibility",
-        "count": 106,
-        "pct": 4.4
+        "count": 407,
+        "pct": 5.8
+      },
+      {
+        "id": "ux_performance",
+        "name": "Poor UX / design / performance",
+        "count": 363,
+        "pct": 5.2
       },
       {
         "id": "cards",
         "name": "Credit / debit card management issues",
-        "count": 74,
+        "count": 213,
         "pct": 3.1
       },
       {
         "id": "upi_payments",
         "name": "UPI / payments / transfers failures",
-        "count": 38,
-        "pct": 1.6
+        "count": 169,
+        "pct": 2.4
       },
       {
         "id": "customer_support",
         "name": "Customer support / complaint resolution",
-        "count": 23,
-        "pct": 1
+        "count": 85,
+        "pct": 1.2
       },
       {
         "id": "balance_statement",
         "name": "Balance / statement / account view issues",
-        "count": 20,
-        "pct": 0.8
-      },
-      {
-        "id": "offers_rewards",
-        "name": "Offers / rewards / cashback issues",
-        "count": 15,
-        "pct": 0.6
-      },
-      {
-        "id": "loans_fd",
-        "name": "Loans / FD / investment features",
-        "count": 11,
-        "pct": 0.5
+        "count": 74,
+        "pct": 1.1
       },
       {
         "id": "charges_fees",
         "name": "Unexpected charges / fees / deductions",
-        "count": 6,
-        "pct": 0.3
+        "count": 55,
+        "pct": 0.8
+      },
+      {
+        "id": "loans_fd",
+        "name": "Loans / FD / investment features",
+        "count": 41,
+        "pct": 0.6
+      },
+      {
+        "id": "offers_rewards",
+        "name": "Offers / rewards / cashback issues",
+        "count": 25,
+        "pct": 0.4
       },
       {
         "id": "kyc_profile",
         "name": "KYC / profile / video KYC / account freeze",
-        "count": 5,
+        "count": 15,
         "pct": 0.2
       }
     ],
     "weeklyVolume": [
       {
+        "weekStart": "2026-05-17",
+        "count": 78
+      },
+      {
+        "weekStart": "2026-05-24",
+        "count": 170
+      },
+      {
+        "weekStart": "2026-05-31",
+        "count": 224
+      },
+      {
+        "weekStart": "2026-06-07",
+        "count": 297
+      },
+      {
+        "weekStart": "2026-06-14",
+        "count": 192
+      },
+      {
+        "weekStart": "2026-06-21",
+        "count": 166
+      },
+      {
+        "weekStart": "2026-06-28",
+        "count": 216
+      },
+      {
+        "weekStart": "2026-07-05",
+        "count": 176
+      },
+      {
+        "weekStart": "2026-07-12",
+        "count": 171
+      },
+      {
+        "weekStart": "2026-07-19",
+        "count": 134
+      },
+      {
+        "weekStart": "2026-07-26",
+        "count": 170
+      },
+      {
+        "weekStart": "2026-08-02",
+        "count": 213
+      },
+      {
+        "weekStart": "2026-08-09",
+        "count": 151
+      },
+      {
+        "weekStart": "2026-08-16",
+        "count": 163
+      },
+      {
+        "weekStart": "2026-08-23",
+        "count": 191
+      },
+      {
+        "weekStart": "2026-08-30",
+        "count": 297
+      },
+      {
+        "weekStart": "2026-09-06",
+        "count": 253
+      },
+      {
+        "weekStart": "2026-09-13",
+        "count": 194
+      },
+      {
+        "weekStart": "2026-09-20",
+        "count": 243
+      },
+      {
+        "weekStart": "2026-09-27",
+        "count": 581
+      },
+      {
         "weekStart": "2026-10-04",
-        "count": 249
+        "count": 554
       },
       {
         "weekStart": "2026-10-11",
-        "count": 393
+        "count": 392
       },
       {
         "weekStart": "2026-10-18",
-        "count": 310
+        "count": 309
       },
       {
         "weekStart": "2026-10-25",
@@ -143,215 +223,295 @@
       },
       {
         "weekStart": "2026-11-29",
-        "count": 240
+        "count": 242
       }
     ],
     "signalMentions": [
       {
         "name": "Slow/loading",
-        "count": 884,
-        "pct": 37
+        "count": 2023,
+        "pct": 29
       },
       {
         "name": "App not opening",
-        "count": 118,
-        "pct": 4.9
+        "count": 331,
+        "pct": 4.7
       },
       {
         "name": "Crash",
-        "count": 66,
-        "pct": 2.8
+        "count": 233,
+        "pct": 3.3
       },
       {
         "name": "MPIN issues",
-        "count": 61,
-        "pct": 2.6
-      },
-      {
-        "name": "Biometric",
-        "count": 55,
-        "pct": 2.3
-      },
-      {
-        "name": "Balance issues",
-        "count": 37,
-        "pct": 1.5
+        "count": 138,
+        "pct": 2
       },
       {
         "name": "UPI mentioned",
-        "count": 33,
-        "pct": 1.4
+        "count": 130,
+        "pct": 1.9
       },
       {
         "name": "After update",
-        "count": 26,
-        "pct": 1.1
+        "count": 110,
+        "pct": 1.6
       },
       {
         "name": "Customer care",
-        "count": 24,
-        "pct": 1
+        "count": 105,
+        "pct": 1.5
+      },
+      {
+        "name": "Biometric",
+        "count": 101,
+        "pct": 1.4
+      },
+      {
+        "name": "Balance issues",
+        "count": 95,
+        "pct": 1.4
       },
       {
         "name": "OTP issues",
-        "count": 12,
+        "count": 37,
         "pct": 0.5
       }
     ]
   },
   "byRating": {
     "1": {
-      "count": 2128,
+      "count": 6080,
       "primaryCounts": [
-        {
-          "id": "network_errors",
-          "name": "Network / connectivity / timeout errors",
-          "count": 489,
-          "pct": 23
-        },
         {
           "id": "other",
           "name": "Other / unclear / general dissatisfaction",
-          "count": 478,
-          "pct": 22.5
+          "count": 1628,
+          "pct": 26.8
         },
         {
-          "id": "login_auth",
-          "name": "Login / Authentication failures",
-          "count": 425,
-          "pct": 20
+          "id": "network_errors",
+          "name": "Network / connectivity / timeout errors",
+          "count": 1133,
+          "pct": 18.6
         },
         {
           "id": "crash_stability",
           "name": "App crash / freeze / won't open",
-          "count": 341,
-          "pct": 16
+          "count": 1049,
+          "pct": 17.3
         },
         {
-          "id": "ux_performance",
-          "name": "Poor UX / design / performance",
-          "count": 123,
-          "pct": 5.8
+          "id": "login_auth",
+          "name": "Login / Authentication failures",
+          "count": 973,
+          "pct": 16
         },
         {
           "id": "update_install",
           "name": "Update / install / device compatibility",
-          "count": 95,
-          "pct": 4.5
+          "count": 368,
+          "pct": 6.1
+        },
+        {
+          "id": "ux_performance",
+          "name": "Poor UX / design / performance",
+          "count": 327,
+          "pct": 5.4
         },
         {
           "id": "cards",
           "name": "Credit / debit card management issues",
-          "count": 67,
+          "count": 187,
           "pct": 3.1
         },
         {
           "id": "upi_payments",
           "name": "UPI / payments / transfers failures",
-          "count": 38,
-          "pct": 1.8
+          "count": 143,
+          "pct": 2.4
         },
         {
           "id": "customer_support",
           "name": "Customer support / complaint resolution",
-          "count": 21,
-          "pct": 1
+          "count": 78,
+          "pct": 1.3
         },
         {
           "id": "balance_statement",
           "name": "Balance / statement / account view issues",
-          "count": 18,
-          "pct": 0.8
-        },
-        {
-          "id": "offers_rewards",
-          "name": "Offers / rewards / cashback issues",
-          "count": 12,
-          "pct": 0.6
-        },
-        {
-          "id": "loans_fd",
-          "name": "Loans / FD / investment features",
-          "count": 11,
-          "pct": 0.5
+          "count": 67,
+          "pct": 1.1
         },
         {
           "id": "charges_fees",
           "name": "Unexpected charges / fees / deductions",
-          "count": 6,
+          "count": 53,
+          "pct": 0.9
+        },
+        {
+          "id": "loans_fd",
+          "name": "Loans / FD / investment features",
+          "count": 40,
+          "pct": 0.7
+        },
+        {
+          "id": "offers_rewards",
+          "name": "Offers / rewards / cashback issues",
+          "count": 20,
           "pct": 0.3
         },
         {
           "id": "kyc_profile",
           "name": "KYC / profile / video KYC / account freeze",
-          "count": 4,
+          "count": 14,
           "pct": 0.2
         }
       ],
       "signalMentions": [
         {
           "name": "Slow/loading",
-          "count": 768,
-          "pct": 36.1
+          "count": 1725,
+          "pct": 28.4
         },
         {
           "name": "App not opening",
-          "count": 106,
-          "pct": 5
+          "count": 300,
+          "pct": 4.9
         },
         {
           "name": "Crash",
-          "count": 58,
-          "pct": 2.7
+          "count": 211,
+          "pct": 3.5
         },
         {
           "name": "MPIN issues",
-          "count": 52,
-          "pct": 2.4
-        },
-        {
-          "name": "Biometric",
-          "count": 48,
-          "pct": 2.3
-        },
-        {
-          "name": "Balance issues",
-          "count": 34,
-          "pct": 1.6
+          "count": 118,
+          "pct": 1.9
         },
         {
           "name": "UPI mentioned",
-          "count": 29,
-          "pct": 1.4
+          "count": 106,
+          "pct": 1.7
         },
         {
           "name": "After update",
-          "count": 25,
-          "pct": 1.2
+          "count": 100,
+          "pct": 1.6
         },
         {
           "name": "Customer care",
-          "count": 23,
-          "pct": 1.1
+          "count": 99,
+          "pct": 1.6
+        },
+        {
+          "name": "Biometric",
+          "count": 88,
+          "pct": 1.4
+        },
+        {
+          "name": "Balance issues",
+          "count": 84,
+          "pct": 1.4
         },
         {
           "name": "OTP issues",
-          "count": 10,
+          "count": 31,
           "pct": 0.5
         }
       ],
       "weeklyVolume": [
         {
+          "weekStart": "2026-05-17",
+          "count": 67
+        },
+        {
+          "weekStart": "2026-05-24",
+          "count": 151
+        },
+        {
+          "weekStart": "2026-05-31",
+          "count": 191
+        },
+        {
+          "weekStart": "2026-06-07",
+          "count": 253
+        },
+        {
+          "weekStart": "2026-06-14",
+          "count": 158
+        },
+        {
+          "weekStart": "2026-06-21",
+          "count": 140
+        },
+        {
+          "weekStart": "2026-06-28",
+          "count": 179
+        },
+        {
+          "weekStart": "2026-07-05",
+          "count": 149
+        },
+        {
+          "weekStart": "2026-07-12",
+          "count": 149
+        },
+        {
+          "weekStart": "2026-07-19",
+          "count": 115
+        },
+        {
+          "weekStart": "2026-07-26",
+          "count": 144
+        },
+        {
+          "weekStart": "2026-08-02",
+          "count": 183
+        },
+        {
+          "weekStart": "2026-08-09",
+          "count": 128
+        },
+        {
+          "weekStart": "2026-08-16",
+          "count": 134
+        },
+        {
+          "weekStart": "2026-08-23",
+          "count": 163
+        },
+        {
+          "weekStart": "2026-08-30",
+          "count": 256
+        },
+        {
+          "weekStart": "2026-09-06",
+          "count": 224
+        },
+        {
+          "weekStart": "2026-09-13",
+          "count": 174
+        },
+        {
+          "weekStart": "2026-09-20",
+          "count": 211
+        },
+        {
+          "weekStart": "2026-09-27",
+          "count": 515
+        },
+        {
           "weekStart": "2026-10-04",
-          "count": 228
+          "count": 496
         },
         {
           "weekStart": "2026-10-11",
-          "count": 351
+          "count": 350
         },
         {
           "weekStart": "2026-10-18",
-          "count": 271
+          "count": 270
         },
         {
           "weekStart": "2026-10-25",
@@ -375,154 +535,234 @@
         },
         {
           "weekStart": "2026-11-29",
-          "count": 222
+          "count": 224
         }
       ]
     },
     "2": {
-      "count": 263,
+      "count": 896,
       "primaryCounts": [
+        {
+          "id": "other",
+          "name": "Other / unclear / general dissatisfaction",
+          "count": 283,
+          "pct": 31.6
+        },
         {
           "id": "network_errors",
           "name": "Network / connectivity / timeout errors",
-          "count": 71,
-          "pct": 27
+          "count": 205,
+          "pct": 22.9
         },
         {
           "id": "login_auth",
           "name": "Login / Authentication failures",
-          "count": 59,
-          "pct": 22.4
+          "count": 145,
+          "pct": 16.2
         },
         {
           "id": "crash_stability",
           "name": "App crash / freeze / won't open",
-          "count": 47,
-          "pct": 17.9
-        },
-        {
-          "id": "other",
-          "name": "Other / unclear / general dissatisfaction",
-          "count": 47,
-          "pct": 17.9
-        },
-        {
-          "id": "ux_performance",
-          "name": "Poor UX / design / performance",
-          "count": 13,
-          "pct": 4.9
+          "count": 113,
+          "pct": 12.6
         },
         {
           "id": "update_install",
           "name": "Update / install / device compatibility",
-          "count": 11,
-          "pct": 4.2
+          "count": 39,
+          "pct": 4.4
+        },
+        {
+          "id": "ux_performance",
+          "name": "Poor UX / design / performance",
+          "count": 36,
+          "pct": 4
+        },
+        {
+          "id": "upi_payments",
+          "name": "UPI / payments / transfers failures",
+          "count": 26,
+          "pct": 2.9
         },
         {
           "id": "cards",
           "name": "Credit / debit card management issues",
-          "count": 7,
-          "pct": 2.7
-        },
-        {
-          "id": "offers_rewards",
-          "name": "Offers / rewards / cashback issues",
-          "count": 3,
-          "pct": 1.1
+          "count": 26,
+          "pct": 2.9
         },
         {
           "id": "balance_statement",
           "name": "Balance / statement / account view issues",
-          "count": 2,
+          "count": 7,
           "pct": 0.8
         },
         {
           "id": "customer_support",
           "name": "Customer support / complaint resolution",
-          "count": 2,
+          "count": 7,
           "pct": 0.8
+        },
+        {
+          "id": "offers_rewards",
+          "name": "Offers / rewards / cashback issues",
+          "count": 5,
+          "pct": 0.6
+        },
+        {
+          "id": "charges_fees",
+          "name": "Unexpected charges / fees / deductions",
+          "count": 2,
+          "pct": 0.2
         },
         {
           "id": "kyc_profile",
           "name": "KYC / profile / video KYC / account freeze",
           "count": 1,
-          "pct": 0.4
-        },
-        {
-          "id": "upi_payments",
-          "name": "UPI / payments / transfers failures",
-          "count": 0,
-          "pct": 0
-        },
-        {
-          "id": "charges_fees",
-          "name": "Unexpected charges / fees / deductions",
-          "count": 0,
-          "pct": 0
+          "pct": 0.1
         },
         {
           "id": "loans_fd",
           "name": "Loans / FD / investment features",
-          "count": 0,
-          "pct": 0
+          "count": 1,
+          "pct": 0.1
         }
       ],
       "signalMentions": [
         {
           "name": "Slow/loading",
-          "count": 116,
-          "pct": 44.1
+          "count": 298,
+          "pct": 33.3
         },
         {
           "name": "App not opening",
-          "count": 12,
-          "pct": 4.6
-        },
-        {
-          "name": "MPIN issues",
-          "count": 9,
-          "pct": 3.4
-        },
-        {
-          "name": "Crash",
-          "count": 8,
-          "pct": 3
-        },
-        {
-          "name": "Biometric",
-          "count": 7,
-          "pct": 2.7
+          "count": 31,
+          "pct": 3.5
         },
         {
           "name": "UPI mentioned",
-          "count": 4,
+          "count": 24,
+          "pct": 2.7
+        },
+        {
+          "name": "Crash",
+          "count": 22,
+          "pct": 2.5
+        },
+        {
+          "name": "MPIN issues",
+          "count": 20,
+          "pct": 2.2
+        },
+        {
+          "name": "Biometric",
+          "count": 13,
           "pct": 1.5
         },
         {
           "name": "Balance issues",
-          "count": 3,
-          "pct": 1.1
-        },
-        {
-          "name": "OTP issues",
-          "count": 2,
-          "pct": 0.8
+          "count": 11,
+          "pct": 1.2
         },
         {
           "name": "After update",
-          "count": 1,
-          "pct": 0.4
+          "count": 10,
+          "pct": 1.1
         },
         {
           "name": "Customer care",
-          "count": 1,
-          "pct": 0.4
+          "count": 6,
+          "pct": 0.7
+        },
+        {
+          "name": "OTP issues",
+          "count": 6,
+          "pct": 0.7
         }
       ],
       "weeklyVolume": [
         {
+          "weekStart": "2026-05-17",
+          "count": 11
+        },
+        {
+          "weekStart": "2026-05-24",
+          "count": 19
+        },
+        {
+          "weekStart": "2026-05-31",
+          "count": 33
+        },
+        {
+          "weekStart": "2026-06-07",
+          "count": 44
+        },
+        {
+          "weekStart": "2026-06-14",
+          "count": 34
+        },
+        {
+          "weekStart": "2026-06-21",
+          "count": 26
+        },
+        {
+          "weekStart": "2026-06-28",
+          "count": 37
+        },
+        {
+          "weekStart": "2026-07-05",
+          "count": 27
+        },
+        {
+          "weekStart": "2026-07-12",
+          "count": 22
+        },
+        {
+          "weekStart": "2026-07-19",
+          "count": 19
+        },
+        {
+          "weekStart": "2026-07-26",
+          "count": 26
+        },
+        {
+          "weekStart": "2026-08-02",
+          "count": 30
+        },
+        {
+          "weekStart": "2026-08-09",
+          "count": 23
+        },
+        {
+          "weekStart": "2026-08-16",
+          "count": 29
+        },
+        {
+          "weekStart": "2026-08-23",
+          "count": 28
+        },
+        {
+          "weekStart": "2026-08-30",
+          "count": 41
+        },
+        {
+          "weekStart": "2026-09-06",
+          "count": 29
+        },
+        {
+          "weekStart": "2026-09-13",
+          "count": 20
+        },
+        {
+          "weekStart": "2026-09-20",
+          "count": 32
+        },
+        {
+          "weekStart": "2026-09-27",
+          "count": 66
+        },
+        {
           "weekStart": "2026-10-04",
-          "count": 21
+          "count": 58
         },
         {
           "weekStart": "2026-10-11",
@@ -563,13 +803,53 @@
     {
       "id": "login_auth",
       "name": "Login / Authentication failures",
-      "primaryCount": 484,
-      "multiLabelCount": 484,
+      "primaryCount": 1118,
+      "multiLabelCount": 1118,
       "byScore": {
-        "1": 425,
-        "2": 59
+        "1": 973,
+        "2": 145
       },
       "samples": [
+        {
+          "date": "2026-09-29",
+          "score": 1,
+          "thumbsUp": 135,
+          "version": "11.1.0",
+          "text": "I've had constant trouble logging in. More often than not, the app won't let me in at all, whether it's a failed authentication loop, a timeout, or an error with no explanation. When I'm trying to check a balance or make a time-sensitive payment, that's a serious problem. A banking app has one core job: to be available",
+          "userName": "ashish ghosh"
+        },
+        {
+          "date": "2026-09-12",
+          "score": 1,
+          "thumbsUp": 75,
+          "version": "11.0.1",
+          "text": "App is too slow. Click on the mobile app to put mpin, it atleast takes 5 seconds for the keypad to come. And i have to forcefully scroll down to put mpin. Then when putting the mpin also, the numbers get typed in too slow. After the app is opened for checking balance by clicking on view balance takes another 3 seconds ",
+          "userName": "Geetesh Dodwani"
+        },
+        {
+          "date": "2026-08-31",
+          "score": 1,
+          "thumbsUp": 49,
+          "version": "11.0.1",
+          "text": "Absolutely frustrated by this app, it takes atleast 5mns with multiple attempts just to login. After getting into login screen the loading screen keeps spinning for ages! had to quit the app, turn off wifi keeping data, turning data off keeping wifi on nothing works. so many times I had to login via website to use bank",
+          "userName": "Nupur A"
+        },
+        {
+          "date": "2026-08-05",
+          "score": 1,
+          "thumbsUp": 35,
+          "version": "10.1.6",
+          "text": "If there were an option to give no stars, I would. These updates are completely useless. Every update seems to introduce a new problem. The login process constantly fails after the extra verification step because the app crashes. Now, after installing the latest update from the Play Store, the app says I don't have the",
+          "userName": "sachin chavan"
+        },
+        {
+          "date": "2026-06-07",
+          "score": 1,
+          "thumbsUp": 32,
+          "version": "9.0.4",
+          "text": "This is the worst banking application I have ever used. I have been unable to log in since morning. The MPIN login is not working, and even the \"Forgot MPIN\" option fails to respond. I reinstalled the application, but now the mobile number verification is also not working. I tried contacting customer support, but I was",
+          "userName": "keerthan reddy"
+        },
         {
           "date": "2026-10-18",
           "score": 1,
@@ -587,68 +867,28 @@
           "userName": "Shanoj Devassy"
         },
         {
-          "date": "2026-10-09",
+          "date": "2026-09-05",
           "score": 1,
-          "thumbsUp": 14,
-          "version": "11.1.0",
-          "text": "The app is a shame. Multiple tickets raised with support, still issues persists with login. it may work once in a blue moon, but most days it is not.",
-          "userName": "Prasanth K V"
+          "thumbsUp": 16,
+          "version": "11.0.1",
+          "text": "I guess the app has become the worst after upgrading...I need to always switchoff and on the mobile because every time I try to login it says I'm offline....eventhough I have proper network connection. for every task I do..it takes soooo long to go to the next page..I guess icici application is much faster and better..",
+          "userName": "Padma Gomatam"
         },
         {
-          "date": "2026-11-29",
+          "date": "2026-09-16",
           "score": 1,
-          "thumbsUp": 12,
-          "version": "11.1.0",
-          "text": "I've had constant trouble logging in due to authentication loops, biometric failures, and unexplained errors. Even when I get in, mid-session logouts and frozen screens make it impossible to rely on for time-sensitive payments. With no outage alerts or helpful support beyond \"reinstall the app,\" I can't trust this app ",
-          "userName": "Mr Arun"
+          "thumbsUp": 16,
+          "version": "11.0.1",
+          "text": "The app forces you to use its own keyboard to enter the password instead of your phone’s keyboard, but the keyboard doesn’t even have basic special characters like an underscore (_). This makes it impossible to log in with certain net banking passwords. How can something as basic as a login keyboard be this poorly desi",
+          "userName": "Sahil Sahni"
         },
         {
-          "date": "2026-10-13",
+          "date": "2026-08-19",
           "score": 1,
-          "thumbsUp": 9,
-          "version": "11.1.0",
-          "text": "This app used to be very smooth and fast but for the past few weeks, it has become extremely slow. Previously, I could log in using my fingerprint, but now I have to enter an MPIN, which is very slow; typing the MPIN takes 15-20 seconds, and the app is very slow to open after that as well. I'm already using latest vers",
-          "userName": "Adarsh Thakur"
-        },
-        {
-          "date": "2026-10-13",
-          "score": 1,
-          "thumbsUp": 9,
-          "version": "11.1.0",
-          "text": "I am trying to set up the app while trying to input my password I see the keyboard provided by the HDFC app is missing my symbol. There is no way to paste the password either and so I can't proceed with the setup stage itself. The mobile app team should sync with the back end team for confirming the password rules so t",
-          "userName": "Kamal Gandhi"
-        },
-        {
-          "date": "2026-10-10",
-          "score": 2,
-          "thumbsUp": 6,
-          "version": "11.1.0",
-          "text": "This app works really very slow and most of the time it is unable to login to account and get it's access. Speed is very slow as compared to other banking apps. Even BOI and kotak apps works fast on my phone. when I want to do any transaction most of the time I get error message like \"It's not you, it's us\". and couldn",
-          "userName": "ranjit khamgal"
-        },
-        {
-          "date": "2026-10-18",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "After the last updates, the app goes into sleep mode and takes a long time to wake up. It takes approximately 1 minute and 10 seconds just to activate the biometric fingerprint scanner. After that, it takes more than one minute to open the app interface, and sometimes it fails to log in completely. The app has become e",
-          "userName": "Kaustubh Kamble"
-        },
-        {
-          "date": "2026-11-27",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "The worst banking app now. After recent updates, the time taken to open the app is more than 2 mins. Sometimes it will not open also. The same feedback I have received from many people using this. App is very slow. Please have this issue rectified. Who ever replied to comment, youself download and try using this app an",
-          "userName": "Prajin K"
-        },
-        {
-          "date": "2026-10-17",
-          "score": 1,
-          "thumbsUp": 3,
-          "version": "11.1.0",
-          "text": "Extremely pathetic UX! The app is so slow jland lags so much, that even a simple login takes almost a minute to complete because their virtual keyboard practically refused to load! Only then do you realise that the flows and functions within the app aren't any better! each and every flow, every single click, every sing",
-          "userName": "VIVEK JAIN"
+          "thumbsUp": 15,
+          "version": "11.0.1",
+          "text": "Password keyboard does not have all eligible characters. How are we supposed to log in? Specifically the character ^ is not available on the in app keyboard making it impossible to log in with your netbanking password if your password includes that character. Copying and pasting is not possible either. Don't know how m",
+          "userName": "Gerard de Souza"
         }
       ],
       "samples2Star": [
@@ -661,49 +901,57 @@
           "userName": "ranjit khamgal"
         },
         {
-          "date": "2026-11-06",
+          "date": "2026-08-24",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "nowadays the banking app is so slow that it is taking 5min just to login and cannot use the app seamlessly without lagging,the previous app was far easier and faster but the new one is utter disgrace as one of the leading banking institutions has a lagging mobile banking app. It can be improvised better for the custome",
-          "userName": "Ruby Shalini Saravanan"
+          "thumbsUp": 3,
+          "version": "11.0.1",
+          "text": "App binds to the SIM of mobile number registered to the bank. However, when I enable or disable another SIM in a dual SIM config, app loses this binding, requiring to activate the app again. Absolutely unacceptable. During activation, app seems to lose context and stays in splash screen when switching to another app an",
+          "userName": "3 N"
         },
         {
-          "date": "2026-10-12",
+          "date": "2026-06-16",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "HDFC Bank App login issues have been ongoing for the last 2 Months . Whenever I try to login by finger scan or pattern it just buffers for a long time , app restarted but same issue shows , After Multiple tries one time proper login happens , No internet issue, other app has no login issue at the same time .",
-          "userName": "Sajal Banik"
+          "thumbsUp": 2,
+          "version": "9.0.4",
+          "text": "I don't know how to express this, but the app login screen is so laggy that each digit of my mpin is visible for 2 secs allowing any shoulder surfer to take a note of it. while the UI is better than the previous app, The entire app lags like crazy with 3 to 5 secs of loading. its just getting on my nerves now.",
+          "userName": "Mahesh Pujari"
         },
         {
-          "date": "2026-10-13",
+          "date": "2026-09-10",
           "score": 2,
           "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The new HDFC Bank app has a good interface, but it is extremely slow. Entering the PIN and using fingerprint authentication takes too long. The old app was much faster and opened quickly. The new app looks better but performs poorly. Please fix the loading speed and make the app fast, smooth, and responsive",
-          "userName": "Zeeshan Ahmad"
+          "version": "11.0.1",
+          "text": "The app seems to have good design on the surface but UX is messed up in a bunch of areas. Eg. There's no way to view the credit card number details in main app after login. For that you need to go back to login screen, select More and MyCards. It then makes you jump through 4-5 hoops to test your patience and memory, l",
+          "userName": "Karthik Rao"
         },
         {
-          "date": "2026-11-21",
+          "date": "2026-08-29",
           "score": 2,
           "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The app sign in , loading and payments took a longer time . Due to a delay in loading, many bills, payments failed. Compared to Gpay and Phonepe it's very lagging in transactions. Bank should look on this issue , asking to provide secured transaction quickly actioning application performance.",
-          "userName": "Puneethkumar K U"
+          "version": "11.0.1",
+          "text": "Poor. The login procedure is changed without any guidelines for users. Yesterdy I was able to login in one customer ID with lot of efforts. Today I find all my phones opening to the same custome Id. I tried to login with password but failed. Failed after changing the password also. Left with one chance for lock up of a",
+          "userName": "Niranjan Singh Judge"
         }
       ]
     },
     {
       "id": "crash_stability",
       "name": "App crash / freeze / won't open",
-      "primaryCount": 388,
-      "multiLabelCount": 467,
+      "primaryCount": 1162,
+      "multiLabelCount": 1335,
       "byScore": {
-        "1": 416,
-        "2": 51
+        "1": 1200,
+        "2": 135
       },
       "samples": [
+        {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 42,
+          "version": "11.0.1",
+          "text": "I have been using this app regularly for over 2 years, but the latest update has completely broken the user experience. Forcing a proprietary, in app keyboard has introduced severe input lag typing even basic numbers or payee details feels sluggish and unresponsive. On top of that, routine actions like processing an NE",
+          "userName": "Prajwal Jathar"
+        },
         {
           "date": "2026-10-09",
           "score": 1,
@@ -711,6 +959,22 @@
           "version": "11.1.0",
           "text": "For the past three days the app is not responding.I am extremely frustrated with the HDFC Bank mobile app. It simply refuses to work! Every time I try to open it, it just freezes on the loading screen and does absolutely nothing. No response, no error, nothing - as if the app is completely dead. This is unacceptable fo",
           "userName": "Saheb ji"
+        },
+        {
+          "date": "2026-08-05",
+          "score": 1,
+          "thumbsUp": 35,
+          "version": "10.1.6",
+          "text": "If there were an option to give no stars, I would. These updates are completely useless. Every update seems to introduce a new problem. The login process constantly fails after the extra verification step because the app crashes. Now, after installing the latest update from the Play Store, the app says I don't have the",
+          "userName": "sachin chavan"
+        },
+        {
+          "date": "2026-06-07",
+          "score": 1,
+          "thumbsUp": 32,
+          "version": "9.0.4",
+          "text": "This is the worst banking application I have ever used. I have been unable to log in since morning. The MPIN login is not working, and even the \"Forgot MPIN\" option fails to respond. I reinstalled the application, but now the mobile number verification is also not working. I tried contacting customer support, but I was",
+          "userName": "keerthan reddy"
         },
         {
           "date": "2026-10-18",
@@ -727,6 +991,14 @@
           "version": "11.1.0",
           "text": "Very bad experience using this app for last few weeks. it just freezes at the login page for long and works only after clearing the cache. I don't know when is this bank going to get it's act right on their digital platforms. It's India's largest bank with the worst digital capability. Even SBI has a better app. Please",
           "userName": "Shanoj Devassy"
+        },
+        {
+          "date": "2026-06-30",
+          "score": 1,
+          "thumbsUp": 19,
+          "version": "9.0.4",
+          "text": "Very disappointing experience with the HDFC app. My debit card is visible, but my credit card has been showing \"Credit Card Details Coming Soon – Unavailable\" for several months. Because of this issue, I'm unable to access my credit card details or make payments through the app. I have also tried adding my card to othe",
+          "userName": "lokesh Narendra"
         },
         {
           "date": "2026-10-09",
@@ -737,55 +1009,39 @@
           "userName": "Tuhin Karmakar"
         },
         {
-          "date": "2026-11-05",
+          "date": "2026-10-03",
           "score": 1,
-          "thumbsUp": 5,
+          "thumbsUp": 15,
           "version": "11.1.0",
-          "text": "It's always detecting threat and won't open showing risky app detected. There's no third party app in my phone or any accessibility that I allowed. I always have to reinstall this worst app to see my banking information. If there's any risky app that it detects then show it to me but no, that it is not capable of. Wors",
-          "userName": "Ashutosh Singh"
+          "text": "App is always down. system server doesn't work seamlessly. During transaction, often message comes \"its not you, its our server\" and the transaction gets canceled. its very annoying when the online transaction doesn't happen because Bank server is problem, especially when you are at the counter of shop for making payme",
+          "userName": "Pranali More"
         },
         {
-          "date": "2026-11-17",
+          "date": "2026-09-18",
           "score": 1,
-          "thumbsUp": 4,
+          "thumbsUp": 14,
           "version": "11.1.0",
-          "text": "I am really surprised that such a large and profitable bank can have such a pathetic app. 30% time (yes it is actually 30%) it does not even open - \"It's not you, its the servers\". How is the senior management turning blind eye to this. I am constrained to write this public comment - hopefully they read it. You are not",
-          "userName": "Rohit Pareek"
-        },
-        {
-          "date": "2026-11-27",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "The worst banking app now. After recent updates, the time taken to open the app is more than 2 mins. Sometimes it will not open also. The same feedback I have received from many people using this. App is very slow. Please have this issue rectified. Who ever replied to comment, youself download and try using this app an",
-          "userName": "Prajin K"
-        },
-        {
-          "date": "2026-10-19",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "Nowadays, It takes more than one minute to open the app or the app does not open at all. Very bad. Kindly please rectify the issues.",
-          "userName": "Ahilan Rajamani S"
-        },
-        {
-          "date": "2026-10-14",
-          "score": 1,
-          "thumbsUp": 2,
-          "version": "11.1.0",
-          "text": "⭐☆☆☆☆ Very Poor App Experience – Not Working Properly The HDFC Bank app is very disappointing. It often fails to open, takes too much time to load, and is not smooth to use. Sometimes the app gets stuck or stops responding, making basic banking activities frustrating. The overall performance is poor, and the user inter",
-          "userName": "Md Sarwar"
-        },
-        {
-          "date": "2026-10-15",
-          "score": 1,
-          "thumbsUp": 2,
-          "version": "11.1.0",
-          "text": "Very bad app actually, hang all the time I thought its has been very problem of transferring money ..... HDFC must correct these kind of problems.... very bad not thought that HDFC Bank has made this kind of app , must improve, its starting time is around 3 minutes. 😂 I think bye bye this bank and its worst app",
-          "userName": "Shahnavaz Patani"
+          "text": "with recent updates, there's a keyboard change in the app, which is very unresponsive and with a poor UI. don't know the reason for this change and why pushed without much testing. do not ask me to e-mail with details and all. if you want to improve your customer service, take the issues reported and act in it rather t",
+          "userName": "nijil k"
         }
       ],
       "samples2Star": [
+        {
+          "date": "2026-08-03",
+          "score": 2,
+          "thumbsUp": 4,
+          "version": "10.1.6",
+          "text": "app is good but most of the time it's not opening. When I click the app then it pretends like opening but it will automatically go out of the application. it happened many times this year... I need to uninstall and reinstall again to fix the issue? what's this ?",
+          "userName": "Pradhishkanna R"
+        },
+        {
+          "date": "2026-06-10",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "Stopped working. I liked the updated version of the HDFC app but recently it has stopped working. Most of the times I login, it shows an error \"Something went wrong. Try again later\". The app bas become practically unusable at this point. Please fix this.",
+          "userName": "Anurag Sharma"
+        },
         {
           "date": "2026-11-10",
           "score": 2,
@@ -795,49 +1051,57 @@
           "userName": "Dr. Neel P. srivastava"
         },
         {
+          "date": "2026-10-06",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "11.1.0",
+          "text": "The app looks outdated and doesn't open quickly. takes a longer time to load compared to other banking apps. it's not user friendly. ICICI is fast and interface is quite amazing.",
+          "userName": "Dhinesh A P"
+        },
+        {
           "date": "2026-10-29",
           "score": 2,
           "thumbsUp": 1,
           "version": "7.5.3",
           "text": "there is an issue,app gets frequently crashed.every time I uninstalled the app and reinstalled it.plz fix it.",
           "userName": "Ulma Syeda"
-        },
-        {
-          "date": "2026-11-27",
-          "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "stuck at UPI payment interface for long time",
-          "userName": "Chetan Kumar"
-        },
-        {
-          "date": "2026-11-02",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "The previous HDFC Bank app was smooth, fast, and user-friendly. However, the new app is noticeably slow. Sometimes transactions remain stuck on the processing screen for a long time, causing inconvenience and concern. HDFC Bank Development Team, please look into these performance issues and improve the app's speed, sta",
-          "userName": "Mukesh Kumar"
-        },
-        {
-          "date": "2026-10-22",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I have been using this app for the last 6 years. The old version was very smooth, responsive and fast to use. This new app is very laggy, it takes a lot of time at the login screen, the UI freezes. After login, the dashboard screen also freezes. Basically the UX is not very great and the UI freezes all the time. I thin",
-          "userName": "Akash Debnath"
         }
       ]
     },
     {
       "id": "network_errors",
       "name": "Network / connectivity / timeout errors",
-      "primaryCount": 560,
-      "multiLabelCount": 855,
+      "primaryCount": 1338,
+      "multiLabelCount": 1952,
       "byScore": {
-        "1": 742,
-        "2": 113
+        "1": 1670,
+        "2": 282
       },
       "samples": [
+        {
+          "date": "2026-09-29",
+          "score": 1,
+          "thumbsUp": 135,
+          "version": "11.1.0",
+          "text": "I've had constant trouble logging in. More often than not, the app won't let me in at all, whether it's a failed authentication loop, a timeout, or an error with no explanation. When I'm trying to check a balance or make a time-sensitive payment, that's a serious problem. A banking app has one core job: to be available",
+          "userName": "ashish ghosh"
+        },
+        {
+          "date": "2026-09-12",
+          "score": 1,
+          "thumbsUp": 75,
+          "version": "11.0.1",
+          "text": "App is too slow. Click on the mobile app to put mpin, it atleast takes 5 seconds for the keypad to come. And i have to forcefully scroll down to put mpin. Then when putting the mpin also, the numbers get typed in too slow. After the app is opened for checking balance by clicking on view balance takes another 3 seconds ",
+          "userName": "Geetesh Dodwani"
+        },
+        {
+          "date": "2026-08-31",
+          "score": 1,
+          "thumbsUp": 49,
+          "version": "11.0.1",
+          "text": "Absolutely frustrated by this app, it takes atleast 5mns with multiple attempts just to login. After getting into login screen the loading screen keeps spinning for ages! had to quit the app, turn off wifi keeping data, turning data off keeping wifi on nothing works. so many times I had to login via website to use bank",
+          "userName": "Nupur A"
+        },
         {
           "date": "2026-10-09",
           "score": 1,
@@ -861,6 +1125,14 @@
           "version": "11.1.0",
           "text": "One of the most poor performing and poorly designed app, I am forced to use. 1. login - keyboard is so slow to load, have to scrol up and down, before it correctly starts inputing the data. 2. even after login, the entire interface is slow. 3. half the time my UPI transactions just get stuck. 4. and dozens of other qua",
           "userName": "Abraham Philip"
+        },
+        {
+          "date": "2026-09-08",
+          "score": 1,
+          "thumbsUp": 24,
+          "version": "11.0.1",
+          "text": "Extremely frustrating experience! The HDFC NetBanking app has become unbelievably slow over the last 2 days. It takes forever just to start, and the keyboard is so slow and laggy that even typing basic information is a struggle. Honestly, the old version was much better than this new version. This is a banking app, whe",
+          "userName": "Mitul Patel"
         },
         {
           "date": "2026-11-01",
@@ -879,48 +1151,24 @@
           "userName": "Mukesh Prajapat"
         },
         {
-          "date": "2026-10-13",
+          "date": "2026-09-05",
           "score": 1,
-          "thumbsUp": 9,
-          "version": "11.1.0",
-          "text": "This app used to be very smooth and fast but for the past few weeks, it has become extremely slow. Previously, I could log in using my fingerprint, but now I have to enter an MPIN, which is very slow; typing the MPIN takes 15-20 seconds, and the app is very slow to open after that as well. I'm already using latest vers",
-          "userName": "Adarsh Thakur"
-        },
-        {
-          "date": "2026-10-10",
-          "score": 2,
-          "thumbsUp": 6,
-          "version": "11.1.0",
-          "text": "This app works really very slow and most of the time it is unable to login to account and get it's access. Speed is very slow as compared to other banking apps. Even BOI and kotak apps works fast on my phone. when I want to do any transaction most of the time I get error message like \"It's not you, it's us\". and couldn",
-          "userName": "ranjit khamgal"
-        },
-        {
-          "date": "2026-11-01",
-          "score": 1,
-          "thumbsUp": 6,
-          "version": "11.1.0",
-          "text": "Extremely slow and frustrating app experience. Honestly, I find it hard to believe that an app this poor belongs to such a reputed bank. The overall digital banking experience is disappointing, with sluggish performance that makes even basic banking tasks frustrating. I've reached the point where I'm moving my online b",
-          "userName": "JAFO"
-        },
-        {
-          "date": "2026-11-28",
-          "score": 1,
-          "thumbsUp": 5,
-          "version": "11.1.0",
-          "text": "I'm really disappointed with HDFC banking apps even the small finance banking apps runs smoothly or even government banking apps like SBI yono runs very smoothly no lack no server error but it's very slow sometimes it takes 2-5 minutes of my time to just open the app and after trying multiple times and even most of the",
-          "userName": "Vivek Napit"
-        },
-        {
-          "date": "2026-10-18",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "After the last updates, the app goes into sleep mode and takes a long time to wake up. It takes approximately 1 minute and 10 seconds just to activate the biometric fingerprint scanner. After that, it takes more than one minute to open the app interface, and sometimes it fails to log in completely. The app has become e",
-          "userName": "Kaustubh Kamble"
+          "thumbsUp": 16,
+          "version": "11.0.1",
+          "text": "I guess the app has become the worst after upgrading...I need to always switchoff and on the mobile because every time I try to login it says I'm offline....eventhough I have proper network connection. for every task I do..it takes soooo long to go to the next page..I guess icici application is much faster and better..",
+          "userName": "Padma Gomatam"
         }
       ],
       "samples2Star": [
         {
+          "date": "2026-08-25",
+          "score": 2,
+          "thumbsUp": 9,
+          "version": "11.0.1",
+          "text": "I use the HDFC Bank app every day. The in-app keyboard is really slow and laggy, and the buttons are much smaller than the standard system keyboard. This makes typing and entering transaction details difficult and frustrating. Please improve the keyboard’s speed, responsiveness, and button size, or consider allowing us",
+          "userName": "MithLesh J.K."
+        },
+        {
           "date": "2026-10-10",
           "score": 2,
           "thumbsUp": 6,
@@ -929,49 +1177,57 @@
           "userName": "ranjit khamgal"
         },
         {
-          "date": "2026-11-06",
+          "date": "2026-09-23",
           "score": 2,
-          "thumbsUp": 1,
+          "thumbsUp": 3,
           "version": "11.1.0",
-          "text": "nowadays the banking app is so slow that it is taking 5min just to login and cannot use the app seamlessly without lagging,the previous app was far easier and faster but the new one is utter disgrace as one of the leading banking institutions has a lagging mobile banking app. It can be improvised better for the custome",
-          "userName": "Ruby Shalini Saravanan"
+          "text": "App performance is extremely slow and frustrating! ​\"The HDFC app takes a very long time to log in, and even after logging in, the pages take forever to load (infinite loading). Tried calling customer care as well, but received no proper help or solution. The app performance is degrading day by day. Requesting the deve",
+          "userName": "Biswajit Sutrodhar"
         },
         {
-          "date": "2026-10-11",
+          "date": "2026-05-22",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The experience of the app feels like it is held together by the code equivalent of paper straws. The initial loading of the account details from the app launch is slow and it has multiple loading screens just to reach the dashboard. It's a 50/50 chance whether I reach the homepage if I try to open it. Yeah a not so goo",
-          "userName": "Sreehari KS"
+          "thumbsUp": 3,
+          "version": "9.0.4",
+          "text": "some times the aap feels buggy , where the user couldn't access to details when needed , like when we look in statement it randomly it blocks , says 'cant be acces its not your fault its network ' we users are heavily charged money for services and irrelevant fees for an account, to which we expect a good user experien",
+          "userName": "srinath Kumar"
         },
         {
-          "date": "2026-10-12",
+          "date": "2026-08-31",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "HDFC Bank App login issues have been ongoing for the last 2 Months . Whenever I try to login by finger scan or pattern it just buffers for a long time , app restarted but same issue shows , After Multiple tries one time proper login happens , No internet issue, other app has no login issue at the same time .",
-          "userName": "Sajal Banik"
-        },
-        {
-          "date": "2026-10-13",
-          "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The new HDFC Bank app has a good interface, but it is extremely slow. Entering the PIN and using fingerprint authentication takes too long. The old app was much faster and opened quickly. The new app looks better but performs poorly. Please fix the loading speed and make the app fast, smooth, and responsive",
-          "userName": "Zeeshan Ahmad"
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "Too much worst app ,wouldn't open easily and fast when it's necessities to use customer in emergency or any work. During initial opening or even after open the app too much slow working. it's better to use any hdfc lite app , that open fast and easy to use During work for normal transaction or balance check. Due to Thi",
+          "userName": "sujeet kumar"
         }
       ]
     },
     {
       "id": "upi_payments",
       "name": "UPI / payments / transfers failures",
-      "primaryCount": 38,
-      "multiLabelCount": 90,
+      "primaryCount": 169,
+      "multiLabelCount": 320,
       "byScore": {
-        "1": 82,
-        "2": 8
+        "1": 275,
+        "2": 45
       },
       "samples": [
+        {
+          "date": "2026-09-29",
+          "score": 1,
+          "thumbsUp": 135,
+          "version": "11.1.0",
+          "text": "I've had constant trouble logging in. More often than not, the app won't let me in at all, whether it's a failed authentication loop, a timeout, or an error with no explanation. When I'm trying to check a balance or make a time-sensitive payment, that's a serious problem. A banking app has one core job: to be available",
+          "userName": "ashish ghosh"
+        },
+        {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 42,
+          "version": "11.0.1",
+          "text": "I have been using this app regularly for over 2 years, but the latest update has completely broken the user experience. Forcing a proprietary, in app keyboard has introduced severe input lag typing even basic numbers or payee details feels sluggish and unresponsive. On top of that, routine actions like processing an NE",
+          "userName": "Prajwal Jathar"
+        },
         {
           "date": "2026-10-18",
           "score": 1,
@@ -981,6 +1237,46 @@
           "userName": "Abraham Philip"
         },
         {
+          "date": "2026-06-30",
+          "score": 1,
+          "thumbsUp": 19,
+          "version": "9.0.4",
+          "text": "Very disappointing experience with the HDFC app. My debit card is visible, but my credit card has been showing \"Credit Card Details Coming Soon – Unavailable\" for several months. Because of this issue, I'm unable to access my credit card details or make payments through the app. I have also tried adding my card to othe",
+          "userName": "lokesh Narendra"
+        },
+        {
+          "date": "2026-08-10",
+          "score": 1,
+          "thumbsUp": 17,
+          "version": "10.1.6",
+          "text": "Worst banking experience I deeply regret opening an account with this bank. They are only good at levying fines and extra charges. 1. Received a credit card at home WITHOUT applying for it. 2. Got a bill for a virtual card in the app even though I never used it. 3. Tried to pay EMI early using the available option, but",
+          "userName": "Padma Revalla"
+        },
+        {
+          "date": "2026-07-31",
+          "score": 1,
+          "thumbsUp": 15,
+          "version": "10.1.6",
+          "text": "I'm writing this because I own an HDFC credit card which is on autopay (payment gets deducted from account 2-3 days before the last day), but still, I get 1-2 reminders per day on WhatsApp to pay the bill. They keep coming even after I have paid the bill (asking me to ignore if already paid). This is such a nuisance. S",
+          "userName": "Shashank Shekhar"
+        },
+        {
+          "date": "2026-10-03",
+          "score": 1,
+          "thumbsUp": 15,
+          "version": "11.1.0",
+          "text": "App is always down. system server doesn't work seamlessly. During transaction, often message comes \"its not you, its our server\" and the transaction gets canceled. its very annoying when the online transaction doesn't happen because Bank server is problem, especially when you are at the counter of shop for making payme",
+          "userName": "Pranali More"
+        },
+        {
+          "date": "2026-06-05",
+          "score": 1,
+          "thumbsUp": 15,
+          "version": "9.0.4",
+          "text": "I guess it's time to move out of HDFC Bank. Your app is practically useless, just keeps buffering, get \"Oops, something wrong on our side\" or similar. Keep getting thrown out of Send Money process. Not sure who designed it, but it's useless.",
+          "userName": "Yogesh D"
+        },
+        {
           "date": "2026-11-14",
           "score": 1,
           "thumbsUp": 11,
@@ -989,123 +1285,83 @@
           "userName": "Lokesh Thakre"
         },
         {
-          "date": "2026-10-21",
+          "date": "2026-06-23",
           "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "UI is good, but useless if nothing works. Bugs: 1) When you pay the electricity bill it doesn't get refreshed and still shows as pending. you have to delete the biller and add it again then it shows up. Now even that's not happening for some reason. 2) when you put pay now say for Bill A. it's showing bill B on payment",
-          "userName": "Ernest Desouza"
-        },
-        {
-          "date": "2026-11-13",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "This is a waste of an app! Every time I tap the app icon, it takes almost 5 minutes just to open the home screen. For a payment app, the performance is extremely slow and frustrating. I also doubt the authenticity of the 4.6-star rating. Many users are giving 1-star reviews, yet the app still maintains a 4.6-star ratin",
-          "userName": "Manish Poojary"
-        },
-        {
-          "date": "2026-11-01",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "I am using this application since last one year, experience is very bad, If we should have negative points I will give lowest negative points as possible. Every month starting I have to transfer money to my father's account, this application literally didn't open and if by luck it opens it doesn't allowed u to transfer",
-          "userName": "Yash Mate"
-        },
-        {
-          "date": "2026-10-14",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Why show ₹11,000 as EMI outstanding if the app refuses to accept the payment without pre-closing the EMI through MyCards? If pre-closure is required, provide a direct redirect or integrate the feature into the HDFC Bank app. Also, allow users to pay their actual EMI dues. If one EMI is ₹500 and another is ₹600, I shoul",
-          "userName": "Nitin Jena"
-        },
-        {
-          "date": "2026-10-13",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The new HDFC Bank MobileBanking App is extremely slow and requires significant improvement. The MPIN login keyboard has a noticeable response delay, making the login process frustrating. Additionally, the UPI deregistration feature is not working properly, and I am unable to remove my mobile-number-based UPI ID to crea",
-          "userName": "Dhanvesh Saini"
-        },
-        {
-          "date": "2026-11-15",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Unnecessary welcome and login screen animation delays the login speed sometimes stuck in logo animation. Very slow after opening. Takes much time to show even balance due logo animation. No option for customised UPI ID's creation. UPI lite missing. The older app was much faster than this one. Even SBI YONO is faster th",
-          "userName": "Swapnil Dahake"
-        },
-        {
-          "date": "2026-11-16",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "In my opinion, when using this HDFC Bank application for emergency cash transfers, the application often fails to load or open. It has not worked multiple times during emergency situations, and a fund transfer is only possible if the app actually opens..The application is currently a complete failure and is not opening",
-          "userName": "dalvin mathew"
-        },
-        {
-          "date": "2026-10-07",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "After the recent update, the app has basically stopped working altogether is just hogging my phone's storage. Been trying to access my account since morning and all I see is the HDFC logo \"loading\" for eternity. How am I supposed to send money via NEFT now?",
-          "userName": "Vikas Kumar"
+          "thumbsUp": 11,
+          "version": "10.0.2",
+          "text": "Worst experience, I always keep my cards deactivated, and always activate when required to swipe. this time i was right at the counter for shopping payment, the app didnt allowed to reactivate the credit card. The UPDATE tab was not getting highlighted to save the new card settings after clicking activation. and when i",
+          "userName": "Suraj Dixit"
         }
       ],
       "samples2Star": [
         {
-          "date": "2026-11-27",
+          "date": "2026-09-05",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "app requires huge data and is always slowing be it during opening the app or doing payments. with same quality of data, be it poor connection, you will be able to pay with other merchants like phone pe or paytm, but it's impossible with hdfc app. so better have extra cash and don't depend on online transaction of Hdfc ",
+          "userName": "Swmkwr Narzary"
+        },
+        {
+          "date": "2026-06-03",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "it is better to pay our credit card bill in third party apps like phone pay, Google pay or mobikwick apps because it will reflect in to ur credit card in seconds but if we did credit card bill payment in hdfc portal itself, it will take 3days to settle in card bill. great thing 👌",
+          "userName": "Prasad Reddy"
+        },
+        {
+          "date": "2026-06-25",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "stopped using this app it forces to change mpin, I can't change as I am the only one using this device,not at all going public.i can't remember multiple pins for shake of security. the best fit for my situation to stop using this app for my daily use.upi payment apps are better",
+          "userName": "eswaran"
+        },
+        {
+          "date": "2026-09-18",
           "score": 2,
           "thumbsUp": 1,
           "version": "11.1.0",
-          "text": "stuck at UPI payment interface for long time",
-          "userName": "Chetan Kumar"
+          "text": "Hello Developer! Is there any way to create custom UPI ID on this app? I want to keep my registered mobile number secret. But your default UPI ID clearly shows my mobile number. Waiting for your valuable response. Thanks in anticipation.",
+          "userName": "Soumyananda Samanta"
         },
         {
-          "date": "2026-10-21",
+          "date": "2026-08-22",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "its a worst app ever. I wanted to transfer money from my own account and they started asking mpin passwords and all kinds of OTP but did not get through. finally account is locked and of no use. worst app and very poor services their chat bot answers typical questions and never gives solutions. other banks are having g",
-          "userName": "Parag Chinchole"
-        },
-        {
-          "date": "2026-12-04",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Takes forever to login. it requires uninstalling/clearing cache to make it work, but then you loose UPI as it remains disabled for 24hr after the app is registered again. The developers need to investigate throughly, I see the same issue reported by many others",
-          "userName": "Anugrah Gupta"
-        },
-        {
-          "date": "2026-11-02",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I’m a new HDFC Bank app user and in 30 days I have had to re-register and log in from scratch two times. Today it asked me to re-register again, including UPI. This is frustrating and prevents quick transactions. I don't know why it is happening.",
-          "userName": "Mukesh Modhvadiya"
-        },
-        {
-          "date": "2026-10-11",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "badi slow application kr di hai please application ko sudharo improvement kro kisi ne urgent payment krni ho pin lagane mai hi 10 15 min lag jaate hai upgrade kro app ko network pakde acha pehla app hi sahi tha improve tha .",
-          "userName": "Amit Bhagat"
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "The new app is not friendly user for upi payee we are unable to copy paste numbers without adding it into the contact list, before was better and faster now it is slower and unfriendly",
+          "userName": "Abbas Habib"
         }
       ]
     },
     {
       "id": "balance_statement",
       "name": "Balance / statement / account view issues",
-      "primaryCount": 20,
-      "multiLabelCount": 58,
+      "primaryCount": 74,
+      "multiLabelCount": 185,
       "byScore": {
-        "1": 51,
-        "2": 7
+        "1": 161,
+        "2": 24
       },
       "samples": [
+        {
+          "date": "2026-09-29",
+          "score": 1,
+          "thumbsUp": 135,
+          "version": "11.1.0",
+          "text": "I've had constant trouble logging in. More often than not, the app won't let me in at all, whether it's a failed authentication loop, a timeout, or an error with no explanation. When I'm trying to check a balance or make a time-sensitive payment, that's a serious problem. A banking app has one core job: to be available",
+          "userName": "ashish ghosh"
+        },
+        {
+          "date": "2026-09-12",
+          "score": 1,
+          "thumbsUp": 75,
+          "version": "11.0.1",
+          "text": "App is too slow. Click on the mobile app to put mpin, it atleast takes 5 seconds for the keypad to come. And i have to forcefully scroll down to put mpin. Then when putting the mpin also, the numbers get typed in too slow. After the app is opened for checking balance by clicking on view balance takes another 3 seconds ",
+          "userName": "Geetesh Dodwani"
+        },
         {
           "date": "2026-10-13",
           "score": 1,
@@ -1115,6 +1371,46 @@
           "userName": "SIDDHESH VASGE"
         },
         {
+          "date": "2026-05-31",
+          "score": 1,
+          "thumbsUp": 20,
+          "version": "9.0.4",
+          "text": "I am a big fan of Axis Bnk & SBI Bnk, but my experience with HDFC Bank services has been disappointing. Basic credit card facilities available in other banks are missing here. For eg, excess credit card balance from refunds/returns cannot be transferred back to a savings account. Even for a small ₹25,000 credit limit i",
+          "userName": "Amit Singh Tomar"
+        },
+        {
+          "date": "2026-08-29",
+          "score": 1,
+          "thumbsUp": 10,
+          "version": "11.0.1",
+          "text": "The loading time of the new HDFC Bank app is extremely slow. It takes more than 1–2 minutes just to log in, which is very frustrating. The old HDFC Bank app was much faster and smoother, with almost everything loading instantly. Even after logging in, basic features like checking the account balance or viewing the stat",
+          "userName": "Gaurav Kumavat"
+        },
+        {
+          "date": "2026-08-29",
+          "score": 1,
+          "thumbsUp": 6,
+          "version": "11.0.1",
+          "text": "Terrible performance and constant lockouts ​The app is completely unusable. It frequently throws an absurd \"unsecured phone / use other device\" error out of nowhere when nothing of the sort is happening. On top of that, the performance is terribly slow compared to every other banking app, taking forever just to open. W",
+          "userName": "Mangesh Sarang"
+        },
+        {
+          "date": "2026-07-15",
+          "score": 1,
+          "thumbsUp": 6,
+          "version": "9.0.4",
+          "text": "This app shows improvement over the previous version, however, several areas could benefit from refinement. Specifically, the navigation feels somewhat clunky, the color scheme on the balance display seems unbalanced, the home screen tiles lack organization, the UPI number push notifications appear unusual, and the bil",
+          "userName": "Satya Bijay Mishra"
+        },
+        {
+          "date": "2026-06-04",
+          "score": 1,
+          "thumbsUp": 6,
+          "version": "9.0.4",
+          "text": "Best example for any UX team for getting an idea how any app should NOT be. Right from colour schemes, unintuitive UI, slide.. click.. menu.. enter pin.. what not? just to transfer? And on top of that repetitive failures on server side to get a statement? And so humble to acknowledge that \"it's not you but it's on us\" ",
+          "userName": "Balaji TJ"
+        },
+        {
           "date": "2026-11-30",
           "score": 1,
           "thumbsUp": 5,
@@ -1123,72 +1419,32 @@
           "userName": "Vhari haran69"
         },
         {
-          "date": "2026-11-02",
+          "date": "2026-07-26",
           "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Extremely slow and frustrating to use The app takes over 5 minutes just to log in. Even when using fingerprint login, it sits on a loading screen for 2+ minutes before proceeding. Checking account balances is just as slow. My internet connection is fast and all other banking apps load instantly, but this app fails when",
-          "userName": "Thiru Malai TJ"
-        },
-        {
-          "date": "2026-11-15",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Unnecessary welcome and login screen animation delays the login speed sometimes stuck in logo animation. Very slow after opening. Takes much time to show even balance due logo animation. No option for customised UPI ID's creation. UPI lite missing. The older app was much faster than this one. Even SBI YONO is faster th",
-          "userName": "Swapnil Dahake"
-        },
-        {
-          "date": "2026-10-11",
-          "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The experience of the app feels like it is held together by the code equivalent of paper straws. The initial loading of the account details from the app launch is slow and it has multiple loading screens just to reach the dashboard. It's a 50/50 chance whether I reach the homepage if I try to open it. Yeah a not so goo",
-          "userName": "Sreehari KS"
-        },
-        {
-          "date": "2026-10-19",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "when I am opening the app I am unable to do any transactions as it shows a risky app so I need to be closed. whereas I checked the play Store app it shows no risk and tried to delete almost apps I did have. but the same issue prevails for which I couldn't check my credit card balance needs to be paid, simply shows risk",
-          "userName": "Rj"
-        },
-        {
-          "date": "2026-11-13",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The slowest banking app.. After the last updates the app seems to be really very slow right from login using mpin to view statement or doing other transaction Also whenever I try the option to pay bills using the debit card option I always get error and the transaction gets declined",
-          "userName": "nilesh patel"
-        },
-        {
-          "date": "2026-11-12",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The app is too slow. It is taking ages for a simple biometric login. Just for checking the balance it is taking a lot of time. For checking balance it is better to check through gpay which is much faster showing it.",
-          "userName": "Adil Raza"
-        },
-        {
-          "date": "2026-11-11",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "app/app server has become too slow... checking my bank balance has become a task... even selecting bio metric to log in into the app takes time... very sad experience after having such a huge bank",
-          "userName": "akshay nagvekar"
-        },
-        {
-          "date": "2026-12-01",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "account statement is not getting downloaded or get sent to email.",
-          "userName": "Avinash Shan Monteiro"
+          "thumbsUp": 5,
+          "version": "10.1.6",
+          "text": "I don't know who designed the Get statement page. It downloads the statement,but doesn't tell me what the password is or what the format of password it. Password info available on the internet doesn't work. Statement on email is taking too long. Entire purpose of the statement page is defeated if you don't tell the pas",
+          "userName": "Sumit"
         }
       ],
       "samples2Star": [
         {
+          "date": "2026-05-22",
+          "score": 2,
+          "thumbsUp": 3,
+          "version": "9.0.4",
+          "text": "some times the aap feels buggy , where the user couldn't access to details when needed , like when we look in statement it randomly it blocks , says 'cant be acces its not your fault its network ' we users are heavily charged money for services and irrelevant fees for an account, to which we expect a good user experien",
+          "userName": "srinath Kumar"
+        },
+        {
+          "date": "2026-08-31",
+          "score": 2,
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "Too much worst app ,wouldn't open easily and fast when it's necessities to use customer in emergency or any work. During initial opening or even after open the app too much slow working. it's better to use any hdfc lite app , that open fast and easy to use During work for normal transaction or balance check. Due to Thi",
+          "userName": "sujeet kumar"
+        },
+        {
           "date": "2026-10-11",
           "score": 2,
           "thumbsUp": 1,
@@ -1197,49 +1453,73 @@
           "userName": "Sreehari KS"
         },
         {
-          "date": "2026-11-30",
+          "date": "2026-06-03",
+          "score": 2,
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "useless no option for debit card emi, whatever we need it just showing coming soon, even a basic baking app requirement is not fulfilled here. Till time only usefull checking balance",
+          "userName": "Sonam Bista"
+        },
+        {
+          "date": "2026-10-05",
           "score": 2,
           "thumbsUp": 0,
           "version": "11.1.0",
-          "text": "Not able to redeem the Debit card point to my account through the app . After entering the point balance in the redeem box there is no option for the submit button in the app and automatic back to the previous page .this is full of Bugs . arrange to fix this",
-          "userName": "Sudipta Pal"
-        },
-        {
-          "date": "2026-11-23",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "The app has been glitching of late and not updating my statement properly. Refund amounts don't show despite me getting refund processed messages from whichever e-commerce site has done the refund. Not impressed at all.",
-          "userName": "Karina Pinto"
-        },
-        {
-          "date": "2026-10-08",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "utility bills payment history not available in this app, always showing \" coming soon\" . Why it is taking long time to update the software? is it really so difficult.",
-          "userName": "Rohit Datrange"
-        },
-        {
-          "date": "2026-10-19",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": null,
-          "text": "app is too slow to open taking too much time then expected. whenever I want to check the statement of account or use net banking or UPI transaction..",
-          "userName": "maviya khan"
+          "text": "HDFC Bank is a good bank with decent services. However, their only major flaw is how they handle Average Monthly Balance (AMB) charges. If you have pending AMB fees, they deduct the money at the most unexpected times. They completely catch you off guard and wipe out your entire balance in a single sweep. You might thin",
+          "userName": "MandialBox"
         }
       ]
     },
     {
       "id": "cards",
       "name": "Credit / debit card management issues",
-      "primaryCount": 74,
-      "multiLabelCount": 110,
+      "primaryCount": 213,
+      "multiLabelCount": 336,
       "byScore": {
-        "1": 101,
-        "2": 9
+        "1": 300,
+        "2": 36
       },
       "samples": [
+        {
+          "date": "2026-09-05",
+          "score": 1,
+          "thumbsUp": 60,
+          "version": "11.0.1",
+          "text": "Shockingly unreliable app for a top-tier bank ​As a customer of a major financial institution like HDFC, you expect a seamless digital banking experience. Unfortunately, the app experience is utterly frustrating. ​Every time I try to log in to manage my credit card, I am repeatedly greeted with the same error: \"It's no",
+          "userName": "ASHISH KUMAR"
+        },
+        {
+          "date": "2026-05-31",
+          "score": 1,
+          "thumbsUp": 20,
+          "version": "9.0.4",
+          "text": "I am a big fan of Axis Bnk & SBI Bnk, but my experience with HDFC Bank services has been disappointing. Basic credit card facilities available in other banks are missing here. For eg, excess credit card balance from refunds/returns cannot be transferred back to a savings account. Even for a small ₹25,000 credit limit i",
+          "userName": "Amit Singh Tomar"
+        },
+        {
+          "date": "2026-06-30",
+          "score": 1,
+          "thumbsUp": 19,
+          "version": "9.0.4",
+          "text": "Very disappointing experience with the HDFC app. My debit card is visible, but my credit card has been showing \"Credit Card Details Coming Soon – Unavailable\" for several months. Because of this issue, I'm unable to access my credit card details or make payments through the app. I have also tried adding my card to othe",
+          "userName": "lokesh Narendra"
+        },
+        {
+          "date": "2026-08-10",
+          "score": 1,
+          "thumbsUp": 17,
+          "version": "10.1.6",
+          "text": "Worst banking experience I deeply regret opening an account with this bank. They are only good at levying fines and extra charges. 1. Received a credit card at home WITHOUT applying for it. 2. Got a bill for a virtual card in the app even though I never used it. 3. Tried to pay EMI early using the available option, but",
+          "userName": "Padma Revalla"
+        },
+        {
+          "date": "2026-07-31",
+          "score": 1,
+          "thumbsUp": 15,
+          "version": "10.1.6",
+          "text": "I'm writing this because I own an HDFC credit card which is on autopay (payment gets deducted from account 2-3 days before the last day), but still, I get 1-2 reminders per day on WhatsApp to pay the bill. They keep coming even after I have paid the bill (asking me to ignore if already paid). This is such a nuisance. S",
+          "userName": "Shashank Shekhar"
+        },
         {
           "date": "2026-11-14",
           "score": 1,
@@ -1249,131 +1529,107 @@
           "userName": "Lokesh Thakre"
         },
         {
+          "date": "2026-07-03",
+          "score": 1,
+          "thumbsUp": 11,
+          "version": "9.0.4",
+          "text": "cannot redeem debit card points anymore in the app. In the current update , there is a bug. it would not let us redeem debit card reward points anymore. it forces us to fill in BOTH loyalty points and reward points fields otherwise it throws errors. Debit cards that earn reward points DO NOT earn loyalty points and vic",
+          "userName": "Abhishek Grover"
+        },
+        {
+          "date": "2026-06-23",
+          "score": 1,
+          "thumbsUp": 11,
+          "version": "10.0.2",
+          "text": "Worst experience, I always keep my cards deactivated, and always activate when required to swipe. this time i was right at the counter for shopping payment, the app didnt allowed to reactivate the credit card. The UPDATE tab was not getting highlighted to save the new card settings after clicking activation. and when i",
+          "userName": "Suraj Dixit"
+        },
+        {
+          "date": "2026-06-11",
+          "score": 1,
+          "thumbsUp": 10,
+          "version": "9.0.4",
+          "text": "Very poor app experience. For the last 2 months, the app has not been working properly. I have to uninstall and reinstall it repeatedly, and every time I need to enter my card details again to log in. Many times, the login doesn't work at all and shows \"Something went wrong\" errors. The India option is also missing in ",
+          "userName": "Poonam Gupta"
+        },
+        {
           "date": "2026-11-08",
           "score": 1,
           "thumbsUp": 10,
           "version": "11.1.0",
           "text": "I am unable to redeem my reward points through the Debit Card section of my HDFC Mobile Banking app. Whenever I enter an amount (in multiples of ₹400 or any other amount), the Confirm button gets disappears completely. If I don't enter any amount, the Confirm button is visible. However, as soon as I enter an amount, th",
           "userName": "ANAZ A"
-        },
-        {
-          "date": "2026-10-19",
-          "score": 1,
-          "thumbsUp": 7,
-          "version": "11.1.0",
-          "text": "where to change the new card (debit/credit) pin...? no atm support, no app support..., not seen any other option, if you call customer care there only have a bot, which is boring too much, then where we get that facility..? before was an option with an app, now nothing there... ((( too frustrating",
-          "userName": "Santosh"
-        },
-        {
-          "date": "2026-11-30",
-          "score": 1,
-          "thumbsUp": 5,
-          "version": "11.1.0",
-          "text": "Very disappointed with HDFC Bank's customer support. Despite repeated attempts, I cannot reach customer care. I have also sent an email. My bank account is still active; I have only blocked my debit card. However, I continue to receive minimum balance notifications and penalty charges for not maintaining the required b",
-          "userName": "Vhari haran69"
-        },
-        {
-          "date": "2026-11-14",
-          "score": 1,
-          "thumbsUp": 3,
-          "version": "11.1.0",
-          "text": "one star to get your attention, this new release has a glitch, whenever you try to redeem your debit card points. Just after entering the amount the 'confirm' button disappears not allowing the redemption of points. kindly look into it , will re-rate the app, as my experience with the app has been good so far.",
-          "userName": "Subham Singh"
-        },
-        {
-          "date": "2026-11-09",
-          "score": 1,
-          "thumbsUp": 2,
-          "version": "11.1.0",
-          "text": "Better to switch to another bank only. App does not show bill statements for credit card and customer service asks for screenshots, which is not allowed in this app. Then they aks customer for picture from another device and accuse the customer wrongly for false picture? Despite sending then proofs of playstore with do",
-          "userName": "Navya Agarwal"
-        },
-        {
-          "date": "2026-10-26",
-          "score": 1,
-          "thumbsUp": 2,
-          "version": "11.1.0",
-          "text": "1. Provided debit card details in app . because no one carry physical card every time 2. Needs a Modern App , like hdfc sky . Refresh The banking services . Reduce the \"heavy\" animation . please make neo banking application fast and easy to use. make feature Rich and fast working application like hdfc sky.",
-          "userName": "RAVI KUMAR MEENA"
-        },
-        {
-          "date": "2026-11-14",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Bug in Debit Card Reward Points Redemption: Whenever I enter 400 points to redeem and close the keyboard, the screen does not resize properly and the \"Confirm\" button gets cut off/hidden at the bottom of the screen. Because of this UI bug, it is impossible to tap Confirm and redeem points on Android. Facing this exact ",
-          "userName": "Krenil Patel"
-        },
-        {
-          "date": "2026-11-15",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Glitch is in this app on debit card rewards point redeem page as confirm button get auto disappeared and not able to redeem my points. I am not satisfied with app support response on my this app review and still the same problem persists. I am using the latest app version with stable network. IT'S A COMPLELTY APPLICATI",
-          "userName": "Neeraj Goyal"
-        },
-        {
-          "date": "2026-10-19",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "when I am opening the app I am unable to do any transactions as it shows a risky app so I need to be closed. whereas I checked the play Store app it shows no risk and tried to delete almost apps I did have. but the same issue prevails for which I couldn't check my credit card balance needs to be paid, simply shows risk",
-          "userName": "Rj"
         }
       ],
       "samples2Star": [
         {
-          "date": "2026-11-18",
+          "date": "2026-09-10",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "HDFC phone banking app भारत का अकेला ऐसा ऐप है जहां आप अपने ही credit card की full details नहीं देख सकते हैं। credit card upgrade भी मजाक बना रखा है। किसी भी तरीके से नहीं 😔 लेकिन Personal loan service भारत के किसी भी बैंक के मुकाबले सबसे तेज और आसान है 👌 सुधार करें और बेहतर बनें।",
-          "userName": "Sanjeev Kumar (Collectorate)"
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "The app seems to have good design on the surface but UX is messed up in a bunch of areas. Eg. There's no way to view the credit card number details in main app after login. For that you need to go back to login screen, select More and MyCards. It then makes you jump through 4-5 hoops to test your patience and memory, l",
+          "userName": "Karthik Rao"
         },
         {
-          "date": "2026-11-30",
+          "date": "2026-10-02",
           "score": 2,
-          "thumbsUp": 0,
+          "thumbsUp": 1,
           "version": "11.1.0",
-          "text": "Not able to redeem the Debit card point to my account through the app . After entering the point balance in the redeem box there is no option for the submit button in the app and automatic back to the previous page .this is full of Bugs . arrange to fix this",
-          "userName": "Sudipta Pal"
+          "text": "The new app is really slow. Login takes a minute or even more sometimes, and the app overall feels sluggish, partly due to unnecessary animations, carousels which make UX worst. It's hard to find what I want sometimes. The carousel options are downright irrelevant sometimes, like card limit enhancements. It's sad to se",
+          "userName": "Agent Orange"
         },
         {
-          "date": "2026-10-29",
+          "date": "2026-06-03",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Their support system is awful. Despite raising issue re my credit card refund they simply ignored it and me lost around 6K in the process. I had no intention to raise the issue here but i had no choice.",
-          "userName": "Malay Mandal"
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "it is better to pay our credit card bill in third party apps like phone pay, Google pay or mobikwick apps because it will reflect in to ur credit card in seconds but if we did credit card bill payment in hdfc portal itself, it will take 3days to settle in card bill. great thing 👌",
+          "userName": "Prasad Reddy"
         },
         {
-          "date": "2026-11-14",
+          "date": "2026-06-03",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Pls check while resetting MPIN While filling card details unable to type card expiry date in format. option to type '/ not appier unable to type.",
-          "userName": "V S"
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "useless no option for debit card emi, whatever we need it just showing coming soon, even a basic baking app requirement is not fulfilled here. Till time only usefull checking balance",
+          "userName": "Sonam Bista"
         },
         {
-          "date": "2026-12-01",
+          "date": "2026-08-05",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "The redemption of card cashback is not happening for some reason. Whenever I am trying to redeem the points the \"redeem\" button is disappearing.",
-          "userName": "Rajdeep Dutta"
+          "thumbsUp": 1,
+          "version": "10.1.6",
+          "text": "I have a credit card from hdfc bank but there is no option to add a card in the app. for credit card use logging via web page only",
+          "userName": "Abhishek Limbasiya"
         }
       ]
     },
     {
       "id": "update_install",
       "name": "Update / install / device compatibility",
-      "primaryCount": 106,
-      "multiLabelCount": 295,
+      "primaryCount": 407,
+      "multiLabelCount": 1013,
       "byScore": {
-        "1": 267,
-        "2": 28
+        "1": 909,
+        "2": 104
       },
       "samples": [
+        {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 42,
+          "version": "11.0.1",
+          "text": "I have been using this app regularly for over 2 years, but the latest update has completely broken the user experience. Forcing a proprietary, in app keyboard has introduced severe input lag typing even basic numbers or payee details feels sluggish and unresponsive. On top of that, routine actions like processing an NE",
+          "userName": "Prajwal Jathar"
+        },
+        {
+          "date": "2026-08-05",
+          "score": 1,
+          "thumbsUp": 35,
+          "version": "10.1.6",
+          "text": "If there were an option to give no stars, I would. These updates are completely useless. Every update seems to introduce a new problem. The login process constantly fails after the extra verification step because the app crashes. Now, after installing the latest update from the Play Store, the app says I don't have the",
+          "userName": "sachin chavan"
+        },
         {
           "date": "2026-10-18",
           "score": 1,
@@ -1389,6 +1645,14 @@
           "version": "11.1.0",
           "text": "Worst and most unreliable banking app. For a top bank like HDFC, this 3rd-class performance is unacceptable. Every single day, it takes forever to load and frequently fails to open at all. This isn't a phone issue—I've seen the exact same lag across multiple devices. Urgent transactions are impossible. Stop giving gene",
           "userName": "Sohel Khan"
+        },
+        {
+          "date": "2026-09-08",
+          "score": 1,
+          "thumbsUp": 24,
+          "version": "11.0.1",
+          "text": "Extremely frustrating experience! The HDFC NetBanking app has become unbelievably slow over the last 2 days. It takes forever just to start, and the keyboard is so slow and laggy that even typing basic information is a struggle. Honestly, the old version was much better than this new version. This is a banking app, whe",
+          "userName": "Mitul Patel"
         },
         {
           "date": "2026-11-23",
@@ -1423,36 +1687,12 @@
           "userName": "Akash Aku"
         },
         {
-          "date": "2026-11-29",
+          "date": "2026-06-24",
           "score": 1,
           "thumbsUp": 12,
-          "version": "11.1.0",
-          "text": "I've had constant trouble logging in due to authentication loops, biometric failures, and unexplained errors. Even when I get in, mid-session logouts and frozen screens make it impossible to rely on for time-sensitive payments. With no outage alerts or helpful support beyond \"reinstall the app,\" I can't trust this app ",
-          "userName": "Mr Arun"
-        },
-        {
-          "date": "2026-11-25",
-          "score": 1,
-          "thumbsUp": 10,
-          "version": "11.1.0",
-          "text": "Not even worth 1 star! This is a third-class app. Every time I log in, it displays a warning saying \"Risky App Detected\", but doesn't even specify which app is causing the issue. I have to uninstall and reinstall the app repeatedly, yet the same warning keeps appearing. This is extremely frustrating and a complete wast",
-          "userName": "Mayur Bagda"
-        },
-        {
-          "date": "2026-11-05",
-          "score": 1,
-          "thumbsUp": 5,
-          "version": "11.1.0",
-          "text": "It's always detecting threat and won't open showing risky app detected. There's no third party app in my phone or any accessibility that I allowed. I always have to reinstall this worst app to see my banking information. If there's any risky app that it detects then show it to me but no, that it is not capable of. Wors",
-          "userName": "Ashutosh Singh"
-        },
-        {
-          "date": "2026-10-18",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "After the last updates, the app goes into sleep mode and takes a long time to wake up. It takes approximately 1 minute and 10 seconds just to activate the biometric fingerprint scanner. After that, it takes more than one minute to open the app interface, and sometimes it fails to log in completely. The app has become e",
-          "userName": "Kaustubh Kamble"
+          "version": "9.0.4",
+          "text": "The application has stopped working and fails to open entirely. Currently, the only workaround is to completely uninstall and perform a fresh installation, after which it works temporarily. Additionally, there is no notification system in place to inform users when new features or updates are available. Users should be",
+          "userName": "Sanjay Gurjar"
         }
       ],
       "samples2Star": [
@@ -1465,47 +1705,47 @@
           "userName": "Dinesh Khatri"
         },
         {
-          "date": "2026-10-10",
+          "date": "2026-08-03",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Not happy with the updated version. Due to security error , it ask to uninstall other important apps . Being on a high user base , it should be user friendly . Investment options are also not user friendly. like other banking apps .",
-          "userName": "Riteshwar Singh"
+          "thumbsUp": 4,
+          "version": "10.1.6",
+          "text": "app is good but most of the time it's not opening. When I click the app then it pretends like opening but it will automatically go out of the application. it happened many times this year... I need to uninstall and reinstall again to fix the issue? what's this ?",
+          "userName": "Pradhishkanna R"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-09-23",
           "score": 2,
-          "thumbsUp": 1,
+          "thumbsUp": 3,
           "version": "11.1.0",
-          "text": "new version doesn't load and gets closed abruptly on Android mobile. We need to uninstall it then download the set mPIN again everytime it stops working.",
-          "userName": "Farheen Ahmed"
+          "text": "App performance is extremely slow and frustrating! ​\"The HDFC app takes a very long time to log in, and even after logging in, the pages take forever to load (infinite loading). Tried calling customer care as well, but received no proper help or solution. The app performance is degrading day by day. Requesting the deve",
+          "userName": "Biswajit Sutrodhar"
         },
         {
-          "date": "2026-11-07",
+          "date": "2026-09-26",
           "score": 2,
-          "thumbsUp": 1,
+          "thumbsUp": 2,
           "version": "11.1.0",
-          "text": "Please update the app to speed up processing, it currently processes very slowly. Update For Fast Working",
-          "userName": "RAMNIWAS SAINI"
+          "text": "The latest update has made the app extremely slow and frustrating. The keypad takes seconds to open, keystrokes lag and cause duplicate entries, and even backspace is delayed. The new keypad also feels worse than the previous one. Separately, copy-paste for basic details like IFSC code and names no longer works. Please",
+          "userName": "Mukesh Ghatiya"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-08-29",
           "score": 2,
-          "thumbsUp": 1,
-          "version": null,
-          "text": "from previous version it is so slow please update this app for smooth working",
-          "userName": "Rajmangal Shukla"
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "Dear HDFC Bank Support, I have been locked out of your mobile banking app for the past two months due to an \"Untrusted Device\" error. This is a technical glitch on your end. I have been using this exact same phone for five years without any changes. Please have your technical team fix this device restriction immediatel",
+          "userName": "KanaK UpadhyaY"
         }
       ]
     },
     {
       "id": "kyc_profile",
       "name": "KYC / profile / video KYC / account freeze",
-      "primaryCount": 5,
-      "multiLabelCount": 20,
+      "primaryCount": 15,
+      "multiLabelCount": 56,
       "byScore": {
-        "1": 18,
-        "2": 2
+        "1": 49,
+        "2": 7
       },
       "samples": [
         {
@@ -1525,12 +1765,52 @@
           "userName": "Shanoj Devassy"
         },
         {
+          "date": "2026-10-01",
+          "score": 1,
+          "thumbsUp": 12,
+          "version": "11.1.0",
+          "text": "Title: Unusable — constantly crashes and fails to log in This app is frustratingly slow. Logging in takes over 10 seconds every time, assuming it works at all. Most of the time, the login screen freezes completely, forcing me to force-close and restart the app 4 to 5 times just to get into my account. For a major bank,",
+          "userName": "Shivsagar S Wagle"
+        },
+        {
+          "date": "2026-07-13",
+          "score": 1,
+          "thumbsUp": 9,
+          "version": "9.0.4",
+          "text": "It's so funny that a prominent bank in a country with highly qualified IT professionals cannot make a simple banking app work. I get so many emails to update my KYC, when I want to do it via the app, the confirm button does not work. It's as if there's a field that's incomplete. And even if something is incomplete, it'",
+          "userName": "Ernie Colaco"
+        },
+        {
+          "date": "2026-09-30",
+          "score": 1,
+          "thumbsUp": 9,
+          "version": "11.1.0",
+          "text": "I have been experiencing a very poor experience with the app since the recent update. Earlier, the app worked smoothly, but now it frequently lags, hangs, buffers, and takes an unusually long time to open or process anything. even basic actions like copying and pasting account numbers, digits, or other text are becomin",
+          "userName": "Ananya gupta"
+        },
+        {
           "date": "2026-11-16",
           "score": 1,
           "thumbsUp": 4,
           "version": "11.1.0",
           "text": "Very disappointing experience with HDFC Bank. Applied for the PIXEL GO CC, but the verification officer never visited my residence and the application was rejected without proper verification. After waiting nearly 25 days and facing two credit report enquiries, I finally received a generic rejection message. If the app",
           "userName": "Deepak Sharma"
+        },
+        {
+          "date": "2026-08-05",
+          "score": 1,
+          "thumbsUp": 1,
+          "version": null,
+          "text": "This app is extremly frustating to use. It hangs almost everytime i try to make NEFT transfer every single day ,it shows the same error : \"Oops! Something went wrong.\" Because of this , I am unable to complete my transaction when i need them A banking app should be reliable, but this one is slow , frequently freezes,an",
+          "userName": "Food Magic NX"
+        },
+        {
+          "date": "2026-06-16",
+          "score": 1,
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "Update after 11 months of 15 case IDs and 7 branch visits. NO Change Now the APP had aadhar verification for UPI but only on paper. Someone got paid on paper to make nothing and branch heads zonal heads and ghost escalation/Imperia team are still reviewing what to do. Hope someone sensible is reading this. BUT HDFC is ",
+          "userName": "Kedar Trivedi"
         },
         {
           "date": "2026-11-09",
@@ -1541,56 +1821,32 @@
           "userName": "Suja Tapadar"
         },
         {
-          "date": "2026-10-10",
+          "date": "2026-07-07",
           "score": 1,
           "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I am appalled to see the review of 4.7. This is the worst Banking app I have used, it's so frustrating that majority of the time it is stuck before it could login, it just keeps on loading. secondly, I tried to setup Ping for UPI, so it asked me to give last 6 digits of Aadhar, I have been trying to get this setup from",
-          "userName": "Mohammed Usama Fahad"
-        },
-        {
-          "date": "2026-11-01",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "really disappointing, app always feels laggy, Ui layout is a mess, everything feels so slow even sbi yono works faster. the app doesn't have many features and options and many of them doesn't work, simple task like profile picture doesn't update, always shows annoying technical error. hdfc should really spend some prof",
-          "userName": "M D"
-        },
-        {
-          "date": "2026-10-13",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "very cheapest service I am NRE bank holder I do work on Marchant nevy and my kyc is pending bcoz of I m not in India right now I call so many time branch online I do agin download this app and again re KYC process start but too much bug very cheapest in my life tis aplication and bank also why with out parmission my NR",
-          "userName": "nishan savaniya"
-        },
-        {
-          "date": "2026-10-13",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I have hdfc account fingerprint access first working well but I lost my debit card and I don't have new card also now I want reset my password only net banking login or debit card option I don't have both option how to reset then why personal number I will u I will link aadhar pan everything same no but still now I can",
-          "userName": "RAGHU PARTHIBAN"
-        },
-        {
-          "date": "2026-10-22",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I have been using this app for the last 6 years. The old version was very smooth, responsive and fast to use. This new app is very laggy, it takes a lot of time at the login screen, the UI freezes. After login, the dashboard screen also freezes. Basically the UX is not very great and the UI freezes all the time. I thin",
-          "userName": "Akash Debnath"
-        },
-        {
-          "date": "2026-10-27",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "No modern features available like positive pay, cheque management, schedule of reports, no option to see relationship manager in profile. Too many in app ads looks like marketing application rather than banking application. Need huge improvement in mobile application.",
-          "userName": "Meenakshi A Bangali"
+          "version": null,
+          "text": "very poor service by HDFC credit card team. not at all satisfied as a customer. Not recommended at all to take HDFC credit card. after trying many times, unable to unblock my card. Visited branch twice before, no credit card executive present at both the branches. Customer care executive informed that card is blocked f",
+          "userName": "santo mukherjee"
         }
       ],
       "samples2Star": [
         {
+          "date": "2026-08-05",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "10.1.6",
+          "text": "I have been using the HDFC Bank app for the past 12 years, so I can say this with confidence: the new app is a significant downgrade compared to the previous one. The app freezes frequently, fund transfers are repeatedly interrupted, and its overall performance is extremely slow. This has made even basic banking tasks ",
+          "userName": "Vijay Poptani"
+        },
+        {
+          "date": "2026-10-06",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": null,
+          "text": "I am unsure why some issues tend to happen often in the HDFC Mobile Banking app! Today I am unable to view the Bank statement (That feature throws an error saying We were unable to fetch your data, issues with Server like that) and also I'm unable to view information under My Profile menu and My RM Contact name also wa",
+          "userName": "SAIVIGNESH S"
+        },
+        {
           "date": "2026-10-22",
           "score": 2,
           "thumbsUp": 0,
@@ -1599,23 +1855,31 @@
           "userName": "Akash Debnath"
         },
         {
-          "date": "2026-12-02",
+          "date": "2026-08-16",
           "score": 2,
           "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "sending promotional email to work mail which is given for kyc purpose.",
-          "userName": "niranjan reddy k"
+          "version": "10.1.6",
+          "text": "your application doesn't work properly and also have Profile Photo issue when I try to upload my profile photo it's not set properly when I try to set. it's sometimes Zoom in zoom out automatically. So fix this Bug.",
+          "userName": "Hir Patel"
+        },
+        {
+          "date": "2026-06-09",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "9.0.4",
+          "text": "unable to update kyc online due to name not matching with pan card. there is less characters than my full name.",
+          "userName": "Mallikarjuna"
         }
       ]
     },
     {
       "id": "customer_support",
       "name": "Customer support / complaint resolution",
-      "primaryCount": 23,
-      "multiLabelCount": 58,
+      "primaryCount": 85,
+      "multiLabelCount": 209,
       "byScore": {
-        "1": 51,
-        "2": 7
+        "1": 187,
+        "2": 22
       },
       "samples": [
         {
@@ -1625,6 +1889,14 @@
           "version": "11.1.0",
           "text": "For the past three days the app is not responding.I am extremely frustrated with the HDFC Bank mobile app. It simply refuses to work! Every time I try to open it, it just freezes on the loading screen and does absolutely nothing. No response, no error, nothing - as if the app is completely dead. This is unacceptable fo",
           "userName": "Saheb ji"
+        },
+        {
+          "date": "2026-06-07",
+          "score": 1,
+          "thumbsUp": 32,
+          "version": "9.0.4",
+          "text": "This is the worst banking application I have ever used. I have been unable to log in since morning. The MPIN login is not working, and even the \"Forgot MPIN\" option fails to respond. I reinstalled the application, but now the mobile number verification is also not working. I tried contacting customer support, but I was",
+          "userName": "keerthan reddy"
         },
         {
           "date": "2026-11-23",
@@ -1659,6 +1931,14 @@
           "userName": "Mr Arun"
         },
         {
+          "date": "2026-06-10",
+          "score": 1,
+          "thumbsUp": 11,
+          "version": "9.0.4",
+          "text": "Asks for SMS permissions unnecessarily. No other bank needs this permission and the reason it shows is completely incorrect. I have been trying to resolve the issue with support over email for more than 6 months and still no resolution.",
+          "userName": "Vishesh Jindal"
+        },
+        {
           "date": "2026-11-25",
           "score": 1,
           "thumbsUp": 10,
@@ -1667,36 +1947,20 @@
           "userName": "Mayur Bagda"
         },
         {
-          "date": "2026-10-19",
+          "date": "2026-08-24",
+          "score": 1,
+          "thumbsUp": 8,
+          "version": "11.0.1",
+          "text": "Not able to login to the app for last 2 weeks. After giving pin or fingerprint, it keeps showing progress and then fails now the app started showing a message that my phone I not secure and asking me to close the app. Have been writing multiple mails to the support email, but not mention of any resolution yet. i update",
+          "userName": "Mohammad Awes"
+        },
+        {
+          "date": "2026-07-06",
           "score": 1,
           "thumbsUp": 7,
-          "version": "11.1.0",
-          "text": "where to change the new card (debit/credit) pin...? no atm support, no app support..., not seen any other option, if you call customer care there only have a bot, which is boring too much, then where we get that facility..? before was an option with an app, now nothing there... ((( too frustrating",
-          "userName": "Santosh"
-        },
-        {
-          "date": "2026-11-30",
-          "score": 1,
-          "thumbsUp": 5,
-          "version": "11.1.0",
-          "text": "Very disappointed with HDFC Bank's customer support. Despite repeated attempts, I cannot reach customer care. I have also sent an email. My bank account is still active; I have only blocked my debit card. However, I continue to receive minimum balance notifications and penalty charges for not maintaining the required b",
-          "userName": "Vhari haran69"
-        },
-        {
-          "date": "2026-11-02",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": null,
-          "text": "Post migration to new version, user experience is pathetic. to get the keypad to enter the mpin itself taking 5-10sec. Entering digits experiencing latency. selecting any feature also facing latency. More comments from users are around these but no improvement from bank side yet. Didn't expect such kind of app from a r",
-          "userName": "d menaga"
-        },
-        {
-          "date": "2026-11-06",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Very slow login page. you need more patience while entering the mpin. The entered numbers visible, since the time converting into dots is very slow. It is happening every time you open the app. I wonder whether it is real app for a High valued private bank. I see same reviews for months and same response from the bank ",
-          "userName": "Jayakumar N"
+          "version": "9.0.4",
+          "text": "I have been unable to place a new cheque book request for the past two months. Every time I try through the HDFC Bank app, I receive a \"Limit Exceeded\" error. I have been maintaining this account for over 10 years and have never requested a cheque book even once. It is completely unacceptable that I am being blocked fr",
+          "userName": "Rohit Mhatre"
         }
       ],
       "samples2Star": [
@@ -1709,49 +1973,65 @@
           "userName": "Dinesh Khatri"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-09-13",
+          "score": 2,
+          "thumbsUp": 7,
+          "version": "11.0.1",
+          "text": "I'm missing lot of NetBanking features on the mobile app. for eg, applying IPO/Rights issue. I tried the hdfc NetBanking for that, but tbh it sucks, facing errors and the ui is not pleasant at all. I have tried some other bank apps like IDFC and SBI, they support it in mobile so good and lot of NetBanking features are ",
+          "userName": "Ashok Kumar"
+        },
+        {
+          "date": "2026-09-23",
+          "score": 2,
+          "thumbsUp": 3,
+          "version": "11.1.0",
+          "text": "App performance is extremely slow and frustrating! ​\"The HDFC app takes a very long time to log in, and even after logging in, the pages take forever to load (infinite loading). Tried calling customer care as well, but received no proper help or solution. The app performance is degrading day by day. Requesting the deve",
+          "userName": "Biswajit Sutrodhar"
+        },
+        {
+          "date": "2026-08-29",
+          "score": 2,
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "Dear HDFC Bank Support, I have been locked out of your mobile banking app for the past two months due to an \"Untrusted Device\" error. This is a technical glitch on your end. I have been using this exact same phone for five years without any changes. Please have your technical team fix this device restriction immediatel",
+          "userName": "KanaK UpadhyaY"
+        },
+        {
+          "date": "2026-08-29",
           "score": 2,
           "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "i am facing risk apps alert popup issue since last 6 months we can't even use this application after that I have been mailed to hdfc support team multiple times but no use .because of that i can't even open the application.",
-          "userName": "vinod kumar"
-        },
-        {
-          "date": "2026-12-01",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I don't what is happening with the app.. last 2 months I m not able to open my mobile banking app.... It shows harmful app detected.... but no new apps installed.... tried installing again nd again but hardly 1-2 days it will work then again error of close app... even contacted customer care number but the IVR is so le",
-          "userName": "Pooja Singal"
-        },
-        {
-          "date": "2026-10-29",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Their support system is awful. Despite raising issue re my credit card refund they simply ignored it and me lost around 6K in the process. I had no intention to raise the issue here but i had no choice.",
-          "userName": "Malay Mandal"
-        },
-        {
-          "date": "2026-10-25",
-          "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "often it doesn't open... works perfectly only in strong network Area. does not support even a slight network deficiency",
-          "userName": "praveen srm"
+          "version": "11.0.1",
+          "text": "Poor. The login procedure is changed without any guidelines for users. Yesterdy I was able to login in one customer ID with lot of efforts. Today I find all my phones opening to the same custome Id. I tried to login with password but failed. Failed after changing the password also. Left with one chance for lock up of a",
+          "userName": "Niranjan Singh Judge"
         }
       ]
     },
     {
       "id": "charges_fees",
       "name": "Unexpected charges / fees / deductions",
-      "primaryCount": 6,
-      "multiLabelCount": 29,
+      "primaryCount": 55,
+      "multiLabelCount": 133,
       "byScore": {
-        "1": 29,
-        "2": 0
+        "1": 126,
+        "2": 7
       },
       "samples": [
+        {
+          "date": "2026-08-10",
+          "score": 1,
+          "thumbsUp": 17,
+          "version": "10.1.6",
+          "text": "Worst banking experience I deeply regret opening an account with this bank. They are only good at levying fines and extra charges. 1. Received a credit card at home WITHOUT applying for it. 2. Got a bill for a virtual card in the app even though I never used it. 3. Tried to pay EMI early using the available option, but",
+          "userName": "Padma Revalla"
+        },
+        {
+          "date": "2026-07-31",
+          "score": 1,
+          "thumbsUp": 15,
+          "version": "10.1.6",
+          "text": "I'm writing this because I own an HDFC credit card which is on autopay (payment gets deducted from account 2-3 days before the last day), but still, I get 1-2 reminders per day on WhatsApp to pay the bill. They keep coming even after I have paid the bill (asking me to ignore if already paid). This is such a nuisance. S",
+          "userName": "Shashank Shekhar"
+        },
         {
           "date": "2026-11-30",
           "score": 1,
@@ -1759,6 +2039,38 @@
           "version": "11.1.0",
           "text": "Very disappointed with HDFC Bank's customer support. Despite repeated attempts, I cannot reach customer care. I have also sent an email. My bank account is still active; I have only blocked my debit card. However, I continue to receive minimum balance notifications and penalty charges for not maintaining the required b",
           "userName": "Vhari haran69"
+        },
+        {
+          "date": "2026-05-22",
+          "score": 2,
+          "thumbsUp": 3,
+          "version": "9.0.4",
+          "text": "some times the aap feels buggy , where the user couldn't access to details when needed , like when we look in statement it randomly it blocks , says 'cant be acces its not your fault its network ' we users are heavily charged money for services and irrelevant fees for an account, to which we expect a good user experien",
+          "userName": "srinath Kumar"
+        },
+        {
+          "date": "2026-09-18",
+          "score": 1,
+          "thumbsUp": 3,
+          "version": "11.1.0",
+          "text": "I have an account and I applied for issue of cheque book they took charges instead it's allowed free once year. Worst experience.",
+          "userName": "rashi joshi"
+        },
+        {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "Extremely disappointing experience with HDFC Bank. Honestly, this feels like a bank that is more interested in charging customers than providing good service. I initially opened a savings account with a ₹5,000 minimum balance requirement. After some time, the minimum balance requirement became ₹10,000. I was not proper",
+          "userName": "Shoyab Hussain"
+        },
+        {
+          "date": "2026-08-06",
+          "score": 1,
+          "thumbsUp": 1,
+          "version": "10.0.2",
+          "text": "boaring Bank, not working on time, and applying multiple charges on poor people. I have applied for credit card in July still I have not received credit card. And banking people are irritating every days, saying you have applied for card and your card is ready for delivery. In next 2 days card will deliver. and verifyi",
+          "userName": "Mauli Gaiwal माऊली गायवळ"
         },
         {
           "date": "2026-11-30",
@@ -1769,82 +2081,83 @@
           "userName": "Aashish Patil"
         },
         {
-          "date": "2026-12-05",
+          "date": "2026-05-29",
           "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Dear HDFC Bank Team, I am writing to raise a serious complaint regarding an unauthorized deduction of ₹31,000 from my bank account without my knowleI have already raised a complaint regarding this unauthorized deduction, but unfortunately, no proper action has been taken so far. I am extremely disappointed with the way",
-          "userName": "Rakesh Hajarath"
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "I took consumer loan every month I paid on time but for the first time I have kept my account for out of balance and I paid emi same day but this HDFC put the check bounce charge 450 rs and 236rs of EMI RTN charges which is not fair, how can poor people can pay this invalid charges with interest, I have requested custo",
+          "userName": "CHANDAN GOWDA"
         },
         {
-          "date": "2026-10-30",
+          "date": "2026-09-07",
           "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "so they have not given my cards in the Google Play Store so that they don't get hear the complaints of cards related issues. hdfc credit cards are scam. if you ask for one they give you two. and fine you on both to fill their pockets. They just give you the cards and go away ... rest have to be understood by yourself .",
-          "userName": "Dr. Kasturi Rakshit"
-        },
-        {
-          "date": "2026-10-21",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Worst experience, Recommend everyone to never open acc with HDFC, Their services are kind of fraud activities. They deducted my Rs 9 thousands without informing me on call, and even then I tried connecting with the Customer care team but their behaviour was the worst I ever talked with. And then I asked them to close t",
-          "userName": "Yash Geete"
-        },
-        {
-          "date": "2026-10-21",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "i have hdfc bank account and i can not link my account to any of other payment apps so at the end have to go with this app and it take ages to open and done with .the process is super slow many time i type my pin and it got wrong coz my typing and this apps speed is polar apart. when ever I tried to do payment by scann",
-          "userName": "abha yadav"
-        },
-        {
-          "date": "2026-10-29",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "I accidentally withdrew cash from an ATM using my HDFC credit card, and they initially charged me ₹600. I requested a reversal, and they reversed that charge. However, they later added a late fee of ₹500, which I also requested them to waive, and they did. After that, they charged ₹510 as GST, which I had to pay. Overa",
-          "userName": "Teja Pawar"
-        },
-        {
-          "date": "2026-10-21",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Third class app. HDFC is a predatory bank. They always cheat the customers in the name different kind of charges. They will open your account or give you credit cards very easily but when you want to close the account, they will not listen to you. You will ultimately fed up with their behaviour. There customer service ",
-          "userName": "Aizad Khursheed"
-        },
-        {
-          "date": "2026-10-30",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "There is no point in maintaining an account with HDFC Bank. I am extremely disappointed with their services. I am facing repeated unwanted charges and insurance-related issues, but neither the bank staff nor customer care is providing proper support. I feel cheated and frustrated. I strongly request the bank to resolve",
-          "userName": "bikesh prasad"
-        },
-        {
-          "date": "2026-12-05",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Bank is doing unauthorised netbanking account e-mandate activation (NACH SI) without our knowledge and no SMS or details shared and even these details remain only in their Database. Merchantmandate portal gives list of only debit and credit cards but not NetBanking account or scheduleed transfer. BE ALERT.BE CAREFUL.",
-          "userName": "Milind P"
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "Very disappointing experience with HDFC Bank. ₹1,000–₹1,200 has been deducted from my account every month for the last 3 months without any clear explanation. Please clarify these charges and refund the amount if deducted incorrectly. Customers deserve transparency.",
+          "userName": "Rahul Kumar"
         }
       ],
-      "samples2Star": []
+      "samples2Star": [
+        {
+          "date": "2026-05-22",
+          "score": 2,
+          "thumbsUp": 3,
+          "version": "9.0.4",
+          "text": "some times the aap feels buggy , where the user couldn't access to details when needed , like when we look in statement it randomly it blocks , says 'cant be acces its not your fault its network ' we users are heavily charged money for services and irrelevant fees for an account, to which we expect a good user experien",
+          "userName": "srinath Kumar"
+        },
+        {
+          "date": "2026-10-05",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "11.1.0",
+          "text": "HDFC Bank is a good bank with decent services. However, their only major flaw is how they handle Average Monthly Balance (AMB) charges. If you have pending AMB fees, they deduct the money at the most unexpected times. They completely catch you off guard and wipe out your entire balance in a single sweep. You might thin",
+          "userName": "MandialBox"
+        },
+        {
+          "date": "2026-10-04",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "11.1.0",
+          "text": "Never able to make credit card Bill Payment and HDFC notify deducted amount will be credited within 5 working days even after confirmation of failed transaction by the HDFC. Removed all the billers from the HDFC to avoid further waste of time in making bill payments from the HDFC mobile application.",
+          "userName": "Neeraj"
+        },
+        {
+          "date": "2026-09-21",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "11.1.0",
+          "text": "even though there are no unauthorised apps even then I get message when I open the hdfc app stating uninstall risky apps from play store. I scanned multiple times my play protect which showed all apps are secured but still hdfc keeps on displaying the same msg and gets closed.",
+          "userName": "Irfan khan"
+        },
+        {
+          "date": "2026-07-31",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "10.1.6",
+          "text": "Please provide a feature to show the current MAB and required amount in the remaining days rather than hiding it and looting charges from customers.",
+          "userName": "Nitesh Kumar"
+        }
+      ]
     },
     {
       "id": "ux_performance",
       "name": "Poor UX / design / performance",
-      "primaryCount": 136,
-      "multiLabelCount": 392,
+      "primaryCount": 363,
+      "multiLabelCount": 1014,
       "byScore": {
-        "1": 354,
-        "2": 38
+        "1": 898,
+        "2": 116
       },
       "samples": [
+        {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 42,
+          "version": "11.0.1",
+          "text": "I have been using this app regularly for over 2 years, but the latest update has completely broken the user experience. Forcing a proprietary, in app keyboard has introduced severe input lag typing even basic numbers or payee details feels sluggish and unresponsive. On top of that, routine actions like processing an NE",
+          "userName": "Prajwal Jathar"
+        },
         {
           "date": "2026-10-18",
           "score": 1,
@@ -1860,6 +2173,14 @@
           "version": "11.1.0",
           "text": "Worst and most unreliable banking app. For a top bank like HDFC, this 3rd-class performance is unacceptable. Every single day, it takes forever to load and frequently fails to open at all. This isn't a phone issue—I've seen the exact same lag across multiple devices. Urgent transactions are impossible. Stop giving gene",
           "userName": "Sohel Khan"
+        },
+        {
+          "date": "2026-09-08",
+          "score": 1,
+          "thumbsUp": 24,
+          "version": "11.0.1",
+          "text": "Extremely frustrating experience! The HDFC NetBanking app has become unbelievably slow over the last 2 days. It takes forever just to start, and the keyboard is so slow and laggy that even typing basic information is a struggle. Honestly, the old version was much better than this new version. This is a banking app, whe",
+          "userName": "Mitul Patel"
         },
         {
           "date": "2026-10-09",
@@ -1886,6 +2207,14 @@
           "userName": "Akash Aku"
         },
         {
+          "date": "2026-09-18",
+          "score": 1,
+          "thumbsUp": 14,
+          "version": "11.1.0",
+          "text": "with recent updates, there's a keyboard change in the app, which is very unresponsive and with a poor UI. don't know the reason for this change and why pushed without much testing. do not ask me to e-mail with details and all. if you want to improve your customer service, take the issues reported and act in it rather t",
+          "userName": "nijil k"
+        },
+        {
           "date": "2026-11-14",
           "score": 1,
           "thumbsUp": 11,
@@ -1894,89 +2223,65 @@
           "userName": "Lokesh Thakre"
         },
         {
-          "date": "2026-11-05",
+          "date": "2026-07-03",
           "score": 1,
-          "thumbsUp": 5,
-          "version": "11.1.0",
-          "text": "It's always detecting threat and won't open showing risky app detected. There's no third party app in my phone or any accessibility that I allowed. I always have to reinstall this worst app to see my banking information. If there's any risky app that it detects then show it to me but no, that it is not capable of. Wors",
-          "userName": "Ashutosh Singh"
-        },
-        {
-          "date": "2026-10-21",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "UI is good, but useless if nothing works. Bugs: 1) When you pay the electricity bill it doesn't get refreshed and still shows as pending. you have to delete the biller and add it again then it shows up. Now even that's not happening for some reason. 2) when you put pay now say for Bill A. it's showing bill B on payment",
-          "userName": "Ernest Desouza"
-        },
-        {
-          "date": "2026-10-18",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "After the last updates, the app goes into sleep mode and takes a long time to wake up. It takes approximately 1 minute and 10 seconds just to activate the biometric fingerprint scanner. After that, it takes more than one minute to open the app interface, and sometimes it fails to log in completely. The app has become e",
-          "userName": "Kaustubh Kamble"
-        },
-        {
-          "date": "2026-11-17",
-          "score": 1,
-          "thumbsUp": 4,
-          "version": "11.1.0",
-          "text": "I am really surprised that such a large and profitable bank can have such a pathetic app. 30% time (yes it is actually 30%) it does not even open - \"It's not you, its the servers\". How is the senior management turning blind eye to this. I am constrained to write this public comment - hopefully they read it. You are not",
-          "userName": "Rohit Pareek"
+          "thumbsUp": 11,
+          "version": "9.0.4",
+          "text": "cannot redeem debit card points anymore in the app. In the current update , there is a bug. it would not let us redeem debit card reward points anymore. it forces us to fill in BOTH loyalty points and reward points fields otherwise it throws errors. Debit cards that earn reward points DO NOT earn loyalty points and vic",
+          "userName": "Abhishek Grover"
         }
       ],
       "samples2Star": [
         {
-          "date": "2026-11-06",
+          "date": "2026-08-25",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "nowadays the banking app is so slow that it is taking 5min just to login and cannot use the app seamlessly without lagging,the previous app was far easier and faster but the new one is utter disgrace as one of the leading banking institutions has a lagging mobile banking app. It can be improvised better for the custome",
-          "userName": "Ruby Shalini Saravanan"
+          "thumbsUp": 9,
+          "version": "11.0.1",
+          "text": "I use the HDFC Bank app every day. The in-app keyboard is really slow and laggy, and the buttons are much smaller than the standard system keyboard. This makes typing and entering transaction details difficult and frustrating. Please improve the keyboard’s speed, responsiveness, and button size, or consider allowing us",
+          "userName": "MithLesh J.K."
         },
         {
-          "date": "2026-10-13",
+          "date": "2026-09-13",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The new HDFC Bank app has a good interface, but it is extremely slow. Entering the PIN and using fingerprint authentication takes too long. The old app was much faster and opened quickly. The new app looks better but performs poorly. Please fix the loading speed and make the app fast, smooth, and responsive",
-          "userName": "Zeeshan Ahmad"
+          "thumbsUp": 7,
+          "version": "11.0.1",
+          "text": "I'm missing lot of NetBanking features on the mobile app. for eg, applying IPO/Rights issue. I tried the hdfc NetBanking for that, but tbh it sucks, facing errors and the ui is not pleasant at all. I have tried some other bank apps like IDFC and SBI, they support it in mobile so good and lot of NetBanking features are ",
+          "userName": "Ashok Kumar"
         },
         {
-          "date": "2026-11-21",
+          "date": "2026-09-23",
           "score": 2,
-          "thumbsUp": 1,
+          "thumbsUp": 3,
           "version": "11.1.0",
-          "text": "The app sign in , loading and payments took a longer time . Due to a delay in loading, many bills, payments failed. Compared to Gpay and Phonepe it's very lagging in transactions. Bank should look on this issue , asking to provide secured transaction quickly actioning application performance.",
-          "userName": "Puneethkumar K U"
+          "text": "App performance is extremely slow and frustrating! ​\"The HDFC app takes a very long time to log in, and even after logging in, the pages take forever to load (infinite loading). Tried calling customer care as well, but received no proper help or solution. The app performance is degrading day by day. Requesting the deve",
+          "userName": "Biswajit Sutrodhar"
         },
         {
-          "date": "2026-10-10",
+          "date": "2026-05-22",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Not happy with the updated version. Due to security error , it ask to uninstall other important apps . Being on a high user base , it should be user friendly . Investment options are also not user friendly. like other banking apps .",
-          "userName": "Riteshwar Singh"
+          "thumbsUp": 3,
+          "version": "9.0.4",
+          "text": "some times the aap feels buggy , where the user couldn't access to details when needed , like when we look in statement it randomly it blocks , says 'cant be acces its not your fault its network ' we users are heavily charged money for services and irrelevant fees for an account, to which we expect a good user experien",
+          "userName": "srinath Kumar"
         },
         {
-          "date": "2026-10-14",
+          "date": "2026-08-31",
           "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Very lag and slow response while entering mpin, user interface is not user-friendly pl refer SBI Yono and Kotak 811 applications getting a better reference to improve this mobile banking.",
-          "userName": "Revanasiddesh Raghu"
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "Too much worst app ,wouldn't open easily and fast when it's necessities to use customer in emergency or any work. During initial opening or even after open the app too much slow working. it's better to use any hdfc lite app , that open fast and easy to use During work for normal transaction or balance check. Due to Thi",
+          "userName": "sujeet kumar"
         }
       ]
     },
     {
       "id": "offers_rewards",
       "name": "Offers / rewards / cashback issues",
-      "primaryCount": 15,
-      "multiLabelCount": 64,
+      "primaryCount": 25,
+      "multiLabelCount": 94,
       "byScore": {
-        "1": 55,
-        "2": 9
+        "1": 81,
+        "2": 13
       },
       "samples": [
         {
@@ -1986,6 +2291,14 @@
           "version": "11.1.0",
           "text": "The app is extremely slow and is, without a doubt, one of the worst software experiences I have ever encountered. Even nationalised banks offer much better apps and faster services. We opted for private banks primarily because we expected quicker and more efficient processes. However, this app has turned out to be exce",
           "userName": "Aditya Krishnan"
+        },
+        {
+          "date": "2026-07-03",
+          "score": 1,
+          "thumbsUp": 11,
+          "version": "9.0.4",
+          "text": "cannot redeem debit card points anymore in the app. In the current update , there is a bug. it would not let us redeem debit card reward points anymore. it forces us to fill in BOTH loyalty points and reward points fields otherwise it throws errors. Debit cards that earn reward points DO NOT earn loyalty points and vic",
+          "userName": "Abhishek Grover"
         },
         {
           "date": "2026-11-08",
@@ -2020,6 +2333,14 @@
           "userName": "Yash Mate"
         },
         {
+          "date": "2026-09-07",
+          "score": 1,
+          "thumbsUp": 1,
+          "version": "11.0.1",
+          "text": "One of the slowest, worst lagging experience app. It takes minutes with unnecessary offers and other things loading on the home screen making the login and loading process a very hefty one and also time talking. The app still shows offer even without my concent. User requires an app which can function as banking. ads, ",
+          "userName": "Sanidhya Sharma"
+        },
+        {
           "date": "2026-11-14",
           "score": 1,
           "thumbsUp": 1,
@@ -2042,22 +2363,6 @@
           "version": "11.1.0",
           "text": "The reward points redemption from the app always gives issues. Sometimes it throws an error from a text box you never edited and doesn't let you redeem. And now I noticed a new error where the confirm button itself gets hidden when you enter the amount you want to redeem. So stupid from the product team.",
           "userName": "Shubham Sawant"
-        },
-        {
-          "date": "2026-12-04",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "After updating to newest version, reward points redemption is not possible in app as confirm button is not visible after entering the number of reward points to be redeemed. I had to login to netbanking on browser to redeem my points.The non appearance of credit cards is now resolved.",
-          "userName": "Atul Sharma"
-        },
-        {
-          "date": "2026-11-11",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "there is an issue in app, when we go to redeem points of debit card and when we go to textbox to enter points, continue button is not being visible",
-          "userName": "Anil Vadhwani"
         }
       ],
       "samples2Star": [
@@ -2106,13 +2411,29 @@
     {
       "id": "loans_fd",
       "name": "Loans / FD / investment features",
-      "primaryCount": 11,
-      "multiLabelCount": 33,
+      "primaryCount": 41,
+      "multiLabelCount": 125,
       "byScore": {
-        "1": 29,
-        "2": 4
+        "1": 110,
+        "2": 15
       },
       "samples": [
+        {
+          "date": "2026-08-10",
+          "score": 1,
+          "thumbsUp": 17,
+          "version": "10.1.6",
+          "text": "Worst banking experience I deeply regret opening an account with this bank. They are only good at levying fines and extra charges. 1. Received a credit card at home WITHOUT applying for it. 2. Got a bill for a virtual card in the app even though I never used it. 3. Tried to pay EMI early using the available option, but",
+          "userName": "Padma Revalla"
+        },
+        {
+          "date": "2026-06-24",
+          "score": 1,
+          "thumbsUp": 12,
+          "version": "9.0.4",
+          "text": "The application has stopped working and fails to open entirely. Currently, the only workaround is to completely uninstall and perform a fresh installation, after which it works temporarily. Additionally, there is no notification system in place to inform users when new features or updates are available. Users should be",
+          "userName": "Sanjay Gurjar"
+        },
         {
           "date": "2026-11-30",
           "score": 1,
@@ -2120,6 +2441,46 @@
           "version": "11.1.0",
           "text": "Very disappointed with HDFC Bank's customer support. Despite repeated attempts, I cannot reach customer care. I have also sent an email. My bank account is still active; I have only blocked my debit card. However, I continue to receive minimum balance notifications and penalty charges for not maintaining the required b",
           "userName": "Vhari haran69"
+        },
+        {
+          "date": "2026-09-12",
+          "score": 1,
+          "thumbsUp": 3,
+          "version": "11.0.1",
+          "text": "Hey, if there is any update then please give it to me. My same bill is showing twice on the app, nothing is getting downloaded. It has been almost 10 days since the loan was issued. The application is being made fun of 🤬🤬🤬🤬I've already sent everything to my email, but the app still has the same issue.",
+          "userName": "Maxim Dx"
+        },
+        {
+          "date": "2026-10-01",
+          "score": 1,
+          "thumbsUp": 2,
+          "version": "11.1.0",
+          "text": "When I try to open the HDFC MobileBanking app, the screen remains blank for around 5 seconds, and then the app closes automatically. This issue is occurring repeatedly, and I’m unable to access the app. I have also checked Google Play Store, and the app is already updated with no pending updates. I’m currently using ve",
+          "userName": "Rahul Virkud"
+        },
+        {
+          "date": "2026-09-17",
+          "score": 1,
+          "thumbsUp": 2,
+          "version": "11.1.0",
+          "text": "Title: Tech from 2010! No ASBA Option. Review: \"Claims to be India's No. 1 private bank, but their mobile app is totally useless for retail investors. It is 2026 and there is STILL NO ASBA / IPO application option in the app! Even basic banks like SBI and IDFC FIRST provide smooth 1-click IPO apply features on mobile. ",
+          "userName": "Shoaib Khan"
+        },
+        {
+          "date": "2026-08-11",
+          "score": 1,
+          "thumbsUp": 2,
+          "version": "10.1.6",
+          "text": "too slow.many times I need to reload. the app has been rigged to monitor balance and enable loan companies to keep irritating you. this is a rigged aap. I will soon close my hdfc account the way things are going. i strongly suggest you start using GPay app. atleast the UI and speed performance is 5 stars. if you don't ",
+          "userName": "Yuvraj B"
+        },
+        {
+          "date": "2026-07-17",
+          "score": 1,
+          "thumbsUp": 2,
+          "version": "10.1.6",
+          "text": "I'm not able to see my active EMI. It is not user-friendly. worst app.",
+          "userName": "Anantha Valli.R"
         },
         {
           "date": "2026-11-13",
@@ -2136,62 +2497,6 @@
           "version": null,
           "text": "third quility app i never expected this type service of this bank because of 4 days go i applied a personal loan online i got offer and submitted my details even after some time massage is come your application is accepted after some customers care call me but no any call come and i also mail but no proper response com",
           "userName": "pradum pal"
-        },
-        {
-          "date": "2026-10-14",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Why show ₹11,000 as EMI outstanding if the app refuses to accept the payment without pre-closing the EMI through MyCards? If pre-closure is required, provide a direct redirect or integrate the feature into the HDFC Bank app. Also, allow users to pay their actual EMI dues. If one EMI is ₹500 and another is ₹600, I shoul",
-          "userName": "Nitin Jena"
-        },
-        {
-          "date": "2026-11-23",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "I am facing an issue with the HDFC Mobile Banking app. It shows \"Alert! Risky app(s) detected\" and blocks access to mobile banking. I have checked all installed apps on my Samsung phone but cannot identify any suspicious application. Please improve your risk detection system and specify which app is triggering this war",
-          "userName": "Tanisha Esway"
-        },
-        {
-          "date": "2026-11-05",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "worst application, hdfc own products are not even synchronised, for banking one application, for investment another application, for hdfc life go on the website and for securities there is another application. why this much, why don't give a single application where all of the stuff is synchronised. this would be very ",
-          "userName": "Ajay Jangir"
-        },
-        {
-          "date": "2026-10-10",
-          "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Not happy with the updated version. Due to security error , it ask to uninstall other important apps . Being on a high user base , it should be user friendly . Investment options are also not user friendly. like other banking apps .",
-          "userName": "Riteshwar Singh"
-        },
-        {
-          "date": "2026-10-29",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "5G Internet, Stone Age App — Even Tortoises Overtake HDFC. they hsvesuccessfully developed an app that makes a tortoise look like a Ferrari. 🏎️ Open the app — wait. Enter PIN — wait. Check balance — wait. Transfer money — maybe tomorrow! 😂 By the time the app loads, my FD might have matured. A big round of applause t",
-          "userName": "Moses Mathew"
-        },
-        {
-          "date": "2026-12-05",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "everything is great except one thing. privacy. branch people/other hdfc employees wil call repeatedly for loan against credit card from personal numbers. i activated dnd in hdfc. problem not solved. requested to remove the loan offer. they cant remove. i think i have to take loan of Rs. 1000 to live peacefully. i think",
-          "userName": "Venkatesh Dangeti"
-        },
-        {
-          "date": "2026-11-06",
-          "score": 1,
-          "thumbsUp": 0,
-          "version": null,
-          "text": "Terrible performance and major technical glitches. The app is extremely sluggish and stutters at almost every step. More importantly, I am unable to view or track my active EMIs, which is a critical feature for managing finances and repayment schedules. Instead of smooth banking, users have to deal with endless loading",
-          "userName": "Aniket Sidanale"
         }
       ],
       "samples2Star": [
@@ -2204,41 +2509,65 @@
           "userName": "Riteshwar Singh"
         },
         {
-          "date": "2026-11-18",
+          "date": "2026-06-03",
           "score": 2,
-          "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "HDFC phone banking app भारत का अकेला ऐसा ऐप है जहां आप अपने ही credit card की full details नहीं देख सकते हैं। credit card upgrade भी मजाक बना रखा है। किसी भी तरीके से नहीं 😔 लेकिन Personal loan service भारत के किसी भी बैंक के मुकाबले सबसे तेज और आसान है 👌 सुधार करें और बेहतर बनें।",
-          "userName": "Sanjeev Kumar (Collectorate)"
+          "thumbsUp": 1,
+          "version": "9.0.4",
+          "text": "useless no option for debit card emi, whatever we need it just showing coming soon, even a basic baking app requirement is not fulfilled here. Till time only usefull checking balance",
+          "userName": "Sonam Bista"
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-09-26",
           "score": 2,
           "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "Takes forever to login. it requires uninstalling/clearing cache to make it work, but then you loose UPI as it remains disabled for 24hr after the app is registered again. The developers need to investigate throughly, I see the same issue reported by many others",
-          "userName": "Anugrah Gupta"
+          "version": "8.0.41",
+          "text": "​I attempted to use the UPI cash withdrawal feature by scanning the ATM QR code using the HDFC Bank mobile app. I tried this at both an SBI ATM and an HDFC Bank ATM, but the transaction failed on both occasions. ​Please investigate this issue and let me know why UPI cash withdrawal is not",
+          "userName": "Anil Kumar"
         },
         {
-          "date": "2026-10-18",
+          "date": "2026-06-12",
           "score": 2,
           "thumbsUp": 0,
-          "version": "11.1.0",
-          "text": "In networth dashboard I was trying to link other bank account's fd . when i am linking it is taking through finvu page there i selected the other bank's discovery but couldn't link it because app is asking 6 digit otp but in sms i am getting 8 digit.",
-          "userName": "ANIRUDH KRISHNA.S"
+          "version": "9.0.4",
+          "text": "a manager from indiranagar branch bangalore called and said your xpress loan is pre approved loan sanctioned to you and begged to login and took code, all the process done and gave assurance will be disbursed in halfen hour after that he did not pick call, such a bad experience from you",
+          "userName": "srinivasa murthy"
+        },
+        {
+          "date": "2026-09-15",
+          "score": 2,
+          "thumbsUp": 0,
+          "version": "11.0.1",
+          "text": "Slow and laggy why is this app so slow and so laggy ! menus open after 3-4 seconds delay. navigating to menus are tiring, and some features like loan related menus are not even available. hire a better developer! unbelievable this garbage app is from one of the biggest banks of India.",
+          "userName": "Anil Yadav"
         }
       ]
     },
     {
       "id": "other",
       "name": "Other / unclear / general dissatisfaction",
-      "primaryCount": 525,
-      "multiLabelCount": 525,
+      "primaryCount": 1911,
+      "multiLabelCount": 1911,
       "byScore": {
-        "1": 478,
-        "2": 47
+        "1": 1628,
+        "2": 283
       },
       "samples": [
+        {
+          "date": "2026-09-05",
+          "score": 1,
+          "thumbsUp": 6,
+          "version": "11.0.1",
+          "text": "Why don't it use the system keypad. Best feature of adding new bank details on a mobile phone is that you can copy and paste bank details from whatsapp or extract from the screen. This reduces mistakes. Now this app forces you to type the whole detail instead. This just adds more hassle and chances of typing errors.",
+          "userName": "Dhawal Patel"
+        },
+        {
+          "date": "2026-07-31",
+          "score": 1,
+          "thumbsUp": 5,
+          "version": "10.1.6",
+          "text": "Two main draw backs in the new app 1. Too many unnecessary ads and tabs - making it difficult to find what we want to do. It is so difficult for people of age 45+ to go through. This is a banking app..... Not a gaming app...... 2. The background - the black colour background makes the eyes stressful (especially for the",
+          "userName": "Vijaya Madhavi"
+        },
         {
           "date": "2026-10-09",
           "score": 1,
@@ -2246,6 +2575,14 @@
           "version": "11.1.0",
           "text": "I have been using this bank for over 4 years, and my experience was good initially. However, recently, the service has become very disappointing. The employees' behaviour has been unprofessional, and the mobile app no longer works as smoothly as it used to. Based on my recent experience, I would recommend avoiding this",
           "userName": "Sai Kumar"
+        },
+        {
+          "date": "2026-09-18",
+          "score": 1,
+          "thumbsUp": 3,
+          "version": "11.1.0",
+          "text": "Frustrated with the app, it takes too long to just log on. now I am trying to log in for the last 5 min but not happening.",
+          "userName": "Krishnendu Mukherjee"
         },
         {
           "date": "2026-11-12",
@@ -2256,52 +2593,28 @@
           "userName": "Gursimran Singh"
         },
         {
-          "date": "2026-10-14",
+          "date": "2026-09-18",
           "score": 1,
           "thumbsUp": 2,
           "version": "11.1.0",
-          "text": "झांटू है साला ऐप प्रोसेसिंग बहुत करता है खुलने में टाइम बहुत लेता है इससे अच्छा तो G PAY PHONE PAY है तुरन्त ओपन हो जाता है",
-          "userName": "saqlain Rahman"
+          "text": "the previous version was really easy to handle while the new application takes longer than the usual time while opening the application takes much time still it remains the same waste of giving a single star request you to remove new application and replace with old one or please do modifications to make better upgrade",
+          "userName": "eshwar saikiran"
         },
         {
-          "date": "2026-11-01",
+          "date": "2026-06-01",
           "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "I have been using HDFC Bank’s mobile banking services since 2014, but unfortunately, the current app’s performance has deteriorated significantly over time. I frequently face issues while refreshing or reloading transactions. It takes much longer than expected to load the details and complete basic operations, especial",
-          "userName": "Mayur Thukural"
+          "thumbsUp": 2,
+          "version": "9.0.4",
+          "text": "Worst possible banking app that is somehow worse than their previous app. This was pushed by force without an option to keep using the older app. This one is still pending features after a year. What's the point of pushing a new app when you are not planning to implement features for more than a year? Half the options ",
+          "userName": "Sriram Venkatesan"
         },
         {
-          "date": "2026-11-11",
-          "score": 2,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "on multiple occasions I've tried to change my address as I've moved overseas, but each time it gives me a service request. I sent multiple emails with all relevant proofs, but HDFC cannot change a simple address. I've been with the bank for two decades. suddenly, it seems to have fallen in terms of standards.",
-          "userName": "Rahul Rao"
-        },
-        {
-          "date": "2026-12-01",
+          "date": "2026-08-24",
           "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The app is out of order for quite a long time. After a long wait, I am compelled to write a review here. This has happened before. This time it persisted for over a month now. It is an essential app which, instead of coming in handy, remains non-functional for such a long time. Disgusting.",
-          "userName": "Abhijit Ghosh"
-        },
-        {
-          "date": "2026-10-12",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "this app cannot be run on a phone as standalone without the sim or on a phone which doesn't have the same sim number. this was nice feature in previous version. change of number require 2 weeks from hdfc and those many days you are completely blocked from using the bank account.",
-          "userName": "Sivadas KR"
-        },
-        {
-          "date": "2026-11-17",
-          "score": 1,
-          "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "The app is really bad. I simply want to change the maturity date BUT there is no such provision in the system. The system accepted my request at 13:38 BUT till now has not credited the amount in my account though more than 2 hours have passed by.",
-          "userName": "suchitra tharoor"
+          "thumbsUp": 2,
+          "version": "11.0.1",
+          "text": "240826 THE SLOWEST APP AWARDS GOES TO THIS APP. NOT ONLY THE WORST BUT ALSO THE MOST DISGUSTING APP. THIS APP PROVES PRIVATISATION OF ANYTHING ISN'T A SOLUTION. PLS DON'T HARRASE CUSTOMER. LET THEM LIVE THEIR LIFE PEACEFULLY.",
+          "userName": "B. T. CHHANGA"
         }
       ],
       "samples2Star": [
@@ -2322,28 +2635,28 @@
           "userName": "Viswa Prasad"
         },
         {
-          "date": "2026-11-05",
+          "date": "2026-10-02",
           "score": 2,
           "thumbsUp": 1,
           "version": "11.1.0",
-          "text": "Why are the number of characters allowed in transaction description so extremely limited? Makes the whole experience really bad",
-          "userName": "Anup Khetan"
+          "text": "updates making app with worst performance. logins are unsuccessful. keyboard overlapping on the app. unable to see what's typing. this is happening sometime",
+          "userName": "Rajesh Nalamati"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-06-06",
           "score": 2,
           "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "hdfc Bank employees are very irresponsible persons showing attitude",
-          "userName": "maduri mahesh"
+          "version": "9.0.4",
+          "text": "Even after multiple updates, the application is very sluggish. Although convenient in many ways, the response is very poor compared to the older version.",
+          "userName": "rojen biju"
         },
         {
-          "date": "2026-10-11",
+          "date": "2026-08-29",
           "score": 2,
           "thumbsUp": 1,
-          "version": "11.1.0",
-          "text": "Previous version of app was smoother, faster and far less intrusive",
-          "userName": "manish jhaveri"
+          "version": "11.0.1",
+          "text": "I'm not able to open the app since past three days. it's opening, showing the blue screen and then closing off without showing any text or signs.",
+          "userName": "Devki Mehta"
         }
       ]
     }

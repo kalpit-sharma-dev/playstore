@@ -1,7 +1,13 @@
 import fs from 'fs';
 
 const report = JSON.parse(fs.readFileSync('./categorized-report.json', 'utf8'));
-const low = JSON.parse(fs.readFileSync('./low-star-60d.json', 'utf8'));
+const lowPath = fs.existsSync('./low-star.json')
+  ? './low-star.json'
+  : fs.existsSync('./low-star-200d.json')
+    ? './low-star-200d.json'
+    : './low-star-60d.json';
+const low = JSON.parse(fs.readFileSync(lowPath, 'utf8'));
+console.log(`Building dashboard data from ${lowPath} (${low.reviews.length} reviews, ${low.days}d)`);
 
 const categories = [
   {
@@ -275,10 +281,161 @@ for (const rev of reviews) {
   for (const t of rev.tags) byMulti[t].push(rev);
 }
 
+const playbookById = {
+  network_errors: {
+    rootCauses: [
+      'Bootstrap/home API latency or timeouts treated as “slow network”',
+      'Splash/loading soft-hang with no watchdog',
+      'No degraded/cached read-only mode when write APIs fail',
+    ],
+    howToVerify: [
+      'Reproduce on mid-range Android + weak/strong Wi‑Fi; capture charles/network logs',
+      'Check RUM p50/p95 cold start → login and home API latency',
+      'Confirm error taxonomy: offline vs timeout vs 5xx vs TLS',
+    ],
+    doneWhen: [
+      'Cold start → login p95 ≤ 3s on mid-range devices for 7 days',
+      'Generic “slow network” copy gone when device is online and APIs healthy',
+      'Loading > N sec always shows retry / safe-mode recovery',
+    ],
+    telemetry: ['startup_to_login_ms', 'home_api_p95', 'typed_error_code', 'loading_watchdog_fires'],
+  },
+  login_auth: {
+    rootCauses: [
+      'Auth loop / biometric rebind failure after update',
+      'MPIN/OTP expiry or resend UX unclear',
+      'Custom keyboard focus lag blocking credential entry',
+      'Forced session kill mid-journey',
+    ],
+    howToVerify: [
+      'Funnel: open → auth method → success/fail reason codes',
+      'Upgrade path: old version → new with biometric enrolled',
+      'Keyboard/IME on dark mode Android OEMs',
+    ],
+    doneWhen: [
+      'Weekly top-10 auth fail codes reviewed with owners',
+      'No reinstall required to recover login',
+      'Mid-payment logout preserves draft payment intent',
+    ],
+    telemetry: ['auth_fail_reason', 'biometric_fail_rate', 'mpin_fail_rate', 'session_force_logout'],
+  },
+  crash_stability: {
+    rootCauses: [
+      'Startup ANR/crash clusters by OEM/OS',
+      'Non-critical SDK init blocking main thread',
+      '“Risky app detected” hard block with reinstall-only escape',
+    ],
+    howToVerify: [
+      'Play Vitals / Crashlytics top clusters last 200 days by device',
+      'Cold start soak on low-end devices',
+      'Reproduce risky-app gate and recovery path',
+    ],
+    doneWhen: [
+      'Top 10 crash/ANR clusters assigned and trending down',
+      'Staged rollout auto-halts on open-fail spike',
+      'In-app recovery without reinstall for common launch failures',
+    ],
+    telemetry: ['crash_free_users', 'anr_rate', 'open_fail_rate', 'risky_app_block_rate'],
+  },
+  update_install: {
+    rootCauses: [
+      'Regressions shipped at 100% without crash gates',
+      'Token/MPIN migration broken across upgrades',
+      'Force-update dead-end when Play download fails',
+    ],
+    howToVerify: ['Upgrade matrix tests', 'Staged rollout metrics', 'Force-update failure UX'],
+    doneWhen: ['Smoke (login, balance, UPI) green before 100%', 'Soft force-update with retry + support link'],
+    telemetry: ['upgrade_success_rate', 'force_update_fail', 'post_update_crash_rate'],
+  },
+  cards: {
+    rootCauses: [
+      'Card PIN set flow ₹2 fail loops',
+      'Rewards Confirm/Submit CTA disappears when amount entered',
+      'PIN change not discoverable without ATM/customer care',
+    ],
+    howToVerify: ['E2E PIN set on debit/credit', 'Rewards redeem CTA states', 'Bill-pay refresh after pay'],
+    doneWhen: ['PIN set success rate up; ₹2 loop gone', 'Rewards submit always visible when amount valid'],
+    telemetry: ['card_pin_set_success', 'rewards_redeem_cta_missing', 'billpay_stale_pending'],
+  },
+  upi_payments: {
+    rootCauses: [
+      'Pending UPI never reaches terminal success/fail UI',
+      'Debit-without-credit with no dispute CTA',
+      'Opaque NPCI/bank error codes',
+    ],
+    howToVerify: ['Pending collect/pay polling', 'Dispute deep link', 'Error-code dashboard'],
+    doneWhen: ['Pending auto-resolves with timestamp', 'Dispute CTA on debit≠credit cases'],
+    telemetry: ['upi_pending_ttl', 'upi_terminal_state_rate', 'upi_error_code'],
+  },
+  ux_performance: {
+    rootCauses: ['Heavy home carousels', 'Too many steps for top tasks', 'Perceived lag after login'],
+    howToVerify: ['Step-count audit top 5 tasks', 'Home render budget'],
+    doneWhen: ['Top 5 tasks step count reduced', 'Home performance budget enforced'],
+    telemetry: ['home_tti_ms', 'task_completion_rate'],
+  },
+  customer_support: {
+    rootCauses: ['IVR/bot dead-ends', 'No in-app ticket status', 'No outage banner during API degradation'],
+    howToVerify: ['Ticket status screen', 'Outage banner on login/home fail'],
+    doneWhen: ['Blockers show ticket status + callback path', 'Outage banner live when APIs degrade'],
+    telemetry: ['ticket_created_from_app', 'outage_banner_impressions'],
+  },
+  balance_statement: {
+    rootCauses: ['Balance refresh failures', 'Statement permission/download issues', 'Stale cache without timestamp'],
+    howToVerify: ['Balance refresh on poor network', 'Statement share on Android 13+'],
+    doneWhen: ['Stale balance shows timestamp', 'Statement download success rate up'],
+    telemetry: ['balance_refresh_fail', 'statement_download_success'],
+  },
+  kyc_profile: {
+    rootCauses: ['Freeze/KYC with unclear next step', 'No documents/CTA in-app'],
+    howToVerify: ['Frozen account messaging', 'Video KYC deep link'],
+    doneWhen: ['Restriction reason + next-step CTA always shown'],
+    telemetry: ['kyc_cta_click', 'freeze_reason_shown'],
+  },
+  charges_fees: {
+    rootCauses: ['Unexpected fee messaging', 'Unauthorized debit distrust'],
+    howToVerify: ['Fee disclosure screens', 'Dispute path'],
+    doneWhen: ['Unexpected charge flows offer clear explanation + dispute'],
+    telemetry: ['fee_dispute_started'],
+  },
+  offers_rewards: {
+    rootCauses: ['Redeem CTA bugs', 'Points not reflecting'],
+    howToVerify: ['Redeem amount entry → submit'],
+    doneWhen: ['Redeem submit always available for valid amounts'],
+    telemetry: ['rewards_redeem_success'],
+  },
+  loans_fd: {
+    rootCauses: ['Loan/FD journey drop-offs', 'EMI views failing'],
+    howToVerify: ['FD open + loan status journeys'],
+    doneWhen: ['Critical lending/wealth journeys complete without dead-ends'],
+    telemetry: ['loan_journey_completion', 'fd_open_success'],
+  },
+  other: {
+    rootCauses: ['Non-specific dissatisfaction / short vents'],
+    howToVerify: ['Track volume trend after P0 reliability fixes'],
+    doneWhen: ['Other/vent share declines as reliability improves'],
+    telemetry: ['low_star_other_share'],
+  },
+};
+
+function evidenceQuotes(list, n = 5) {
+  return list
+    .filter((r) => (r.text || '').length > 40)
+    .slice(0, n)
+    .map((r) => ({
+      score: r.score,
+      date: r.date,
+      thumbsUp: r.thumbsUp,
+      text: r.text.replace(/\s+/g, ' ').slice(0, 280),
+    }));
+}
+
 const issueDetails = [
   ...categories.map((c) => {
-    const primary = byPrimary[c.id].slice().sort((a, b) => b.thumbsUp - a.thumbsUp || b.text.length - a.text.length);
+    const primary = byPrimary[c.id]
+      .slice()
+      .sort((a, b) => b.thumbsUp - a.thumbsUp || b.text.length - a.text.length);
     const multi = byMulti[c.id];
+    const pb = playbookById[c.id] || playbookById.other;
     return {
       id: c.id,
       name: c.name,
@@ -290,6 +447,11 @@ const issueDetails = [
       oneStar: multi.filter((r) => r.score === 1).length,
       twoStar: multi.filter((r) => r.score === 2).length,
       pctPrimary: +((100 * primary.length) / reviews.length).toFixed(1),
+      rootCauses: pb.rootCauses,
+      howToVerify: pb.howToVerify,
+      doneWhen: pb.doneWhen,
+      telemetry: pb.telemetry,
+      evidence: evidenceQuotes(primary, 6),
       reviews: primary,
     };
   }),
@@ -305,6 +467,11 @@ const issueDetails = [
     oneStar: byMulti.other.filter((r) => r.score === 1).length,
     twoStar: byMulti.other.filter((r) => r.score === 2).length,
     pctPrimary: +((100 * byPrimary.other.length) / reviews.length).toFixed(1),
+    rootCauses: playbookById.other.rootCauses,
+    howToVerify: playbookById.other.howToVerify,
+    doneWhen: playbookById.other.doneWhen,
+    telemetry: playbookById.other.telemetry,
+    evidence: evidenceQuotes(byPrimary.other, 6),
     reviews: byPrimary.other
       .slice()
       .sort((a, b) => b.thumbsUp - a.thumbsUp || b.text.length - a.text.length),
@@ -316,131 +483,233 @@ const slowPct = +(
   reviews.length
 ).toFixed(1);
 
+const net = issueDetails.find((i) => i.id === 'network_errors');
+const login = issueDetails.find((i) => i.id === 'login_auth');
+const crash = issueDetails.find((i) => i.id === 'crash_stability');
+const otherShare = issueDetails.find((i) => i.id === 'other')?.pctPrimary || 0;
+const reliabilityShare = +(
+  (net?.pctPrimary || 0) +
+  (login?.pctPrimary || 0) +
+  (crash?.pctPrimary || 0)
+).toFixed(1);
+const reinstallN = reviews.filter((r) =>
+  /reinstall|clear (the )?cache|clear data/i.test(r.text)
+).length;
+
 const insights = [
   {
-    title: 'Reliability is the rating killer',
-    body: `Network/slow, login, and crash primary themes together dominate low-star volume. Feature bugs matter, but many users never get past open/login.`,
+    title: 'Reliability still blocks the funnel',
+    body: `Across ${low.days || 200} days, network/slow (${net?.pctPrimary}%), crash/won’t-open (${crash?.pctPrimary}%), and login/auth (${login?.pctPrimary}%) are ${reliabilityShare}% of primary tags combined. Fix open → login before feature polish.`,
   },
   {
-    title: '2★ confirms 1★ — same failure stack',
-    body: `2★ distribution mirrors 1★ (slow ~27%, login ~22%, crash ~18%). Use 2★ as confirmatory, often slightly more descriptive, signal.`,
+    title: `${otherShare}% “other” vents still need a reliability story`,
+    body: `Short non-specific dissatisfaction is large in a 200-day window. It usually falls when open/login/loading stabilize — track other-share as a lagging indicator after P0.`,
   },
   {
     title: `“Slow / loading” appears in ${slowPct}% of comments`,
     body: `Strongest lexical signal across both ratings. Pair with startup RUM and typed network errors before chasing niche feature polish.`,
   },
   {
-    title: 'Reinstall / clear-cache folklore',
-    body: `Repeated advice in reviews implies broken local state recovery, SDK init races, or update migration bugs — ship an in-app recovery path instead of forcing reinstall.`,
+    title: `Reinstall / clear-cache mentioned ${reinstallN.toLocaleString()} times`,
+    body: `Users treating reinstall as a fix implies broken local state recovery, SDK init races, or update migration bugs — ship an in-app recovery path.`,
   },
   {
-    title: 'Shippable P1 bugs already named',
-    body: `Card PIN ₹2 fail loops and rewards Confirm/Submit disappearing are high-clarity repros — good parallel Sprint B wins while P0 reliability lands.`,
+    title: '2★ confirms the same stack',
+    body: `2★ themes mirror 1★ (slow/network, login, crash). Use 2★ comments as confirmatory, often more descriptive, evidence for the same P0 backlog.`,
   },
   {
-    title: 'Support dead-ends amplify stars down',
-    body: `When the app fails and IVR/bots give no ticket status, recoverable outages become permanent 1★. Outage banners + in-app ticket status are CX multipliers.`,
+    title: 'Concrete P1 bugs are already named by customers',
+    body: `Card PIN ₹2 fail loops, rewards Submit/Confirm disappearing, and stuck UPI pending states are high-clarity repros — good parallel Sprint B wins.`,
   },
 ];
 
+function issue(id) {
+  return issueDetails.find((i) => i.id === id);
+}
+
 const fixPlan = [
   {
+    id: 'fix-network',
+    issueId: 'network_errors',
     priority: 'P0',
     title: 'Kill slow open / endless loading / false network errors',
     theme: 'Network / performance',
-    reviews: issueDetails.find((i) => i.id === 'network_errors')?.primaryCount || 0,
+    reviews: issue('network_errors')?.primaryCount || 0,
     actions: [
-      ['Mobile + Platform', 'Cold start → login ≤ 3s p95; ship RUM'],
-      ['Mobile', 'Typed errors instead of generic network/slow-internet copy'],
-      ['Backend', 'Alert p95 on bootstrap/session/home APIs; cached read-only home'],
-      ['Mobile', 'Loading watchdog + recovery CTA (retry / clear cache / safe mode)'],
+      ['Mobile + Platform', 'Cold start → login ≤ 3s p95; ship RUM', 'p95 under budget 7 days'],
+      ['Mobile', 'Typed errors instead of generic network/slow-internet copy', 'No false slow-network when online'],
+      ['Backend', 'Alert p95 on bootstrap/session/home APIs; cached read-only home', 'Alert + degraded mode live'],
+      ['Mobile', 'Loading watchdog + recovery CTA (retry / clear cache / safe mode)', 'Hang > N sec always recoverable'],
     ],
+    evidence: issue('network_errors')?.evidence || [],
+    rootCauses: issue('network_errors')?.rootCauses || [],
+    howToVerify: issue('network_errors')?.howToVerify || [],
+    telemetry: issue('network_errors')?.telemetry || [],
   },
   {
+    id: 'fix-login',
+    issueId: 'login_auth',
     priority: 'P0',
     title: 'Stabilize login, MPIN, biometric & auth loops',
     theme: 'Login / Authentication',
-    reviews: issueDetails.find((i) => i.id === 'login_auth')?.primaryCount || 0,
+    reviews: issue('login_auth')?.primaryCount || 0,
     actions: [
-      ['Mobile + Identity', 'Auth funnel analytics with fail reason codes'],
-      ['Mobile', 'Fix login keyboard focus/lag; respect system IME + dark mode'],
-      ['Mobile', 'Biometric re-bind after update; break infinite auth loops'],
-      ['Mobile', 'Preserve draft payment state across forced re-login'],
+      ['Mobile + Identity', 'Auth funnel analytics with fail reason codes', 'Weekly top-10 fail codes owned'],
+      ['Mobile', 'Fix login keyboard focus/lag; respect system IME + dark mode', 'No forced broken keyboard'],
+      ['Mobile', 'Biometric re-bind after update; break infinite auth loops', 'Update path QA green'],
+      ['Mobile', 'Preserve draft payment state across forced re-login', 'No lost payment intent'],
     ],
+    evidence: issue('login_auth')?.evidence || [],
+    rootCauses: issue('login_auth')?.rootCauses || [],
+    howToVerify: issue('login_auth')?.howToVerify || [],
+    telemetry: issue('login_auth')?.telemetry || [],
   },
   {
+    id: 'fix-crash',
+    issueId: 'crash_stability',
     priority: 'P0',
     title: 'Fix won’t-open, freezes, and crash loops',
     theme: 'Crash / Stability',
-    reviews: issueDetails.find((i) => i.id === 'crash_stability')?.primaryCount || 0,
+    reviews: issue('crash_stability')?.primaryCount || 0,
     actions: [
-      ['Mobile', 'Triage Crashlytics/Play Vitals top crash+ANR clusters'],
-      ['Mobile', 'Startup circuit breaker; defer non-critical SDK init'],
-      ['Release Eng', 'Staged rollout with crash/ANR gates'],
-      ['Mobile / Security', 'Explain “Risky app detected”; secure continue path'],
+      ['Mobile', 'Triage Crashlytics/Play Vitals top crash+ANR clusters', 'Top 10 clusters assigned'],
+      ['Mobile', 'Startup circuit breaker; defer non-critical SDK init', 'Open-fail rate down'],
+      ['Release Eng', 'Staged rollout with crash/ANR gates', 'Auto-halt on spike'],
+      ['Mobile / Security', 'Explain “Risky app detected”; secure continue path', 'No reinstall-only dead end'],
     ],
+    evidence: issue('crash_stability')?.evidence || [],
+    rootCauses: issue('crash_stability')?.rootCauses || [],
+    howToVerify: issue('crash_stability')?.howToVerify || [],
+    telemetry: issue('crash_stability')?.telemetry || [],
   },
   {
+    id: 'fix-update',
+    issueId: 'update_install',
     priority: 'P1',
     title: 'Stop post-update regressions & install friction',
     theme: 'Update / Install',
-    reviews: issueDetails.find((i) => i.id === 'update_install')?.primaryCount || 0,
+    reviews: issue('update_install')?.primaryCount || 0,
     actions: [
-      ['Release Eng', 'Staged rollout + smoke (login, balance, UPI)'],
-      ['Mobile', 'Upgrade-path tests for MPIN/biometric migration'],
-      ['Mobile', 'Soft force-update with retry + support deep link'],
+      ['Release Eng', 'Staged rollout + smoke (login, balance, UPI)', 'Gates before 100%'],
+      ['Mobile', 'Upgrade-path tests for MPIN/biometric migration', 'Matrix green'],
+      ['Mobile', 'Soft force-update with retry + support deep link', 'No dead-end force update'],
     ],
+    evidence: issue('update_install')?.evidence || [],
+    rootCauses: issue('update_install')?.rootCauses || [],
+    howToVerify: issue('update_install')?.howToVerify || [],
+    telemetry: issue('update_install')?.telemetry || [],
   },
   {
+    id: 'fix-cards',
+    issueId: 'cards',
     priority: 'P1',
     title: 'Card PIN, controls, rewards & bill-pay reliability',
     theme: 'Cards / Bills',
-    reviews: issueDetails.find((i) => i.id === 'cards')?.primaryCount || 0,
+    reviews: issue('cards')?.primaryCount || 0,
     actions: [
-      ['Cards', 'E2E card PIN set; stop ₹2 fail loops'],
-      ['Cards', 'Fix rewards Confirm/Submit disappearing'],
-      ['Payments', 'Bill-pay refresh after payment'],
-      ['Mobile', 'Discoverable change-PIN without ATM-only path'],
+      ['Cards', 'E2E card PIN set; stop ₹2 fail loops', 'PIN set success up'],
+      ['Cards', 'Fix rewards Confirm/Submit disappearing', 'CTA always for valid amount'],
+      ['Payments', 'Bill-pay refresh after payment', 'No stale pending'],
+      ['Mobile', 'Discoverable change-PIN without ATM-only path', 'In-app PIN entry found'],
     ],
+    evidence: issue('cards')?.evidence || [],
+    rootCauses: issue('cards')?.rootCauses || [],
+    howToVerify: issue('cards')?.howToVerify || [],
+    telemetry: issue('cards')?.telemetry || [],
   },
   {
+    id: 'fix-upi',
+    issueId: 'upi_payments',
     priority: 'P1',
     title: 'Make UPI/payment pending vs failed unmistakable',
     theme: 'UPI / Payments',
-    reviews: issueDetails.find((i) => i.id === 'upi_payments')?.primaryCount || 0,
+    reviews: issue('upi_payments')?.primaryCount || 0,
     actions: [
-      ['Payments', 'Pending UPI auto-refresh to terminal state'],
-      ['Payments', 'Dispute CTA when debit succeeds / credit fails'],
-      ['Payments', 'UPI error-code dashboard by NPCI/bank reason'],
+      ['Payments', 'Pending UPI auto-refresh to terminal state', 'Terminal state + timestamp'],
+      ['Payments', 'Dispute CTA when debit succeeds / credit fails', 'CTA live'],
+      ['Payments', 'UPI error-code dashboard by NPCI/bank reason', 'Dashboard weekly'],
     ],
+    evidence: issue('upi_payments')?.evidence || [],
+    rootCauses: issue('upi_payments')?.rootCauses || [],
+    howToVerify: issue('upi_payments')?.howToVerify || [],
+    telemetry: issue('upi_payments')?.telemetry || [],
   },
   {
+    id: 'fix-ux-support',
+    issueId: 'ux_performance',
     priority: 'P2',
     title: 'Simplify UX lag & support dead-ends',
     theme: 'UX / Support',
     reviews:
-      (issueDetails.find((i) => i.id === 'ux_performance')?.primaryCount || 0) +
-      (issueDetails.find((i) => i.id === 'customer_support')?.primaryCount || 0),
+      (issue('ux_performance')?.primaryCount || 0) + (issue('customer_support')?.primaryCount || 0),
     actions: [
-      ['Design + Mobile', 'Cut steps for top 5 tasks; home carousel budget'],
-      ['Support', 'In-app ticket status + human callback for blockers'],
-      ['Mobile', 'Outage banner when login/home APIs degrade'],
+      ['Design + Mobile', 'Cut steps for top 5 tasks; home carousel budget', 'Step count down'],
+      ['Support', 'In-app ticket status + human callback for blockers', 'Status + callback live'],
+      ['Mobile', 'Outage banner when login/home APIs degrade', 'Banner on degradation'],
+    ],
+    evidence: [
+      ...(issue('ux_performance')?.evidence || []).slice(0, 3),
+      ...(issue('customer_support')?.evidence || []).slice(0, 3),
+    ],
+    rootCauses: [
+      ...(issue('ux_performance')?.rootCauses || []),
+      ...(issue('customer_support')?.rootCauses || []),
+    ],
+    howToVerify: [
+      ...(issue('ux_performance')?.howToVerify || []),
+      ...(issue('customer_support')?.howToVerify || []),
+    ],
+    telemetry: [
+      ...(issue('ux_performance')?.telemetry || []),
+      ...(issue('customer_support')?.telemetry || []),
     ],
   },
 ];
 
+const signalLexicon = [
+  ['Slow / loading / hang', /slow|loading|spinner|hang/i],
+  ['App not opening', /\b(not|can'?t|cannot|won'?t) open/i],
+  ['Crash / force close', /\bcrash|force.?clos/i],
+  ['MPIN', /\bm-?pin\b/i],
+  ['Biometric / fingerprint', /\bbiometric|fingerprint|face\s?id|face unlock/i],
+  ['OTP', /\botp\b/i],
+  ['UPI', /\bupi\b/i],
+  ['After update', /\bafter (the )?(latest |new )?update/i],
+  ['Reinstall / clear cache', /\breinstall|clear (the )?cache|clear data/i],
+  ['Customer care / helpline', /\bcustomer (care|support|service)|helpline/i],
+  ['Balance', /\bbalance\b/i],
+  ['Fraud / unauthorized', /\bfraud|unauthori|scam|stolen/i],
+].map(([name, re]) => {
+  const n = reviews.filter((r) => re.test(r.text)).length;
+  return { name, count: n, pct: +((100 * n) / reviews.length).toFixed(1) };
+});
+
+const cutoffDate = new Date(low.cutoffISO || Date.now() - (low.days || 200) * 864e5);
+const fetchedDate = new Date(low.fetchedAt || Date.now());
+const fmtIST = (d) =>
+  d.toLocaleString('en-IN', {
+    timeZone: 'Asia/Calcutta',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
 const payload = {
   meta: {
-    appName: report.meta.appName,
-    appId: report.meta.appId,
-    playUrl: report.meta.playUrl,
-    appScore: report.meta.appScore,
-    appVersion: report.meta.appVersion,
-    appRatings: report.meta.appRatings,
+    appName: report.meta.appName || low.appName,
+    appId: report.meta.appId || low.appId,
+    playUrl:
+      report.meta.playUrl ||
+      `https://play.google.com/store/apps/details?id=${low.appId}&hl=en_IN&gl=IN`,
+    appScore: report.meta.appScore || low.appScore,
+    appVersion: report.meta.appVersion || low.appVersion,
+    appRatings: report.meta.appRatings || low.appRatings,
     total: reviews.length,
-    byScore: report.meta.byScore,
-    windowLabel: '7 Oct 2026 → 6 Dec 2026 (Asia/Calcutta)',
-    fetchedLabel: '6 Dec 2026, ~5:29 PM IST',
+    byScore: report.meta.byScore || low.byScore,
+    days: low.days || 200,
+    windowLabel: `${fmtIST(cutoffDate)} → ${fmtIST(fetchedDate)} (Asia/Calcutta)`,
+    fetchedLabel:
+      fetchedDate.toLocaleString('en-IN', { timeZone: 'Asia/Calcutta' }) + ' IST',
     generatedLabel: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Calcutta' }) + ' IST',
     note: report.meta.note,
     slowPct,
@@ -450,6 +719,7 @@ const payload = {
   insights,
   fixPlan,
   issueDetails,
+  signalLexicon,
   words: topWords(reviews, 48),
   lengthBuckets: {
     all: lengthBuckets(reviews),

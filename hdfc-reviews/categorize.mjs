@@ -1,8 +1,13 @@
 import fs from 'fs';
 
-const INPUT = './low-star-60d.json';
+const INPUT = fs.existsSync('./low-star.json')
+  ? './low-star.json'
+  : fs.existsSync('./low-star-200d.json')
+    ? './low-star-200d.json'
+    : './low-star-60d.json';
 const data = JSON.parse(fs.readFileSync(INPUT, 'utf8'));
 const reviews = data.reviews;
+console.log(`Categorizing ${reviews.length} reviews from ${INPUT} (days=${data.days})`);
 
 const categories = [
   {
@@ -303,9 +308,19 @@ const toCsv = (list) =>
     )
     .join('\n');
 
+const days = data.days || 200;
+fs.writeFileSync('./low-star.csv', toCsv(reviews));
+fs.writeFileSync('./one-star.csv', toCsv(one));
+fs.writeFileSync('./two-star.csv', toCsv(two));
+fs.writeFileSync(`./low-star-${days}d.csv`, toCsv(reviews));
+fs.writeFileSync(`./one-star-${days}d.csv`, toCsv(one));
+fs.writeFileSync(`./two-star-${days}d.csv`, toCsv(two));
+// Legacy names
 fs.writeFileSync('./low-star-60d.csv', toCsv(reviews));
 fs.writeFileSync('./one-star-60d.csv', toCsv(one));
 fs.writeFileSync('./two-star-60d.csv', toCsv(two));
 
 console.log(`\nWrote categorized-report.json`);
-console.log(`CSV: low-star-60d.csv (${reviews.length}), one-star-60d.csv (${one.length}), two-star-60d.csv (${two.length})`);
+console.log(
+  `CSV: low-star.csv / low-star-${days}d.csv (${reviews.length}), one-star (${one.length}), two-star (${two.length})`
+);

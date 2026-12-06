@@ -205,7 +205,37 @@ a:hover { text-decoration: underline; }
 .bar-fill.one { background: linear-gradient(90deg, #ff8a8a, var(--one)); }
 .bar-fill.two { background: linear-gradient(90deg, #ffd089, var(--two)); }
 .bar-val { font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.week-chart { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; align-items: end; min-height: 180px; padding-top: 8px; }
+.week-chart {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(28px, 1fr);
+  gap: 6px; align-items: end; min-height: 180px; padding-top: 8px;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.playbook-grid { display: grid; gap: 12px; }
+.playbook-card {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--stroke); padding: 16px 18px;
+}
+.playbook-card h3 {
+  font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 8px;
+  letter-spacing: -0.02em; font-weight: 700;
+}
+.detail-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 800px) { .detail-cols { grid-template-columns: 1fr; } }
+.detail-box {
+  background: rgba(0,0,0,0.18); border: 1px solid var(--stroke);
+  border-radius: 12px; padding: 12px;
+}
+.detail-box h4 {
+  margin: 0 0 8px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent2); font-weight: 700;
+}
+.detail-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+.detail-box li { margin: 4px 0; }
+.quote {
+  border-left: 2px solid var(--accent); padding: 6px 0 6px 10px; margin: 8px 0;
+  color: var(--muted); font-size: 0.9rem; line-height: 1.45;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent2); }
 .week-col { display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: end; }
 .week-stack { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; min-height: 120px; justify-content: end; }
 .week-seg { width: 100%; border-radius: 6px 6px 4px 4px; transition: height .8s ease; }
@@ -366,13 +396,14 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       <a href="#insights" data-nav="insights">Insights</a>
       <a href="#trends" data-nav="trends">Trends</a>
       <a href="#issues" data-nav="issues">All issues</a>
+      <a href="#playbook" data-nav="playbook">Fix playbook</a>
       <a href="#fix" data-nav="fix">Fix plan</a>
       <a href="#explorer" data-nav="explorer">Explorer</a>
     </div>
   </nav>
 
   <header class="hero" id="overview">
-    <div class="eyebrow">Play Store · India · Last 60 days</div>
+    <div class="eyebrow" id="eyebrow">Play Store · India · Low-star intelligence</div>
     <h1>Low-star voice of the customer for <span>HDFC Bank App</span></h1>
     <p class="hero-lead" id="heroLead"></p>
     <div class="meta-row" id="metaChips"></div>
@@ -426,6 +457,11 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       <h3>Theme mix: 1-star vs 2-star (multi-tag mentions)</h3>
       <div class="bars" id="vsThemeBars"></div>
     </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Fix-relevant signal lexicon</h3>
+      <p class="faint" style="margin:0 0 10px">Keyword hits across the full corpus — use these to write monitors and acceptance checks.</p>
+      <div class="bars" id="signalBars"></div>
+    </div>
   </section>
 
   <section class="section" id="issues">
@@ -441,6 +477,16 @@ td.text-cell { max-width: 520px; line-height: 1.45; }
       </div>
     </div>
     <div id="issueList"></div>
+  </section>
+
+  <section class="section" id="playbook">
+    <div class="section-head">
+      <div>
+        <h2>Fix playbook</h2>
+        <p>Everything needed to fix each major issue: root causes, verification steps, done-when criteria, telemetry, and customer evidence.</p>
+      </div>
+    </div>
+    <div class="playbook-grid" id="playbookList"></div>
   </section>
 
   <section class="section" id="fix">
@@ -520,11 +566,13 @@ function formatKpi(target) {
   return isPct ? num.toFixed(1) + '%' : Math.round(num).toLocaleString();
 }
 
+document.getElementById('eyebrow').textContent =
+  \`Play Store · India · Last \${m.days || 200} days\`;
 document.getElementById('heroLead').innerHTML =
   \`Public Google Play comments for <a href="\${m.playUrl}" target="_blank" rel="noopener">\${esc(m.appName)}</a>
   (<code style="font-size:0.9em;color:var(--accent2)">\${esc(m.appId)}</code>). Combined <strong>\${m.total.toLocaleString()}</strong> low-star reviews with text —
   <strong>\${m.byScore[1].toLocaleString()}</strong> at 1-star and <strong>\${m.byScore[2].toLocaleString()}</strong> at 2-star —
-  used to prioritize reliability and journey fixes.\`;
+  over <strong>\${m.days || 200} days</strong>, used to prioritize reliability and journey fixes.\`;
 
 document.getElementById('metaChips').innerHTML = [
   ['Window', m.windowLabel],
@@ -645,6 +693,19 @@ document.getElementById('wordCloud').innerHTML = DATA.words.slice(0, 36).map(w =
   requestAnimationFrame(() => document.querySelectorAll('#vsThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
 })();
 
+(function(){
+  const rows = DATA.signalLexicon || [];
+  if (!rows.length) return;
+  const max = Math.max(...rows.map(r => r.count), 1);
+  document.getElementById('signalBars').innerHTML = rows.map(r => \`
+    <div class="bar-row">
+      <div class="bar-label" title="\${esc(r.name)}">\${esc(r.name)}</div>
+      <div class="bar-track"><div class="bar-fill" data-w="\${(100*r.count/max).toFixed(1)}%"></div></div>
+      <div class="bar-val">\${r.count} · \${r.pct}%</div>
+    </div>\`).join('');
+  requestAnimationFrame(() => document.querySelectorAll('#signalBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
+})();
+
 const PAGE = 25;
 const issueState = {};
 let severityFilter = 'all';
@@ -702,6 +763,28 @@ function renderIssues() {
             </div>
             <p class="review-text">\${esc(r.text)}</p>
           </div>\`).join('') || '<p class="muted">No reviews in this primary bucket.</p>'}
+        <div class="detail-cols">
+          <div class="detail-box">
+            <h4>Likely root causes</h4>
+            <ul>\${(issue.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD from telemetry</li>'}</ul>
+          </div>
+          <div class="detail-box">
+            <h4>How to verify / repro</h4>
+            <ul>\${(issue.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul>
+          </div>
+          <div class="detail-box">
+            <h4>Done when</h4>
+            <ul>\${(issue.doneWhen||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('') || '<li>TBD</li>'}</ul>
+          </div>
+          <div class="detail-box">
+            <h4>Telemetry to add / watch</h4>
+            <ul>\${(issue.telemetry||[]).map(x=>\`<li><span class="mono">\${esc(x)}</span></li>\`).join('') || '<li>TBD</li>'}</ul>
+          </div>
+        </div>
+        <div class="detail-box" style="margin-top:12px">
+          <h4>Top customer evidence</h4>
+          \${(issue.evidence||[]).map(q => \`<div class="quote">\${STAR(q.score)} <span class="faint">\${esc(q.date)} · helpful \${q.thumbsUp}</span><br>\${esc(q.text)}</div>\`).join('') || '<p class="muted">No long evidence quotes.</p>'}
+        </div>
         \${remaining > 0 ? \`<button class="show-more" type="button" data-more="\${issue.id}">Show \${Math.min(PAGE, remaining)} more (\${remaining} left)</button>\` : ''}
       </div>
     </article>\`;
@@ -736,17 +819,57 @@ document.getElementById('collapseAll').addEventListener('click', () => {
 });
 renderIssues();
 
+document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => \`
+  <article class="playbook-card" id="\${esc(f.id)}">
+    <div class="issue-meta" style="margin-bottom:8px">
+      <span class="badge \${f.priority}">\${f.priority}</span>
+      <span class="badge neutral">\${esc(f.theme)}</span>
+      <span class="badge neutral">\${f.reviews} primary reviews</span>
+      <a class="badge neutral" href="#issue-\${esc(f.issueId||'')}">Open issue detail</a>
+    </div>
+    <h3>\${esc(f.title)}</h3>
+    <div class="detail-cols">
+      <div class="detail-box">
+        <h4>Root causes to investigate</h4>
+        <ul>\${(f.rootCauses||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul>
+      </div>
+      <div class="detail-box">
+        <h4>How engineering should verify</h4>
+        <ul>\${(f.howToVerify||[]).map(x=>\`<li>\${esc(x)}</li>\`).join('')}</ul>
+      </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem">
+      <thead><tr><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Owner</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Fix action</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Done when</th></tr></thead>
+      <tbody>
+        \${f.actions.map(a => \`<tr>
+          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[0])}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">\${esc(a[1])}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:var(--muted)">\${esc(a[2]||'')}</td>
+        </tr>\`).join('')}
+      </tbody>
+    </table>
+    <div class="detail-box" style="margin-top:12px">
+      <h4>Telemetry</h4>
+      <div>\${(f.telemetry||[]).map(t => \`<span class="chip" style="margin:0 6px 6px 0"><span class="mono">\${esc(t)}</span></span>\`).join('')}</div>
+    </div>
+    <div class="detail-box" style="margin-top:12px">
+      <h4>Customer evidence</h4>
+      \${(f.evidence||[]).slice(0,4).map(q => \`<div class="quote">\${STAR(q.score)} <span class="faint">\${esc(q.date)}</span><br>\${esc(q.text)}</div>\`).join('')}
+    </div>
+  </article>\`).join('');
+
 document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => \`
   <div class="fix">
     <div class="issue-meta" style="margin-bottom:8px">
       <span class="badge \${f.priority}">\${f.priority}</span>
       <span class="badge neutral">\${esc(f.theme)}</span>
       <span class="badge neutral">\${f.reviews} primary reviews</span>
+      <a class="badge neutral" href="#\${esc(f.id)}">Playbook</a>
     </div>
     <h3 style="margin:0 0 4px;font-family:var(--font-display);letter-spacing:-0.02em;font-weight:700">\${esc(f.title)}</h3>
     <table>
-      <thead><tr><th>Owner</th><th>Action</th></tr></thead>
-      <tbody>\${f.actions.map(a => \`<tr><td>\${esc(a[0])}</td><td>\${esc(a[1])}</td></tr>\`).join('')}</tbody>
+      <thead><tr><th>Owner</th><th>Action</th><th>Done when</th></tr></thead>
+      <tbody>\${f.actions.map(a => \`<tr><td>\${esc(a[0])}</td><td>\${esc(a[1])}</td><td>\${esc(a[2]||'')}</td></tr>\`).join('')}</tbody>
     </table>
   </div>\`).join('');
 
@@ -839,7 +962,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const sections = ['overview','insights','trends','issues','fix','explorer'];
+const sections = ['overview','insights','trends','issues','playbook','fix','explorer'];
 const navLinks = [...document.querySelectorAll('#navLinks a')];
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
