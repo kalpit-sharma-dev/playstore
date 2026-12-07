@@ -1,0 +1,650 @@
+{
+  "generatedAt": "2026-12-07T04:11:57.668Z",
+  "days": 200,
+  "android": {
+    "platform": "android",
+    "appId": "com.hdfcbank.android.now",
+    "appName": "HDFC Bank App: Banking & Cards",
+    "count": 6976,
+    "byScore": {
+      "1": 6080,
+      "2": 896
+    },
+    "versions": [
+      {
+        "version": "11.1.0",
+        "count": 2969,
+        "pct": 42.6
+      },
+      {
+        "version": "9.0.4",
+        "count": 1422,
+        "pct": 20.4
+      },
+      {
+        "version": "unknown",
+        "count": 995,
+        "pct": 14.3
+      },
+      {
+        "version": "11.0.1",
+        "count": 831,
+        "pct": 11.9
+      },
+      {
+        "version": "10.1.6",
+        "count": 443,
+        "pct": 6.4
+      },
+      {
+        "version": "10.0.2",
+        "count": 100,
+        "pct": 1.4
+      },
+      {
+        "version": "7.5.3",
+        "count": 81,
+        "pct": 1.2
+      },
+      {
+        "version": "8.3.1",
+        "count": 40,
+        "pct": 0.6
+      },
+      {
+        "version": "8.1.2",
+        "count": 36,
+        "pct": 0.5
+      },
+      {
+        "version": "7.1.6",
+        "count": 33,
+        "pct": 0.5
+      },
+      {
+        "version": "8.0.41",
+        "count": 14,
+        "pct": 0.2
+      },
+      {
+        "version": "7.0.7",
+        "count": 6,
+        "pct": 0.1
+      }
+    ],
+    "themes": [
+      {
+        "id": "other",
+        "name": "Other / unclear",
+        "count": 2561,
+        "one": 2212,
+        "two": 349
+      },
+      {
+        "id": "network_errors",
+        "name": "Network / slow / loading",
+        "count": 1348,
+        "one": 1145,
+        "two": 203
+      },
+      {
+        "id": "login_auth",
+        "name": "Login / Authentication",
+        "count": 1018,
+        "one": 884,
+        "two": 134
+      },
+      {
+        "id": "crash_stability",
+        "name": "Crash / won't open",
+        "count": 990,
+        "one": 893,
+        "two": 97
+      },
+      {
+        "id": "ux_performance",
+        "name": "UX / lag",
+        "count": 320,
+        "one": 291,
+        "two": 29
+      },
+      {
+        "id": "update_install",
+        "name": "Update / install",
+        "count": 262,
+        "one": 239,
+        "two": 23
+      },
+      {
+        "id": "cards",
+        "name": "Cards",
+        "count": 236,
+        "one": 208,
+        "two": 28
+      },
+      {
+        "id": "upi_payments",
+        "name": "UPI / payments",
+        "count": 164,
+        "one": 137,
+        "two": 27
+      },
+      {
+        "id": "customer_support",
+        "name": "Customer support",
+        "count": 77,
+        "one": 71,
+        "two": 6
+      }
+    ],
+    "developerReplies": {
+      "withReply": 6865,
+      "withReplyPct": 98.4,
+      "genericTemplatePct": 56.1,
+      "sampleReplies": [
+        {
+          "score": 1,
+          "date": "2026-12-05",
+          "review": "doesn't open when needed",
+          "reply": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB0512"
+        },
+        {
+          "score": 1,
+          "date": "2026-12-05",
+          "review": "taking long time to open but not open have to re open apps again",
+          "reply": "Hi, we understand your concern. Kindly reach out to us at support@hdfc.bank.in with complete details of the issue along with your registered contact information. Please ensure to mention the reference"
+        },
+        {
+          "score": 1,
+          "date": "2026-12-05",
+          "review": "Please provide zero balance or lower balance maintain savings account for customers satisfaction. unsatisfied with HDFC savings account.",
+          "reply": "Hi Harish, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID "
+        },
+        {
+          "score": 1,
+          "date": "2026-12-05",
+          "review": "very wroust working. need to improve,",
+          "reply": "Hi, we understand your concern. Kindly reach out to us at support@hdfc.bank.in with complete details of the issue along with your registered contact information. Please ensure to mention the reference"
+        },
+        {
+          "score": 1,
+          "date": "2026-12-05",
+          "review": "always I'm getting some thing went wrong message very dissatisfied",
+          "reply": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB0512"
+        }
+      ]
+    },
+    "deviceData": false,
+    "note": "Public Play feed. Device/OS requires Play Console credentials."
+  },
+  "ios": {
+    "platform": "ios",
+    "appId": 6504402552,
+    "appName": "HDFC Bank App: Banking & Cards",
+    "bundleId": "com.hdfcbank.ios.now",
+    "url": "https://apps.apple.com/in/app/hdfc-bank-app-banking-cards/id6504402552?uo=4",
+    "count": 280,
+    "byScore": {
+      "1": 255,
+      "2": 25
+    },
+    "storeScore": 4.7594,
+    "storeRatings": [
+      1,
+      2
+    ],
+    "version": "11.1.0",
+    "versions": [
+      {
+        "version": "11.1.0",
+        "count": 128,
+        "pct": 45.7
+      },
+      {
+        "version": "11.0.1",
+        "count": 46,
+        "pct": 16.4
+      },
+      {
+        "version": "10.1.7",
+        "count": 40,
+        "pct": 14.3
+      },
+      {
+        "version": "10.0.2",
+        "count": 34,
+        "pct": 12.1
+      },
+      {
+        "version": "10.1.6",
+        "count": 15,
+        "pct": 5.4
+      },
+      {
+        "version": "8.2.5",
+        "count": 14,
+        "pct": 5
+      },
+      {
+        "version": "9.0.4",
+        "count": 2,
+        "pct": 0.7
+      },
+      {
+        "version": "8.0.40",
+        "count": 1,
+        "pct": 0.4
+      }
+    ],
+    "themes": [
+      {
+        "id": "other",
+        "name": "Other / unclear",
+        "count": 108,
+        "one": 101,
+        "two": 7
+      },
+      {
+        "id": "login_auth",
+        "name": "Login / Authentication",
+        "count": 41,
+        "one": 38,
+        "two": 3
+      },
+      {
+        "id": "crash_stability",
+        "name": "Crash / won't open",
+        "count": 34,
+        "one": 31,
+        "two": 3
+      },
+      {
+        "id": "cards",
+        "name": "Cards",
+        "count": 29,
+        "one": 26,
+        "two": 3
+      },
+      {
+        "id": "network_errors",
+        "name": "Network / slow / loading",
+        "count": 19,
+        "one": 17,
+        "two": 2
+      },
+      {
+        "id": "upi_payments",
+        "name": "UPI / payments",
+        "count": 17,
+        "one": 15,
+        "two": 2
+      },
+      {
+        "id": "update_install",
+        "name": "Update / install",
+        "count": 13,
+        "one": 11,
+        "two": 2
+      },
+      {
+        "id": "ux_performance",
+        "name": "UX / lag",
+        "count": 11,
+        "one": 8,
+        "two": 3
+      },
+      {
+        "id": "customer_support",
+        "name": "Customer support",
+        "count": 8,
+        "one": 8,
+        "two": 0
+      }
+    ],
+    "apiNote": "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, filtered to 1★/2★ within 200 days. Not a full private App Store Connect export.",
+    "samples": [
+      {
+        "score": 1,
+        "date": "2026-10-21",
+        "version": "11.1.0",
+        "title": "HDFC Bank App Needs Serious Improvement",
+        "text": "The HDFC Bank app needs significant improvement, especially for business users who make multiple payments to vendors daily.\n\n1. Limited access to payment confirmation and screenshots: The option to download or share transaction details is available immediately after making a payment. However, if I forget to download the confirmation at that moment, I have to rely on the Recent Transactions section to find the payment later. Taking a direct screenshot of the transaction on my iPhone results in a blank image, so I cannot use that as an alternative.\n2. Recent transactions are not displayed reliably: After making multiple payments, sometimes only one or two transactions appear in the Recent Transactions section, while others are missing. This makes it difficult to retrieve payment proof and share it with vendors, creating unnecessary inconvenience in daily business operations.\n3. No access to the current day’s bank statement: There should be an option to view or download a statement for the current date, including all transactions made that day. Business users need this feature to verify payments and provide transaction proof without having to hand over their phones to someone else.\n4. Persistent error message during transactions: I am using an iPhone 15 Pro Max running iOS 27, and an error message appears every time I make a transaction. I have to tap “OK” repeatedly, which is frustrating and disrupts the payment process.\n\nThese are basic banking features that should work reliably, particularly for customers using the app for daily business transactions. HDFC Bank needs to improve payment confirmation access, ensure all transactions appear correctly in the transaction history, provide same-day statement access, and fix the recurring technical error.\n\nPlease take customer feedback seriously and resolve these issues as soon as possible.",
+        "primaryName": "UPI / payments"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-25",
+        "version": "11.1.0",
+        "title": "Worst Banking Experience – HDFC Bank",
+        "text": "Dear HDFC Bank Grievance Redressal Team,\n\nI am extremely disappointed and frustrated with the way HDFC Bank has been handling my account.\n\nMy bank account has been blocked again. I have already contacted my home branch and spoken to Mr. Nandan Pachauri, who informed me that my account had previously been blocked due to EDD requirements. At that time, the branch collected the required documents and my account was eventually unblocked after almost 3–4 months.\n\nNow, the same issue has happened again, and I am being told that I must personally visit my home branch.\n\nThe most frustrating part is that nobody is clearly informing me about the exact documents required. I even visited my nearest HDFC Bank branch, but they refused to assist me and directed me back to my home branch.\n\nI am expected to travel all the way from Mumbai to Mathura just to find out which documents I need to carry. Is this how a major banking institution treats its customers?\n\nMy concerns are:\n\n1. Why is my account repeatedly getting blocked?\n2. Why am I not being informed about the exact documents required?\n3. Why can’t the bank provide a clear document checklist over email?\n4. Why is the nearest branch unable to assist me?\n5. Why should a customer have to wait 3–4 months for an account to be unblocked?\n\nI am no longer willing to go through this frustrating experience. I have decided to close my HDFC Bank account as soon as my pending issues are resolved.\n\nI will also strongly discourage my family and friends from opening accounts with HDFC Bank based on my experience.\n\nI request the bank to take immediate action, provide a written explanation, share the complete list of required documents, and guide me through the fastest possible resolution.\n\nPlease treat this email as a formal complaint and provide me with a complaint reference number.\n\nRegards,\nDevansh Goyal",
+        "primaryName": "Customer support"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-01",
+        "version": "9.0.4",
+        "title": "Worst bank experience with HDFC",
+        "text": "Very disappointed with HDFC Bank after 7 years of banking.\n\nRecently, HDFC closed my Zumbo loan without informing me. No call, no SMS, no email. The EMI was deducted normally in April, but just one day before the May EMI due date, they suddenly sent an email asking me to pay the full outstanding amount because the loan was already closed. Due to the lack of notice, the auto-payment bounced, and they put my account on hold.\n\nAfter countless calls and emails, there is still no resolution. They promised to remove the charges if I paid the closure amount, but after payment, they generated a bill for the same charges. Every time I call, they say, \"Please wait 2 days, we have raised a request.\" It's been more than a month, and nothing has been resolved.\n\nCustomer support is terrible. Every call connects to a different person, and I have to explain everything again and again. Nobody takes ownership of the issue.\n\nThey charge unnecessary fees without proper intimation. In my case, even after informing them about an issue with my account, they charged a ₹500 credit card renewal fee and then another ₹450 renewal/return-related charge within 24 hours.\n\nAnother joke is their branch system. HDFC has so many branches, but every nearby branch asks customers to visit their \"main branch\" even for small issues. Then what's the purpose of having so many branches?\n\nI also raised a complaint regarding my debit card. Instead of helping me, an employee called and shouted at me for raising a complaint because it would affect their incentives and performance points. They seem more worried about employee ratings than customer problems.\n\nI have all the call recordings and emails. I never expected such poor service, poor communication, and poor customer handling from HDFC Bank. I would not recommend HDFC accounts, loans, or credit cards to anyone.",
+        "primaryName": "UPI / payments"
+      },
+      {
+        "score": 2,
+        "date": "2026-09-16",
+        "version": "11.1.0",
+        "title": "Remove Swiping",
+        "text": "⭐⭐ Very Disappointing Payment Experience – HDFC Bank!\n\nExtremely frustrated with HDFC Bank’s swipe-to-pay option! 😡\n\nHave you ever thought about customers whose phone display is damaged or whose touchscreen is not working properly? How are they supposed to complete a payment when the app forces them to swipe?\n\nMy phone’s touchscreen has a display issue, and the centre portion is not working. Because of this, I am unable to swipe and complete my payment. This is incredibly frustrating, especially when you urgently need to make a payment.\n\nA banking app should be designed for ALL customers, not only those with perfectly working touchscreens. Why force customers to swipe when there could be alternative options such as a simple “Pay” button, tap-to-confirm, or PIN-based confirmation?\n\nHDFC Bank, please understand that not everyone has a fully functional phone display. Customers should not be stuck or prevented from making payments just because one part of their touchscreen isn’t working.\n\n🚨 Please remove the compulsory swipe option and introduce an alternative payment confirmation method. Make the app more accessible, user-friendly, and practical for everyone.\n\nVery disappointed with this experience. I hope HDFC Bank takes this feedback seriously and makes the necessary changes instead of forcing customers to struggle with a simple payment.\n\n#HDFCBank #CustomerFeedback #DigitalBanking #Accessibility #PaymentIssues",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-20",
+        "version": "8.2.5",
+        "title": "Unfair policy, Forced ios17 Update & No Service",
+        "text": "I have been an HDFC Bank customer for years, but I am extremely disappointed by the decision to block access to the banking app unless users upgrade to iOS 17.\n\nI use an iPhone X, which Apple itself does not support beyond iOS 16. This means HDFC is effectively forcing customers to purchase a new phone just to access their bank account. That is neither reasonable nor customer-friendly.\n\nI fully understand the importance of security and keeping software updated. However, many banks around the world continue to support older operating systems while implementing appropriate risk controls, warnings, restricted features, or alternative authentication methods. Completely locking out customers who own perfectly functional devices is an excessive approach.\n\nThe relationship here is between the customer and the bank…not between the customer and Apple. Customers should not be forced into expensive hardware upgrades simply to perform basic banking activities.\n\nI urge HDFC Bank to reconsider this policy and provide a supported version for older devices or at least a limited-access mode for customers who understand and accept the associated risks. Banking services should remain accessible, inclusive, and customer-centric.\n\nPlease review this decision and provide a practical solution for customers using older iPhones or be ready for customers to start closing their banking relation with you.",
+        "primaryName": "Update / install"
+      },
+      {
+        "score": 1,
+        "date": "2026-09-04",
+        "version": "11.0.1",
+        "title": "Poor design",
+        "text": "One of the most silly design choices HDFC seems to have made in the “you are logged in” somewhere else. Why can’t I be logged in at two places? As long as authenticate, what is your problem. Ok fine, lets, for whatever reason say you have to be logged into only one place. Give me an option to logout the other session and login in here. You expect me to go back and logout from the other device? In my care it was in a browser and I destroyed the session. I has to login again in the browser, just so I could logout. Such poor design. Ok, lets add on top of that - I was logging into my account from my laptop, after authenticating, it said I had to go to the app and approve. After approving it now says I have another session. I opened the app because you forced me to. It is not even smart enough to know I opened the app to approve the message. Come on guys. This is not rocket science. \n I already tried it twice, same message. I have closed the app long ago. How long do I have to wait now? No idea, nothing communicate. As it is annoyingly difficult to login because you don’t allow password managers to paste password, because some imaginary security benefit in that, so have to type the long random password in every time. So how long do I wait to try again? This is not good. Please fix it.\n\nOther than this one, very annoying issue, your app is one of the best I have ever used.",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-09-18",
+        "version": "11.1.0",
+        "title": "bugs and glitches",
+        "text": "So much worst every day. UPI has lot of bugs. Transaction keeps on showing “in progress “… if you press “raise the dispute “.. and you select the reason and press submit button, the app gives message oops sorry something went wrong on the server side please try again later. By the time the app hangs in this loop. You are forced to use different app like GPay etc. Your money gone twice never to get it back. Also refund from merchant doesn’t get credited to your bank account because error message technical failure please retry transaction. How can you retry transaction in this case. Merchant sent message of refund successfully completed. Where is my money gone? Are this bank servers are trustworthy anymore? UPI swipe to pay swipes entire screen than just a bar. Government bank like SBI has much better app and security than HDFC nowadays. Developers are deliberately placing the bugs so customers can’t send feedback or report. You can’t take screenshots to prove what you are experiencing.",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-03",
+        "version": "11.1.0",
+        "title": "Want to close account",
+        "text": "Very disappointing experience with HDFC Bank. After joining Wipro, I opened a salary account and later visited my home branch to change my registered mobile number. Instead of resolving it at the branch, I was told to use an ATM, which also did not work. Since my office is in Noida and I cannot frequently visit my home branch, I had to provide another bank account to Wipro.\nAfter almost 2 years, when I visited the branch again and specifically requested a salary account, the branch opened a personal savings account instead, due to which my salary account could not be updated with Wipro. \nI visited/contacted the branch 2–3 times and raised requests, but received no proper resolution. Now ₹5,664 has been charged to my account. I request HDFC to review the complete case and reverse these charges, as this situation resulted from repeated branch-level service issues. I am considering closing my HDFC account and moving my salary account to another bank due to this experience.",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-07",
+        "version": "11.1.0",
+        "title": "Stop colling me continuously I’m frustrated",
+        "text": "I am extremely disappointed with my experience with HDFC Bank due to the repeated and unwanted calls I have been receiving from the bank and/or its representatives.\n\nDespite repeatedly requesting that these calls stop, and after blocking and reporting multiple numbers, I continue to receive frequent calls. This persistent communication has caused significant inconvenience, stress, and disturbance.\n\nI request HDFC Bank to take this matter seriously, investigate the source of these calls, and ensure that all unwanted calls to my number are stopped immediately.\n\nIf these calls continue despite my repeated requests, I will be compelled to approach the appropriate authorities, including the police, and file a formal complaint regarding the harassment.\n\nI expect HDFC Bank to respect my request and take prompt corrective action. Overall, this has been a highly disappointing customer service experience.",
+        "primaryName": "Customer support"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-14",
+        "version": "11.1.0",
+        "title": "Extremely Disappointing HDFC Bank App – Credit Card Features Don’t Work!",
+        "text": "One of the worst mobile banking app experiences I’ve had! The HDFC Bank app is extremely frustrating and unreliable. Every time I open the credit card section, most of the features and functions either don’t work properly or fail to respond.\n\nWhat’s the point of offering multiple features when customers can’t even use them? For a leading bank like HDFC, such a poorly functioning application is completely unacceptable.\n\nThe app seriously needs improvement in stability, functionality, and user experience. Customers should not have to struggle every time they want to access basic credit card services.\n\nVery disappointing experience. HDFC Bank needs to fix these issues urgently instead of just adding features that don’t work!\n\n⭐ 1/5 Stars",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-11",
+        "version": "11.1.0",
+        "title": "NOT GOOD",
+        "text": "This app used to be good, but now it deserves the lowest possible rating from my side.\n\nPeople who work as seafarers spend months at sea and usually connect their devices through onboard Wi-Fi. Unfortunately, the bank seems unable to understand this basic reality. How can you expect a SIM card to receive a mobile network in the middle of the ocean?\n\nWhat makes the situation even worse is that even after completing device registration, the app still requires an active SIM network connection just to open. This is extremely inconvenient and frustrating for seafarers.\n\nThe bank seriously needs to understand the working conditions of seafarers and make the app accessible through Wi-Fi without requiring a SIM network connection.",
+        "primaryName": "Network / slow / loading"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-15",
+        "version": "11.1.0",
+        "title": "Statements are unreliable and Safari web is broken",
+        "text": "I've been using this bank for a while and the core banking works fine. But the statement section needs urgent attention.\n\nWrong numbers: The Debit, Credit, and Closing balance figures don't add up. The closing balance doesn't match the opening balance plus credits minus debits, so I can't trust the statement for reconciling my account. For a banking app, this is a serious problem.\n\nSafari web issue: On the web application in Safari, the dropdowns for switching between Recent Transactions and Dated Transactions (current month, previous month, custom date range) don't respond. I can't view any period other than the default, so I can't pull up older statements.",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-06",
+        "version": "11.1.0",
+        "title": "In app keyboard",
+        "text": "I don’t know who took this decision, but it was a super dumb decision to add an in-app keyboard. I can’t stress enough how bad this in-app keyboard is.\n\nThere is no auto fill, so it can’t detect any OTP’s or other information properly. There is no touch feedback either, and the overall typing experience is just terrible. And the worst part? You can’t simply dismiss it and use the default keyboard.\n\nNot everything is everyone’s cup of tea. HDFC, you are a bank, please stick to banking and leave the keyboard to the people who actually know how to make them. Apple has already made a perfectly good keyboard. We don’t need a banking app trying to reinvent it.",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-30",
+        "version": "8.2.5",
+        "title": "Why it’s mandatory to update our IPhone to run a Banking App?",
+        "text": "Why it’s mandatory to update our IPhone to run a Banking App? \nYour answer would be security reason\n\nMy Answer, You guys are Business People and have collaborated with iPhone so that we Update IPhone to make it work more slowly and we sell our old ones to buy new ones. \n\nEarlier It was running smoothly then why now need to update? \n\nCannot Open the App, it’s asking to Update and after clicking Update it’s takes to App Store where it shows Open. And then Loop Lapeta ….. I don’t want to Update my IPhone to 17.2, that’s my Wish due to personal reasons. Why you guys have updated in such a way that client is being forced to update his/hee iPhone?",
+        "primaryName": "Update / install"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-22",
+        "version": "11.1.0",
+        "title": "All India bank are fraud ye bhi vhi hai",
+        "text": "Kub konse charge cut ker le apke account me se kuch nhi pta even manager tak ye bolte hai kyu hi use ker rhe ho\nPhle free services btayenge baad me year or employee change bus fir inke reply dekh lo sir hm kuch nhi ker sakte \nMe 5 saal de card use ker ra hu Mujhe btaya gya tha ki koi bhi bill add kerta hu autopay to 150 cashback ayega aaj tak kuch nhi mila or ispe kisi ko koi perfect answer nhi bank kisi bhi employee k pass bus baate ghuma rhe hai mail ki hai to vo issue resolved kerke close ker di ab mai mail me RBI ko ad kerke case kerna pdega 150 rupee cashback back k liye Jo last five years de kha hai kisi ko pta nhi",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-18",
+        "version": "10.1.6",
+        "title": "Poor",
+        "text": "The HDFC mobile application has proven to be unreliable and difficult to navigate. Despite its intended purpose of providing convenient access, the interface has significantly deviated from the previous version, making it challenging to comprehend. Consequently, I have terminated my HDFC One credit card and am considering closing my savings account. The two HDFC mobile applications I currently use are both hazardous and frustrating, leaving me perplexed as to how to proceed. I kindly request that the developers address these issues or provide us with the previous version of the application.",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 2,
+        "date": "2026-08-23",
+        "version": "11.0.1",
+        "title": "Wiredly slow",
+        "text": "On my iPhone Pro, the app feels noticeably slower and less responsive compared with other apps and even some games.\n\nSeveral interactions, including the Logout option and touch responses within the app, take noticeably longer than expected. The overall experience would be much better if the interface and touch interactions were smoother, faster, and more responsive.\n\nPlease consider optimizing the app’s performance, particularly touch responsiveness, navigation, and frequently used controls, to provide a more seamless and user-friendly experience.",
+        "primaryName": "Network / slow / loading"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-05",
+        "version": "8.2.5",
+        "title": "Forcing me to update my mobile software in order to login to HDFC mobile app",
+        "text": "I’m using iPhone 11 and I have not updated my phone software. I’m not interested in updating it but why is HDFC bank app forcing me to update my software? It’s asking for HDFC version updates and when I want to App Store , it is showing the update will be available only for iPhone 17. xx .xx Something version. When I went back to the app without updating it, it’s only showing update and Cancel options . When clicked on cancel, it is asking me to click on home button to cancel but I don’t see the home button there.",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-13",
+        "version": "11.1.0",
+        "title": "No satisfying",
+        "text": "I am disappointed with my experience using this app. The UPI payment feature is not working, and several other features also seem to be incomplete or malfunctioning. I believe the app should have been launched only after all its features were fully developed and properly tested. I kindly request the team to address these issues and improve the app’s functionality as soon as possible. I hope the developers take this feedback seriously and work towards providing a smooth and reliable user experience.",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-09",
+        "version": "10.0.2",
+        "title": "Very backdated bank won’t recommend",
+        "text": "HDFC is such an old school bank. I have bought a NIXI KYC verified domain hooked up to my iCloud+ mail  which is accepted everywhere from SBI, RBI Retail direct, ITR, MF Central, ICICI but HDFC throws error asking to give valid email aka free Gmail or Outlook that anyone can create under 5 minutes. Such a stupid outdated bank. Customer service respond was use a Gmail address. They only know how to push customers into commission heavy products and loans and credit cards nothing else.",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-03",
+        "version": "10.0.2",
+        "title": "Prepaid cards",
+        "text": "Receiving a prepaid cards from hdfc is next to impossible. No reply to emails except automated chatbots. No one at the other end to actually take a few minutes of their time and respond. \nThe mobile app does not provide even help section for prepaid cards. There is a separate net banking login for prepaid cards and it doesn’t help either. What is going on at this complacent of an Indian bank. Such a shame. \n\nFrom - a very frustrated preferred customer for more than 25 years",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-06-12",
+        "version": "10.0.2",
+        "title": "Always a login issue",
+        "text": "New app is so glitchy. Everyday most of the time is down, unable to login. Once in a while after idk when their maintenance gets done it logs in . Thankful to Paytm and other 3rd party app that can make the txns happen. Not sure, if banks are competing any other niche or already giving up this industry to fintech commers.\n\nRather than eyeing for business, and multiple calls all day long for giving loans, seek to upgrade your tech stack such that it isn’t a disappointment .",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-12-01",
+        "version": "11.1.0",
+        "title": "Bug in ios",
+        "text": "As soon as I try to register this app in iPhone 17 pro max, I go to registration page, choose mobile operator, and then, as soon as I navigate to validate using SMS, it switches to messages app. as soon as it switches the app, the registration in the HDFC bank app shows as failed because I switched apps. I’m going in loops to try to register, but I’m not able to. Fix this issue immediately, as this is blocking all the transactions that I have to do. Stupid iOS developers",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-09-04",
+        "version": "11.0.1",
+        "title": "Worst NetBanking experience ever!",
+        "text": "The HDFC Bank NetBanking app is becoming extremely frustrating to use. UPI registration is not working properly, and the payee name often doesn’t appear when making a payment. I have to refresh the page repeatedly just to get the basic details to load.\n\nInstead of saving time, the app is consuming a significant amount of my time for simple banking transactions. This needs urgent improvement. One of the worst NetBanking experiences I’ve had so far.",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-08",
+        "version": "10.0.2",
+        "title": "Feature Request: Native iPad support & alternative NRI device binding",
+        "text": "The current app is completely useless for iPad users. You can't even log in because the mandatory SMS verification blocks Wi-Fi-only iPads and NRIs with roaming issues.\n\nSuggestions:\nPlease release a proper iPad version that uses the full screen, and give us a realistic way to approve the device. Instead of forcing a hardware SMS check on a tablet, let us securely authorize the iPad by scanning a QR code from our already-verified primary phone.",
+        "primaryName": "Customer support"
+      },
+      {
+        "score": 1,
+        "date": "2026-09-16",
+        "version": "11.1.0",
+        "title": "Feels like a backward decision to use a custom keyboard instead of native",
+        "text": "Why use some custom keyboard which feels slower and not native. It doesn’t even allow adding OTP received in sms. Some times your app feels like it’s gone backwards and has an identity crisis. Whether it wants to appear casual or serious (weird celebratory vector on success transaction). Then there is this unintuitive aspect of money transfer - when neft is available and when it’s not and why not same day. Please get a better team.",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-27",
+        "version": "10.1.7",
+        "title": "HDFC thief",
+        "text": "I want u all the customers of HDFC plz ensure never trust HDFC life and dmat their agent will fraud u in many ways u can’t even imagine they have done the fraud with my husband after telling him that they are going to invest in nav else they have done something else and even after giving all the proof to HDFC grievance mail they have taken no action and harassed my husband plz people never trust HDFC with ur hard earned money…",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-28",
+        "version": "10.1.7",
+        "title": "SMS verification fails when Airtel pop up appears",
+        "text": "I am on Airtel prepaid\n\nFor registering the app has to send an sms. Immediately after the sms , Airtel shows a pop up , saying “sms sent, pack validity details etc”\n\nAs soon as this is displayed, the app shows that registration failed. Keep app open.\n\nI didn’t close the app. It is airtels sms confirmation pop up that comes. So I will never be able to register. \n\nEvery other app handles this correctly, except u !!!",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 2,
+        "date": "2026-11-23",
+        "version": "11.1.0",
+        "title": "Very Poor Design",
+        "text": "The app confuses itself on whether it wants to show ad’s or be functional. I use atleast 4 Bank Apps and HDFC is by far the poorest design. PSU Banks are accepted as clueless design and being required by SEBI ti show nonsense like PM Cares why dues India’s biggest Private Bank not be the glowing standard. Have stopped using HDFC as a primary account because it’s tasteless and the persons in charge don’t care.",
+        "primaryName": "UX / lag"
+      },
+      {
+        "score": 1,
+        "date": "2026-08-28",
+        "version": "11.0.1",
+        "title": "Full of ads",
+        "text": "Ads are more important for HDFC than actual functionality. Why in the world do we have to swipe past ads to access things like statements or summaries or whatever. You’re providing a service for your customers not grooming bakras for bali. As it is they phone you hundreds of times a day to offer personal loan, on top of that ads in the app. Ads in a bank app is the most chindi chori type of mentality by HDFC.",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-08-04",
+        "version": "10.1.7",
+        "title": "Needs Urgent Fix",
+        "text": "One of the worst mobile banking experiences. Payments frequently get stuck on the loading screen, making the app unreliable when it matters most. Restarting the phone every time is not a solution.\n\nI raised a complaint through the app, but it was ignored. A bank of HDFC’s reputation should provide a much more stable and responsive application. Please fix these issues instead of making customers struggle.",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-22",
+        "version": "11.1.0",
+        "title": "Buggy / incomplete/ misleading",
+        "text": "Buggy laggy\n- can't add hdfc cards in bills. Hdfc is not listed as provider🤣. And no option to add via  card no.\n- fetched incorrect bill for loan account resulting in 70 point drop in cibil score cause bill was partially paid\n- No notifications for bills\n- RM calls only to sell insurance/credit cards\n- can't check statement without downloading pdf\n- bottom nav rendered above pay bill button",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 1,
+        "date": "2026-11-08",
+        "version": "8.2.5",
+        "title": "Upgrade",
+        "text": "I have been not able to use banking app , it requires iOS  version 17.0 . Why does bank want me to update or buy new phone . \nIt’s like they are digitally blackmailing, forcing me to upgrade. \nMy phone is working fine , all app are working fine Google pay working nicely. \nAll these banking companies are forcing consumers to buy New. \nThe Government should intervene and take strict action .",
+        "primaryName": "Update / install"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-16",
+        "version": "10.1.6",
+        "title": "When im trying to close my credit card they are not allowing me to do so. Whatsapp support is useles",
+        "text": "When im trying to close my credit card they are not allowing me to do so. Whatsapp support is useles as it is continously giving automated response. Already all due were cleared  when i blocked and gave account closure request. Why so much turn around for closing the credit card. Still issue not solved. After being a loyal customer for 3 years this is the kind of support Hdfc is providing.",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-11",
+        "version": "11.1.0",
+        "title": "Credit card problem",
+        "text": "This app is not good, I was using HDFC credit card previously we get the details in my cards HDFC it’s fine, but now they banned that and launched new app this one but in this app I was not able to login only to control my credit card options, so I was thinking to close my credit card if this app doesn’t works for me \nCompare to HDFC bank I think now other bank apps more better",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-10-24",
+        "version": "11.1.0",
+        "title": "Persistent Login Issues.",
+        "text": "I'm unable to use the HDFC Bank app because it fails to verify my correct mobile number, and there's no option to enter it manually. Additionally, when I try to log in with my Customer ID, I keep getting an \"It's not you\" error whether I use my debit card or password. While net banking works fine through the browser, the mobile app consistently throws login errors.",
+        "primaryName": "Login / Authentication"
+      },
+      {
+        "score": 1,
+        "date": "2026-07-11",
+        "version": "10.1.6",
+        "title": "Worst app",
+        "text": "The app has so many basic bugs and glitches, feels like no one ever did any testing or they made the app using claude. \nThey ask for pincode in card section , but do not let me write one , asks to select a branch from the list.. but the options are not selectable … \nFrustrating experience..\nLet me know and i can do some basic testing so you can improve your app.",
+        "primaryName": "Cards"
+      },
+      {
+        "score": 2,
+        "date": "2026-05-24",
+        "version": "9.0.4",
+        "title": "App not working on Wi-Fi",
+        "text": "I am currently working outside India and my sim is active but no network. I am trying to open this app using other Wi-Fi or sim networks, but this app doesn’t open… I am unable to check my balance atleast….previous app used to open on Wi-Fi …atleast ,if we cannot transact the money..there has be minimal option of checking balance and statements on Wi-Fi network.",
+        "primaryName": "Crash / won't open"
+      },
+      {
+        "score": 1,
+        "date": "2026-09-04",
+        "version": "11.0.1",
+        "title": "Sep 2026 Release rendered Inaccessible with Voice Over",
+        "text": "No fields are being announced by Voice Over for blind users as it was till August. Was seeing some improvements viz slide pay buttons working on single clicks, labels and operability for duration field in FD screen, etc. Come Sep release and everything is now mute (equal to blank screen) for screen reader users - stuff renders but not spoken or focused at all.",
+        "primaryName": "Other / unclear"
+      },
+      {
+        "score": 1,
+        "date": "2026-08-04",
+        "version": "10.1.7",
+        "title": "Error Oops: something went wrong",
+        "text": "I migrated into this new app 6 months before. \nEvery once and twice so many time in a single use there is error coming \nOops\nSorry, something went wrong. Please try again later\n\nBut the problem is, in background of this error. Things are working.\nLike i clicked third party transfer, this error comes but in background all payee list showed up.\n\nSo frustrated",
+        "primaryName": "UPI / payments"
+      }
+    ]
+  },
+  "playConsole": {
+    "available": false,
+    "reason": "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON not set",
+    "packageName": "com.hdfcbank.android.now",
+    "publicFallback": {
+      "replies": true,
+      "versions": true,
+      "devices": false,
+      "fullExport": false
+    },
+    "checkedAt": "2026-12-06T13:27:11.665Z"
+  },
+  "parity": {
+    "androidLowStar": 6976,
+    "iosLowStarPublic": 280,
+    "iosApiCap": "Apple public API max ~500 recent reviews (10 pages); 1★/2★ subset after filter. Not App Store Connect full export.",
+    "sharedTopThemes": [
+      "network_errors / slow",
+      "login_auth",
+      "crash_stability"
+    ]
+  }
+}
