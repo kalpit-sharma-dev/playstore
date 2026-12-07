@@ -26,7 +26,7 @@ type Config struct {
 func FromEnv() Config {
 	return Config{
 		Addr:            getenv("ADDR", ":8080"),
-		BasePath:        normalizeBasePath(getenv("BASE_PATH", "/rating")),
+		BasePath:        normalizeBasePath(getenv("BASE_PATH", "/digital-banking-telemetry/rating")),
 		DataDir:         getenv("DATA_DIR", "./data"),
 		AdminToken:      os.Getenv("ADMIN_TOKEN"),
 		EncryptionKey:   os.Getenv("DATA_ENCRYPTION_KEY"),

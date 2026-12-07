@@ -29,7 +29,32 @@ export ADDR=:8080
 ./hdfc-reviews
 ```
 
-Open `http://localhost:8080/rating/` — anyone can read (default `BASE_PATH=/rating`). Time filters: 1 day / week / month / quarter / year / all / month-wise. Set `BASE_PATH=/` to serve at root.
+Open `http://localhost:8080/digital-banking-telemetry/rating/` locally when using the default base path.
+Time filters: 1 day / week / month / quarter / year / all / month-wise. Set `BASE_PATH=/` to serve at root.
+
+### Helm / Ingress 404 checklist
+
+If Ingress/VS path is `/digital-banking-telemetry` and you open
+`https://<host>/digital-banking-telemetry/rating`, the pod still sees that **full** path
+(unless a rewrite strips the prefix). Set:
+
+```yaml
+env:
+  digital_banking_telemetry:
+    - name: BASE_PATH
+      value: /digital-banking-telemetry/rating
+```
+
+Then open **`https://<host>/digital-banking-telemetry/rating/`** (trailing slash).
+
+Also set BackendConfig health check to a root probe (hits pod :8080 directly):
+
+```yaml
+backendconfig:
+  healthCheck:
+    requestPath: /health   # or /healthz — both are served at container root
+    port: 8080
+```
 
 ### Daily refresh
 
@@ -61,7 +86,7 @@ Bare bundles without a wrapper are accepted when `platform` is `android` or `ios
 | POST | `{BASE_PATH}/api/refresh` | `X-Admin-Token` | Fetch Android + iOS now |
 | POST | `{BASE_PATH}/api/import` | `X-Admin-Token` | Load external JSON |
 
-Default `BASE_PATH` is `/rating`, so the UI is at `/rating/`.
+Default `BASE_PATH` is `/digital-banking-telemetry/rating` (matches common mb-helmcharts Ingress + `/rating` suffix).
 
 `range` values: `1d`, `7d`, `30d`, `90d`, `365d`, `all`, `monthwise`. Optional `month=YYYY-MM` with `monthwise`.
 
@@ -91,7 +116,7 @@ env:
   - name: ADDR
     value: ":8080"
   - name: BASE_PATH
-    value: /rating
+    value: /digital-banking-telemetry/rating
   - name: SEED_DIR
     value: /seed
   - name: ALLOW_PUBLIC_READ
@@ -116,7 +141,7 @@ env:
 | `ADMIN_TOKEN` | _(empty)_ | Required for `POST /api/import` and `POST /api/refresh` |
 | `DATA_ENCRYPTION_KEY` | _(empty)_ | Optional AES-GCM passphrase |
 | `ADDR` | `:8080` | Listen address |
-| `BASE_PATH` | `/rating` | URL prefix for UI + API (`/` or empty = root) |
+| `BASE_PATH` | `/digital-banking-telemetry/rating` | Full URL prefix the **pod** receives (`/` or empty = root) |
 | `SEED_DIR` | `.` | Seeds `low-star.json` / `ios-low-star.json` when store empty |
 | `ALLOW_PUBLIC_READ` | `true` | Public dashboard + `/api/dashboard` |
 | `REFRESH_EVERY` | `24h` | Daily fetch interval |
@@ -130,7 +155,7 @@ env:
 
 See `deploy/k8s.yaml` (includes the full `env` block above). Mount a PVC at `/data` so pod restarts keep review files. Set `ADMIN_TOKEN` and `DATA_ENCRYPTION_KEY` via Secret. Optionally seed via a ConfigMap mounted at `/seed`.
 
-Open the dashboard at: `http://<host>/rating/` (or `http://<host>/rating/?range=30d`).
+Open the dashboard at: `https://<host>/digital-banking-telemetry/rating/` (trailing slash).
 
 ## Persistence after pod redeploy
 

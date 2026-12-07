@@ -41,17 +41,19 @@ func (s *Server) Handler() http.Handler {
 
 	root := r
 	if base != "" {
-		// /rating -> /rating/
+		// /digital-banking-telemetry/rating -> .../rating/
 		r.HandleFunc(base, func(w http.ResponseWriter, req *http.Request) {
 			http.Redirect(w, req, base+"/"+querySuffix(req), http.StatusFound)
 		}).Methods(http.MethodGet)
 		root = r.PathPrefix(base).Subrouter()
-		// Keep bare /healthz for kube probes that hit the pod directly
-		r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
 	}
+	// Root probes for BackendConfig / kube (hit pod :8080 directly, no ingress prefix)
+	r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
+	r.HandleFunc("/health", s.handleHealth).Methods(http.MethodGet)
 
 	root.HandleFunc("/", s.handleIndex).Methods(http.MethodGet)
 	root.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
+	root.HandleFunc("/health", s.handleHealth).Methods(http.MethodGet)
 	root.HandleFunc("/api/health", s.handleHealth).Methods(http.MethodGet)
 	root.HandleFunc("/api/meta", s.handleMeta).Methods(http.MethodGet)
 	root.HandleFunc("/api/dashboard", s.handleDashboard).Methods(http.MethodGet)

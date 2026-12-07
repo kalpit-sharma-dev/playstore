@@ -71,8 +71,12 @@ spec:
             # Optional — defaults shown
             - name: ADDR
               value: ":8080"
+            # Must match the FULL path the pod receives after Ingress/VS
+            # (ingress path + optional suffix). Example for mb-helmcharts:
+            #   vsconfig.value=/digital-banking-telemetry  →  BASE_PATH=/digital-banking-telemetry
+            #   URL .../digital-banking-telemetry/rating   →  BASE_PATH=/digital-banking-telemetry/rating
             - name: BASE_PATH
-              value: /rating
+              value: /digital-banking-telemetry/rating
             - name: SEED_DIR
               value: /seed
             - name: ALLOW_PUBLIC_READ
