@@ -15,11 +15,7 @@
 ```bash
 cd hdfc-reviews
 npm install
-node fetch-reviews.mjs
-node fetch-ios-reviews.mjs
-node categorize.mjs
-node enrich-platforms.mjs
-node build-dashboard-data.mjs && node generate-dashboard-html.mjs
+npm run rebuild          # Windows + Mac (or: node rebuild.mjs / ./rebuild.sh / rebuild.cmd)
 ```
 
 ## What to fix (priority)

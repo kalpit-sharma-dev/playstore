@@ -9,25 +9,77 @@ Public **1-star and 2-star reviews with comments** for:
 
 ### Open first
 
-- **`hdfc-reviews/dashboard.html`** — interactive dashboard + **iOS + Console** section + fix playbook
+- **`hdfc-reviews/dashboard.html`** — interactive dashboard (Android / iOS / Compare / Versions / Fix playbook)
 - **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
 - **`hdfc-reviews/low-star.csv`** — Android comments
 - **`hdfc-reviews/ios-low-star.csv`** — iOS comments (public API)
 
-### Rebuild
+---
+
+## Run everything (Windows + Mac)
+
+Requires [Node.js](https://nodejs.org) 18+.
 
 ```bash
 cd hdfc-reviews
 npm install
-node fetch-reviews.mjs                                    # Android, last 200 days, 1★+2★
-node fetch-ios-reviews.mjs                                # iOS parity (public API ≤~500)
-node fetch-play-console.mjs                               # optional; needs GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
-node categorize.mjs
-node enrich-platforms.mjs                                 # cross-platform.json (replies/versions/iOS themes)
-node build-dashboard-data.mjs && node generate-dashboard-html.mjs
+npm run rebuild
 ```
 
-### Play Console (fuller export)
+Then open **`hdfc-reviews/dashboard.html`** in a browser.
+
+### One-shot helpers
+
+| Platform | Command |
+|----------|---------|
+| **Any (recommended)** | `cd hdfc-reviews && npm run rebuild` |
+| **Mac / Linux** | `cd hdfc-reviews && ./rebuild.sh` |
+| **Windows (CMD / double-click)** | `hdfc-reviews\rebuild.cmd` |
+| **Windows PowerShell** | `cd hdfc-reviews; .\rebuild.cmd` |
+
+### Useful flags / scripts
+
+```bash
+cd hdfc-reviews
+
+# Full refresh: fetch Android + iOS, categorize, build dashboard
+npm run rebuild
+
+# Rebuild dashboard from existing JSON only (no network fetch)
+npm run rebuild:skip-fetch
+
+# Full rebuild and try to open dashboard.html
+npm run rebuild:open
+# or:
+node rebuild.mjs --open
+
+# Also attempt Play Console device/OS export (needs secret)
+node rebuild.mjs --with-console
+
+# Fetch only / dashboard only
+npm run fetch
+npm run dashboard
+```
+
+`rebuild.mjs` is the single cross-platform entrypoint used by all of the above.
+
+---
+
+## Manual step-by-step (same pipeline)
+
+```bash
+cd hdfc-reviews
+npm install
+node fetch-reviews.mjs                 # Android, last 200 days, 1★+2★
+node fetch-ios-reviews.mjs             # iOS parity (public API ≤~500)
+node fetch-play-console.mjs            # optional; needs GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+node categorize.mjs
+node enrich-platforms.mjs
+node build-dashboard-data.mjs
+node generate-dashboard-html.mjs
+```
+
+### Play Console (device model / OS)
 
 Public Play already includes **developer replies** and **app version**. Device model / Android OS need Console credentials — see **`hdfc-reviews/PLAY-CONSOLE.md`**.
 
@@ -35,7 +87,9 @@ Public Play already includes **developer replies** and **app version**. Device m
 
 | File | Description |
 |------|-------------|
-| `dashboard.html` | Full intelligence + iOS/Console + fix playbook UI |
+| `dashboard.html` | Full intelligence + platforms + fix playbook UI |
+| `rebuild.mjs` | Cross-platform rebuild script (Windows + Mac) |
+| `rebuild.cmd` / `rebuild.sh` | Thin wrappers for Windows / Mac |
 | `low-star.json` / `low-star-200d.json` | Android raw reviews |
 | `ios-low-star.json` / `ios-low-star-200d.json` | iOS raw reviews |
 | `cross-platform.json` | Parity summary (themes, replies, Console status) |
