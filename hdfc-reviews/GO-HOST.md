@@ -64,9 +64,20 @@ Bare bundles without a wrapper are accepted when `platform` is `android` or `ios
 
 See `deploy/k8s.yaml`. Mount a PVC at `/data` so pod restarts keep review files. Set `ADMIN_TOKEN` and `DATA_ENCRYPTION_KEY` via Secret. Optionally seed via a ConfigMap mounted at `/seed`.
 
+## Persistence after pod redeploy
+
+Yes — reviews survive redeploys **when `DATA_DIR` is a PVC** (see `deploy/k8s.yaml` → `/data`). The process reloads `android/reviews.json` + `ios/reviews.json` on boot. Without a volume, container disk is wiped.
+
+The daily scheduler also checks `LastFetchAt` on startup: if the last fetch is older than `REFRESH_EVERY`, it refreshes immediately so short-lived pods still pick up new reviews.
+
+## iOS fetch note
+
+Apple’s public Customer Reviews RSS is used for iOS. If that feed returns empty from your network (datacenter egress sometimes sees an empty feed), existing PVC/seed data still serves the UI; use `POST /api/import` with `ios-low-star.json`-shaped payloads as a fallback. Android Play batchexecute continues to refresh normally.
+
 ## Security notes
 
 - Data directory permissions are `0700`; files written `0600`.
 - Optional AES-GCM encryption when `DATA_ENCRYPTION_KEY` is set (magic header `HDFC1`).
 - Mutating endpoints require `ADMIN_TOKEN` (fail closed if unset).
 - Public read is controlled by `ALLOW_PUBLIC_READ` (default `true` so the shared URL works).
+- Keep `DATA_ENCRYPTION_KEY` stable across redeploys or encrypted files will not open.

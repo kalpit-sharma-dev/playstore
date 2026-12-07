@@ -46,6 +46,8 @@ spec:
         - name: hdfc-reviews
           image: hdfc-reviews:latest
           imagePullPolicy: IfNotPresent
+          # Scheduler also refreshes on startup when LastFetchAt is older than REFRESH_EVERY,
+          # so daily data continues after pod redeploys without waiting for a full ticker cycle.
           args: ["-fetch-on-start=false"]
           ports:
             - containerPort: 8080

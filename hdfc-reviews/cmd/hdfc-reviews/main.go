@@ -48,7 +48,7 @@ func main() {
 	}
 
 	stop := make(chan struct{})
-	scheduler.Start(cfg.RefreshEvery, *runFetchOnStart, srv, stop)
+	scheduler.Start(cfg.RefreshEvery, *runFetchOnStart, st.Meta().LastFetchAt, srv, stop)
 
 	go func() {
 		ch := make(chan os.Signal, 1)

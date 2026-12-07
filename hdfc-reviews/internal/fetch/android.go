@@ -219,23 +219,40 @@ func playDate(v any) string {
 	if !ok || len(arr) == 0 {
 		return ""
 	}
-	sec := fmt.Sprintf("%v", arr[0])
-	ms := "000"
-	if len(arr) > 1 {
-		ms = fmt.Sprintf("%v", arr[1])
-		if len(ms) > 3 {
-			ms = ms[:3]
-		}
-		for len(ms) < 3 {
-			ms += "0"
-		}
-	}
-	var n int64
-	fmt.Sscanf(sec+ms, "%d", &n)
-	if n <= 0 {
+	// Play batchexecute date is [unixSeconds, nanosFraction] as numbers.
+	// Formatting floats with %v yields scientific notation and breaks parsing.
+	sec := floatToInt64(arr[0])
+	if sec <= 0 {
 		return ""
 	}
-	return time.UnixMilli(n).UTC().Format(time.RFC3339)
+	var nsec int64
+	if len(arr) > 1 {
+		frac := floatToInt64(arr[1])
+		if frac > 0 && frac < 1_000_000_000 {
+			nsec = frac
+		}
+	}
+	return time.Unix(sec, nsec).UTC().Format(time.RFC3339)
+}
+
+func floatToInt64(v any) int64 {
+	switch t := v.(type) {
+	case float64:
+		return int64(t)
+	case json.Number:
+		n, _ := t.Int64()
+		return n
+	case int64:
+		return t
+	case int:
+		return int64(t)
+	case string:
+		var n int64
+		fmt.Sscanf(t, "%d", &n)
+		return n
+	default:
+		return 0
+	}
 }
 
 func toInt(v any) int {
