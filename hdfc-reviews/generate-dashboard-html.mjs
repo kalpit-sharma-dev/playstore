@@ -152,6 +152,25 @@ a:hover { text-decoration: underline; }
   box-shadow: var(--panel-shadow);
 }
 .platform-bar .hint { color: var(--faint); font-size: 12px; font-weight: 600; margin: 0 6px 0 8px; }
+.range-bar {
+  position: sticky; top: 118px; z-index: 34; backdrop-filter: blur(14px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 18px; margin: 0 auto 8px; max-width: 1180px;
+  border: 1px solid var(--stroke); border-radius: 14px; background: var(--bar-bg);
+}
+.range-bar .hint { color: var(--faint); font-size: 12px; font-weight: 600; margin-right: 4px; }
+.range-btn {
+  border: 1px solid var(--stroke); background: transparent; color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; font: 600 12px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.range-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent2) 40%, transparent); }
+.range-btn.active { color: #fff; background: var(--accent2); border-color: var(--accent2); }
+.range-bar select {
+  border: 1px solid var(--stroke); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 6px 12px; font: 600 12px/1.2 var(--font-body);
+}
+
 .plat-btn {
   border: 1px solid var(--stroke); background: var(--surface); color: var(--muted);
   border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700;
@@ -573,7 +592,7 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 }
 @media print {
   body { background: white; color: #111; }
-  .topnav, .platform-bar, .show-more, .btn, .toast { display: none !important; }
+  .topnav, .platform-bar, .range-bar, .show-more, .btn, .toast { display: none !important; }
 }
 </style>
 <script>
@@ -606,6 +625,20 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
     <button type="button" class="plat-btn active" data-plat="all">Both platforms</button>
     <button type="button" class="plat-btn" data-plat="android">Android <span class="plat-count" id="androidCountBtn">0</span></button>
     <button type="button" class="plat-btn" data-plat="ios">iOS <span class="plat-count" id="iosCountBtn">0</span></button>
+  </div>
+
+  <div class="range-bar" id="rangeBar">
+    <span class="hint">Time</span>
+    <button type="button" class="range-btn" data-range="1d">1 day</button>
+    <button type="button" class="range-btn" data-range="7d">Week</button>
+    <button type="button" class="range-btn" data-range="30d">Month</button>
+    <button type="button" class="range-btn" data-range="90d">Quarter</button>
+    <button type="button" class="range-btn" data-range="365d">Year</button>
+    <button type="button" class="range-btn" data-range="all">All</button>
+    <button type="button" class="range-btn" data-range="monthwise">Month-wise</button>
+    <select id="monthSelect" aria-label="Month" hidden>
+      <option value="">All months</option>
+    </select>
   </div>
 
   <header class="hero" id="overview">
@@ -1463,6 +1496,45 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
 sections.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+
+/* Time range — with Go host, reloads ?range= so server injects filtered data */
+(function initRangeBar(){
+  const params = new URLSearchParams(location.search);
+  let range = params.get('range') || (DATA.meta && DATA.meta.range) || 'all';
+  const month = params.get('month') || '';
+  const bar = document.getElementById('rangeBar');
+  if (!bar) return;
+  bar.querySelectorAll('.range-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.range === range);
+    btn.addEventListener('click', () => {
+      const p = new URLSearchParams(location.search);
+      p.set('range', btn.dataset.range);
+      if (btn.dataset.range !== 'monthwise') p.delete('month');
+      location.search = p.toString();
+    });
+  });
+  const sel = document.getElementById('monthSelect');
+  if (sel && Array.isArray(DATA.months)) {
+    if (range === 'monthwise') {
+      sel.hidden = false;
+      sel.innerHTML = '<option value="">All months</option>' + DATA.months.map(m =>
+        `<option value="${esc(m.month)}">${esc(m.month)} (${Number(m.count||0).toLocaleString()})</option>`
+      ).join('');
+      if (month) sel.value = month;
+      sel.addEventListener('change', () => {
+        const p = new URLSearchParams(location.search);
+        p.set('range', 'monthwise');
+        if (sel.value) p.set('month', sel.value); else p.delete('month');
+        location.search = p.toString();
+      });
+    }
+  }
+  const eyebrow = document.querySelector('.hero .eyebrow');
+  if (eyebrow && DATA.meta && DATA.meta.rangeLabel) {
+    eyebrow.textContent = `Android Play · iOS App Store · ${DATA.meta.rangeLabel}`;
+  }
+})();
 
 document.getElementById('footerNote').innerHTML =
   \`Android Play + iOS App Store public 1★/2★ (\${m.days||200}d). Generated \${esc(m.generatedLabel)}. Platform lanes are separated — use Focus to switch. Play Console device export optional via PLAY-CONSOLE.md.\`;

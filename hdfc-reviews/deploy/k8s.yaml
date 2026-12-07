@@ -1,0 +1,126 @@
+# Example Kubernetes deployment with a PVC so daily review data survives restarts.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hdfc-reviews
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hdfc-reviews-data
+  namespace: hdfc-reviews
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hdfc-reviews-secrets
+  namespace: hdfc-reviews
+type: Opaque
+stringData:
+  ADMIN_TOKEN: "change-me"
+  DATA_ENCRYPTION_KEY: "change-me-long-passphrase"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hdfc-reviews
+  namespace: hdfc-reviews
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hdfc-reviews
+  template:
+    metadata:
+      labels:
+        app: hdfc-reviews
+    spec:
+      securityContext:
+        fsGroup: 65532
+      containers:
+        - name: hdfc-reviews
+          image: hdfc-reviews:latest
+          imagePullPolicy: IfNotPresent
+          args: ["-fetch-on-start=false"]
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: ADDR
+              value: ":8080"
+            - name: DATA_DIR
+              value: /data
+            - name: SEED_DIR
+              value: /seed
+            - name: ALLOW_PUBLIC_READ
+              value: "true"
+            - name: REFRESH_EVERY
+              value: 24h
+            - name: LOOKBACK_DAYS
+              value: "200"
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hdfc-reviews-secrets
+                  key: ADMIN_TOKEN
+            - name: DATA_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: hdfc-reviews-secrets
+                  key: DATA_ENCRYPTION_KEY
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: hdfc-reviews-data
+        - name: seed
+          configMap:
+            name: hdfc-reviews-seed
+            optional: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hdfc-reviews
+  namespace: hdfc-reviews
+spec:
+  selector:
+    app: hdfc-reviews
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

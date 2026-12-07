@@ -1,0 +1,753 @@
+package analyze
+
+import (
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/store"
+)
+
+type Category struct {
+	ID       string
+	Name     string
+	Severity string
+	Summary  string
+	Owner    string
+	Patterns []*regexp.Regexp
+}
+
+var categories = []Category{
+	{ID: "login_auth", Name: "Login / Authentication failures", Severity: "P0", Summary: "Users cannot reach banking features: login hangs, MPIN/biometric loops, mid-session logout.", Owner: "Mobile + Identity", Patterns: comps(`\blogin\b`, `\bmpin\b`, `\bm-?pin\b`, `\botp\b`, `\bbiometric\b`, `\bfingerprint\b`, `\bface\s?id\b`, `\bpassword\b`, `\bsession\b`, `\bcannot log`, `\bcan'?t log`)},
+	{ID: "crash_stability", Name: "App crash / freeze / won't open", Severity: "P0", Summary: "App freezes on splash, refuses to open, or only recovers after reinstall.", Owner: "Mobile + Release Eng", Patterns: comps(`\bcrash`, `\bforce.?clos`, `\bfreezes?\b`, `\bfreezing\b`, `\bhang`, `\bnot open`, `\bwon'?t open`, `\bstuck\b`, `\bnot working\b`)},
+	{ID: "network_errors", Name: "Network / connectivity / timeout errors", Severity: "P0", Summary: "False slow network, endless loading, opaque try-again errors.", Owner: "Mobile + Backend", Patterns: comps(`\bnetwork\b`, `\binternet\b`, `\bslow\b`, `\bloading\b`, `\btimeout\b`, `\bconnection\b`, `\bserver\b`)},
+	{ID: "upi_payments", Name: "UPI / payments / transfers", Severity: "P1", Summary: "UPI pending/failed clarity and transfer issues.", Owner: "Payments", Patterns: comps(`\bupi\b`, `\bpayment\b`, `\btransfer\b`, `\bneft\b`, `\bimps\b`)},
+	{ID: "cards", Name: "Credit / debit card management issues", Severity: "P1", Summary: "Card PIN, rewards, bill-pay friction.", Owner: "Cards", Patterns: comps(`\bcredit card\b`, `\bdebit card\b`, `\bcards?\b`)},
+	{ID: "update_install", Name: "Update / install / device compatibility", Severity: "P1", Summary: "Post-update regressions and install failures.", Owner: "Release Eng", Patterns: comps(`\bupdate\b`, `\binstall\b`, `\breinstall\b`)},
+	{ID: "ux_performance", Name: "Poor UX / design / performance", Severity: "P2", Summary: "Lag, confusing UI, complicated flows.", Owner: "Design + Mobile", Patterns: comps(`\blag`, `\bui\b`, `\bux\b`, `\bdesign\b`, `\bconfus`, `\bcomplicat`, `\bworst app\b`)},
+	{ID: "customer_support", Name: "Customer support / complaint resolution", Severity: "P2", Summary: "Support dead-ends and unresolved complaints.", Owner: "Support", Patterns: comps(`\bcustomer care\b`, `\bsupport\b`, `\bhelpline\b`, `\bcomplaint\b`)},
+}
+
+func comps(xs ...string) []*regexp.Regexp {
+	out := make([]*regexp.Regexp, 0, len(xs))
+	for _, x := range xs {
+		out = append(out, regexp.MustCompile(`(?i)`+x))
+	}
+	return out
+}
+
+func categorize(text string) []string {
+	var tags []string
+	for _, c := range categories {
+		for _, p := range c.Patterns {
+			if p.MatchString(text) {
+				tags = append(tags, c.ID)
+				break
+			}
+		}
+	}
+	if len(tags) == 0 {
+		return []string{"other"}
+	}
+	return tags
+}
+
+func nameOf(id string) string {
+	for _, c := range categories {
+		if c.ID == id {
+			return c.Name
+		}
+	}
+	return "Other / unclear / general dissatisfaction"
+}
+
+// BuildDashboard produces the dashboard-data payload expected by the UI.
+// rangeKey: 1d|7d|30d|90d|365d|all|monthwise; month (YYYY-MM) optional for monthwise.
+func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) map[string]any {
+	now := time.Now().UTC()
+	from, to, label := rangeWindow(rangeKey, now)
+	if rangeKey == "monthwise" && month != "" {
+		if t, err := time.Parse("2006-01", month); err == nil {
+			from = t
+			to = t.AddDate(0, 1, 0).Add(-time.Nanosecond)
+			label = "Month " + month
+		}
+	}
+
+	aReviews := filterReviews(nil, android, from, to)
+	iReviews := filterReviews(nil, ios, from, to)
+	tagReviews(aReviews)
+	tagReviews(iReviews)
+
+	all := append(append([]store.Review{}, aReviews...), iReviews...)
+	sort.Slice(all, func(i, j int) bool { return all[i].Date > all[j].Date })
+
+	issues := buildIssues(aReviews)
+	fixPlan := buildFixPlan(issues)
+	insights := buildInsights(issues, len(aReviews))
+
+	a1, a2 := scoreSplit(aReviews)
+	i1, i2 := scoreSplit(iReviews)
+
+	meta := map[string]any{
+		"appName":         pick(android, func(b *store.ReviewBundle) string { return b.AppName }, "HDFC Bank App: Banking & Cards"),
+		"appId":           pick(android, func(b *store.ReviewBundle) string { return b.AppID.String() }, "com.hdfcbank.android.now"),
+		"playUrl":         "https://play.google.com/store/apps/details?id=com.hdfcbank.android.now&hl=en_IN&gl=IN",
+		"iosAppId":        pick(ios, func(b *store.ReviewBundle) string { return b.AppID.String() }, "6504402552"),
+		"iosBundleId":     pick(ios, func(b *store.ReviewBundle) string { return b.BundleID }, "com.hdfcbank.ios.now"),
+		"iosUrl":          pick(ios, func(b *store.ReviewBundle) string { return b.URL }, "https://apps.apple.com/in/app/id6504402552"),
+		"iosTitle":        pick(ios, func(b *store.ReviewBundle) string { return first(b.Title, b.AppName) }, "HDFC Bank App: Banking & Cards"),
+		"iosScore":        pickF(ios, func(b *store.ReviewBundle) float64 { return firstF(b.Score, b.AppScore) }),
+		"iosVersion":      pick(ios, func(b *store.ReviewBundle) string { return first(b.Version, b.AppVersion) }, ""),
+		"appScore":        pickF(android, func(b *store.ReviewBundle) float64 { return firstF(b.AppScore, b.Score) }),
+		"appVersion":      pick(android, func(b *store.ReviewBundle) string { return first(b.AppVersion, b.Version) }, ""),
+		"appRatings":      pickI(android, func(b *store.ReviewBundle) int { return b.AppRatings }),
+		"total":           len(aReviews),
+		"byScore":         map[string]int{"1": a1, "2": a2},
+		"androidTotal":    len(aReviews),
+		"androidByScore":  map[string]int{"1": a1, "2": a2},
+		"iosTotal":        len(iReviews),
+		"iosByScore":      map[string]int{"1": i1, "2": i2},
+		"combinedTotal":   len(all),
+		"days":            lookbackDays(from, to, android),
+		"windowLabel":     label,
+		"fetchedLabel":    time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
+		"generatedLabel":  time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
+		"note":            "Public store feeds + optional imported data. Device model requires Play Console.",
+		"iosApiNote":      pick(ios, func(b *store.ReviewBundle) string { return b.APINote }, ""),
+		"slowPct":         pctMention(aReviews, `(?i)\bslow\b|\bloading\b`),
+		"range":           rangeKey,
+		"rangeLabel":      label,
+		"month":           month,
+		"versionCoverage": versionCoverage(aReviews, iReviews),
+	}
+
+	cross := map[string]any{
+		"android": map[string]any{
+			"count":   len(aReviews),
+			"byScore": map[string]int{"1": a1, "2": a2},
+			"themes":  themeCounts(aReviews),
+			"versions": versionTop(aReviews, 12),
+			"developerReplies": replyStats(aReviews),
+		},
+		"ios": map[string]any{
+			"count":   len(iReviews),
+			"byScore": map[string]int{"1": i1, "2": i2},
+			"themes":  themeCounts(iReviews),
+			"apiNote": meta["iosApiNote"],
+		},
+		"playConsole": map[string]any{"available": false, "reason": "Use Play Console credentials for device/OS"},
+	}
+
+	// months always from unfiltered platform history so the month-wise picker stays useful
+	var zero time.Time
+	monthSource := append([]store.Review{}, filterReviews(nil, android, zero, zero)...)
+	monthSource = filterReviews(monthSource, ios, zero, zero)
+	for i := range monthSource {
+		if len(monthSource[i].Date) >= 10 {
+			monthSource[i].Date = monthSource[i].Date[:10]
+		}
+	}
+
+	return map[string]any{
+		"meta":          meta,
+		"combined":      map[string]any{"primaryCounts": themeCounts(aReviews), "weeklyVolume": weekly(aReviews)},
+		"byRating":      map[string]any{"1": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 1))}, "2": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 2))}},
+		"insights":      insights,
+		"fixPlan":       fixPlan,
+		"issueDetails":  issues,
+		"signalLexicon": signalLexicon(aReviews),
+		"words":         topWords(aReviews, 48),
+		"iosWords":      topWords(iReviews, 24),
+		"lengthBuckets": lengthBuckets(aReviews),
+		"versions":      versionTop(aReviews, 12),
+		"iosVersions":   versionTop(iReviews, 8),
+		"iosThemes":     themeCounts(iReviews),
+		"daily":         daily(aReviews),
+		"reviews":       all,
+		"crossPlatform": cross,
+		"months":        monthBuckets(monthSource),
+	}
+}
+
+func daily(reviews []store.Review) []map[string]any {
+	m := map[string]int{}
+	for _, r := range reviews {
+		if len(r.Date) < 10 {
+			continue
+		}
+		m[r.Date[:10]]++
+	}
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	out := make([]map[string]any, 0, len(keys))
+	for _, k := range keys {
+		out = append(out, map[string]any{"date": k, "count": m[k]})
+	}
+	return out
+}
+
+func rangeWindow(key string, now time.Time) (from, to time.Time, label string) {
+	to = now
+	switch strings.ToLower(key) {
+	case "1d", "day":
+		from = now.AddDate(0, 0, -1)
+		label = "Last 1 day"
+	case "7d", "week":
+		from = now.AddDate(0, 0, -7)
+		label = "Last 7 days"
+	case "30d", "month":
+		from = now.AddDate(0, 0, -30)
+		label = "Last 30 days"
+	case "90d", "quarter":
+		from = now.AddDate(0, 0, -90)
+		label = "Last quarter (90 days)"
+	case "365d", "year":
+		from = now.AddDate(0, 0, -365)
+		label = "Last year"
+	case "monthwise", "by-month":
+		// full history; UI uses months list
+		from = time.Time{}
+		label = "Month-wise (all months)"
+	default: // all
+		from = time.Time{}
+		label = "All available data"
+	}
+	return from, to, label
+}
+
+func filterReviews(dst []store.Review, b *store.ReviewBundle, from, to time.Time) []store.Review {
+	if b == nil {
+		return dst
+	}
+	for _, r := range b.Reviews {
+		if r.Score != 1 && r.Score != 2 {
+			continue
+		}
+		if !from.IsZero() || !to.IsZero() {
+			ts, err := time.Parse(time.RFC3339, r.Date)
+			if err != nil {
+				ts, _ = time.Parse("2006-01-02", r.Date)
+			}
+			if !ts.IsZero() {
+				if !from.IsZero() && ts.Before(from) {
+					continue
+				}
+				if !to.IsZero() && ts.After(to) {
+					continue
+				}
+			}
+		}
+		dst = append(dst, r)
+	}
+	return dst
+}
+
+func tagReviews(list []store.Review) {
+	for i := range list {
+		tags := categorize(strings.TrimSpace(list[i].Title + " " + list[i].Text))
+		list[i].Tags = tags
+		list[i].Primary = tags[0]
+		list[i].PrimaryName = nameOf(tags[0])
+		if len(list[i].Date) >= 10 {
+			list[i].Date = list[i].Date[:10]
+		}
+	}
+}
+
+func buildIssues(reviews []store.Review) []map[string]any {
+	byPrimary := map[string][]store.Review{}
+	for _, r := range reviews {
+		byPrimary[r.Primary] = append(byPrimary[r.Primary], r)
+	}
+	out := []map[string]any{}
+	for _, c := range categories {
+		rows := byPrimary[c.ID]
+		one, two := scoreSplit(rows)
+		evidence := evidenceQuotes(rows, 6)
+		slim := make([]map[string]any, 0, len(rows))
+		for _, r := range rows {
+			slim = append(slim, map[string]any{
+				"id": r.ID, "score": r.Score, "date": r.Date, "userName": r.UserName,
+				"thumbsUp": r.ThumbsUp, "version": r.Version, "text": r.Text, "platform": r.Platform,
+			})
+		}
+		out = append(out, map[string]any{
+			"id": c.ID, "name": c.Name, "severity": c.Severity, "summary": c.Summary, "ownerHint": c.Owner,
+			"primaryCount": len(rows), "oneStar": one, "twoStar": two,
+			"pctPrimary": pct(len(rows), len(reviews)), "multiCount": len(rows),
+			"rootCauses": defaultRootCauses(c.ID), "howToVerify": defaultVerify(c.ID),
+			"doneWhen": defaultDone(c.ID), "telemetry": defaultTelemetry(c.ID),
+			"evidence": evidence, "reviews": slim,
+		})
+	}
+	// other
+	rows := byPrimary["other"]
+	one, two := scoreSplit(rows)
+	out = append(out, map[string]any{
+		"id": "other", "name": nameOf("other"), "severity": "P2", "summary": "Unclear / general dissatisfaction.",
+		"ownerHint": "Product", "primaryCount": len(rows), "oneStar": one, "twoStar": two,
+		"pctPrimary": pct(len(rows), len(reviews)), "multiCount": len(rows),
+		"rootCauses": []string{"Unstructured feedback"}, "howToVerify": []string{"Sample weekly"},
+		"doneWhen": []string{"Other share declines"}, "telemetry": []string{"review_other_rate"},
+		"evidence": evidenceQuotes(rows, 4), "reviews": []any{},
+	})
+	sort.Slice(out, func(i, j int) bool {
+		return out[i]["primaryCount"].(int) > out[j]["primaryCount"].(int)
+	})
+	return out
+}
+
+func buildFixPlan(issues []map[string]any) []map[string]any {
+	want := []string{"network_errors", "login_auth", "crash_stability", "update_install", "cards", "upi_payments", "ux_performance"}
+	byID := map[string]map[string]any{}
+	for _, is := range issues {
+		byID[is["id"].(string)] = is
+	}
+	out := []map[string]any{}
+	for _, id := range want {
+		is := byID[id]
+		if is == nil {
+			continue
+		}
+		out = append(out, map[string]any{
+			"id": "fix-" + id, "issueId": id, "priority": is["severity"], "theme": is["name"],
+			"title": is["name"], "reviews": is["primaryCount"],
+			"rootCauses": is["rootCauses"], "howToVerify": is["howToVerify"],
+			"telemetry": is["telemetry"], "evidence": is["evidence"],
+			"actions": [][]string{
+				{is["ownerHint"].(string), "Investigate and ship fix", "Metric improves for 2 release cycles"},
+				{"QA", "Verify critical journeys", "No P0 repro on latest build"},
+			},
+		})
+	}
+	return out
+}
+
+func buildInsights(issues []map[string]any, total int) []map[string]any {
+	find := func(id string) map[string]any {
+		for _, is := range issues {
+			if is["id"] == id {
+				return is
+			}
+		}
+		return map[string]any{"pctPrimary": 0}
+	}
+	net, login, crash := find("network_errors"), find("login_auth"), find("crash_stability")
+	rel := toFloat(net["pctPrimary"]) + toFloat(login["pctPrimary"]) + toFloat(crash["pctPrimary"])
+	return []map[string]any{
+		{"title": "Reliability still blocks the funnel", "body": "Network, crash, and login remain the dominant primary themes (" + trimFloat(rel) + "% combined). Fix open → login before feature polish."},
+		{"title": "Version-tagged complaints concentrate on latest builds", "body": "Use the Versions section and explorer version filter to isolate regressions by release."},
+		{"title": "Same themes appear on iOS", "body": "Treat login/crash/network as shared mobile platform work, not Android-only."},
+	}
+}
+
+func themeCounts(reviews []store.Review) []map[string]any {
+	m := map[string]*struct {
+		ID, Name       string
+		Count, One, Two int
+	}{}
+	for _, r := range reviews {
+		id := r.Primary
+		if id == "" {
+			id = "other"
+		}
+		if m[id] == nil {
+			m[id] = &struct {
+				ID, Name       string
+				Count, One, Two int
+			}{ID: id, Name: nameOf(id)}
+		}
+		m[id].Count++
+		if r.Score == 1 {
+			m[id].One++
+		} else {
+			m[id].Two++
+		}
+	}
+	out := make([]map[string]any, 0, len(m))
+	for _, v := range m {
+		out = append(out, map[string]any{"id": v.ID, "name": v.Name, "count": v.Count, "one": v.One, "two": v.Two})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i]["count"].(int) > out[j]["count"].(int) })
+	return out
+}
+
+func versionTop(reviews []store.Review, n int) []map[string]any {
+	m := map[string]int{}
+	for _, r := range reviews {
+		v := r.Version
+		if v == "" {
+			v = "unknown"
+		}
+		m[v]++
+	}
+	type kv struct {
+		k string
+		v int
+	}
+	arr := make([]kv, 0, len(m))
+	for k, v := range m {
+		arr = append(arr, kv{k, v})
+	}
+	sort.Slice(arr, func(i, j int) bool { return arr[i].v > arr[j].v })
+	if len(arr) > n {
+		arr = arr[:n]
+	}
+	out := make([]map[string]any, 0, len(arr))
+	for _, x := range arr {
+		out = append(out, map[string]any{"version": x.k, "count": x.v, "pct": pct(x.v, len(reviews))})
+	}
+	return out
+}
+
+func weekly(reviews []store.Review) []map[string]any {
+	m := map[string]int{}
+	for _, r := range reviews {
+		if len(r.Date) < 10 {
+			continue
+		}
+		t, err := time.Parse("2006-01-02", r.Date[:10])
+		if err != nil {
+			continue
+		}
+		// week start Monday
+		weekday := int(t.Weekday())
+		if weekday == 0 {
+			weekday = 7
+		}
+		start := t.AddDate(0, 0, -(weekday - 1))
+		key := start.Format("2006-01-02")
+		m[key]++
+	}
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	out := make([]map[string]any, 0, len(keys))
+	for _, k := range keys {
+		out = append(out, map[string]any{"weekStart": k, "count": m[k]})
+	}
+	return out
+}
+
+func monthBuckets(reviews []store.Review) []map[string]any {
+	m := map[string]int{}
+	for _, r := range reviews {
+		if len(r.Date) >= 7 {
+			m[r.Date[:7]]++
+		}
+	}
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool { return keys[i] > keys[j] })
+	out := make([]map[string]any, 0, len(keys))
+	for _, k := range keys {
+		out = append(out, map[string]any{"month": k, "count": m[k]})
+	}
+	return out
+}
+
+func topWords(reviews []store.Review, n int) []map[string]any {
+	stop := map[string]bool{}
+	for _, w := range strings.Fields(`the a an and or but is are was were be been being to of in on for with as at by from this that it i my me we our you your they them their not no yes so if then than very just also only more most all any some can could would should will have has had do does did get got into over after before about when what which who how why hdfc bank app banking mobile money time even still now like make use using used`) {
+		stop[w] = true
+	}
+	counts := map[string]int{}
+	for _, r := range reviews {
+		seen := map[string]bool{}
+		fields := strings.Fields(strings.ToLower(regexp.MustCompile(`[^a-z0-9\s']+`).ReplaceAllString(r.Text, " ")))
+		for _, w := range fields {
+			if len(w) <= 3 || stop[w] || seen[w] {
+				continue
+			}
+			seen[w] = true
+			counts[w]++
+		}
+	}
+	type kv struct {
+		k string
+		v int
+	}
+	arr := make([]kv, 0, len(counts))
+	for k, v := range counts {
+		arr = append(arr, kv{k, v})
+	}
+	sort.Slice(arr, func(i, j int) bool { return arr[i].v > arr[j].v })
+	if len(arr) > n {
+		arr = arr[:n]
+	}
+	out := make([]map[string]any, 0, len(arr))
+	for _, x := range arr {
+		out = append(out, map[string]any{"word": x.k, "count": x.v})
+	}
+	return out
+}
+
+func lengthBuckets(reviews []store.Review) map[string]any {
+	short, med, long := 0, 0, 0
+	for _, r := range reviews {
+		n := len(r.Text)
+		if n < 80 {
+			short++
+		} else if n < 250 {
+			med++
+		} else {
+			long++
+		}
+	}
+	return map[string]any{"all": map[string]int{"short": short, "medium": med, "long": long}}
+}
+
+func signalLexicon(reviews []store.Review) []map[string]any {
+	pairs := []struct{ Name, Pat string }{
+		{"Slow / loading", `\bslow\b|\bloading\b`},
+		{"Crash / freeze", `\bcrash|\bfreeze|\bfreezing`},
+		{"Login / MPIN", `\blogin\b|\bmpin\b|\botp\b`},
+		{"UPI", `\bupi\b`},
+		{"Update", `\bupdate\b`},
+	}
+	out := []map[string]any{}
+	for _, p := range pairs {
+		re := regexp.MustCompile(`(?i)` + p.Pat)
+		n := 0
+		for _, r := range reviews {
+			if re.MatchString(r.Text) {
+				n++
+			}
+		}
+		out = append(out, map[string]any{"name": p.Name, "count": n, "pct": pct(n, len(reviews))})
+	}
+	return out
+}
+
+func replyStats(reviews []store.Review) map[string]any {
+	with := 0
+	generic := 0
+	re := regexp.MustCompile(`(?i)regret the inconvenience|emailing us at support|write to us`)
+	samples := []map[string]any{}
+	for _, r := range reviews {
+		if strings.TrimSpace(r.ReplyText) == "" {
+			continue
+		}
+		with++
+		if re.MatchString(r.ReplyText) {
+			generic++
+		}
+		if len(samples) < 5 && len(r.ReplyText) > 40 {
+			samples = append(samples, map[string]any{
+				"score": r.Score, "date": r.Date,
+				"review": trim(r.Text, 160), "reply": trim(r.ReplyText, 200),
+			})
+		}
+	}
+	return map[string]any{
+		"withReply": with, "withReplyPct": pct(with, len(reviews)),
+		"genericTemplatePct": pct(generic, max(with, 1)), "sampleReplies": samples,
+	}
+}
+
+func versionCoverage(a, i []store.Review) map[string]any {
+	aw := 0
+	for _, r := range a {
+		if r.Version != "" {
+			aw++
+		}
+	}
+	iw := 0
+	for _, r := range i {
+		if r.Version != "" {
+			iw++
+		}
+	}
+	return map[string]any{
+		"androidWithVersion": aw, "androidWithVersionPct": pct(aw, max(len(a), 1)),
+		"iosWithVersion": iw, "iosWithVersionPct": pct(iw, max(len(i), 1)),
+		"deviceModelAvailable": false,
+		"deviceModelNote":      "Device model + Android OS require Play Console credentials.",
+	}
+}
+
+func evidenceQuotes(reviews []store.Review, n int) []map[string]any {
+	cp := append([]store.Review{}, reviews...)
+	sort.Slice(cp, func(i, j int) bool { return len(cp[i].Text) > len(cp[j].Text) })
+	out := []map[string]any{}
+	for _, r := range cp {
+		if len(r.Text) < 40 {
+			continue
+		}
+		out = append(out, map[string]any{"score": r.Score, "date": r.Date, "thumbsUp": r.ThumbsUp, "text": trim(r.Text, 280)})
+		if len(out) >= n {
+			break
+		}
+	}
+	return out
+}
+
+func scoreSplit(reviews []store.Review) (one, two int) {
+	for _, r := range reviews {
+		if r.Score == 1 {
+			one++
+		} else if r.Score == 2 {
+			two++
+		}
+	}
+	return
+}
+
+func filterScore(reviews []store.Review, score int) []store.Review {
+	out := []store.Review{}
+	for _, r := range reviews {
+		if r.Score == score {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+func pctMention(reviews []store.Review, pat string) float64 {
+	re := regexp.MustCompile(pat)
+	n := 0
+	for _, r := range reviews {
+		if re.MatchString(r.Text) {
+			n++
+		}
+	}
+	return pct(n, max(len(reviews), 1))
+}
+
+func pct(n, d int) float64 {
+	if d == 0 {
+		return 0
+	}
+	return float64(int(float64(n)*1000/float64(d))) / 10
+}
+
+func pick(b *store.ReviewBundle, f func(*store.ReviewBundle) string, def string) string {
+	if b == nil {
+		return def
+	}
+	if v := f(b); v != "" {
+		return v
+	}
+	return def
+}
+func pickF(b *store.ReviewBundle, f func(*store.ReviewBundle) float64) float64 {
+	if b == nil {
+		return 0
+	}
+	return f(b)
+}
+func pickI(b *store.ReviewBundle, f func(*store.ReviewBundle) int) int {
+	if b == nil {
+		return 0
+	}
+	return f(b)
+}
+func first(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
+}
+func firstF(a, b float64) float64 {
+	if a != 0 {
+		return a
+	}
+	return b
+}
+func lookbackDays(from, to time.Time, android *store.ReviewBundle) int {
+	if !from.IsZero() {
+		return int(to.Sub(from).Hours()/24) + 1
+	}
+	if android != nil && android.Days > 0 {
+		return android.Days
+	}
+	return 200
+}
+func toFloat(v any) float64 {
+	switch t := v.(type) {
+	case float64:
+		return t
+	case int:
+		return float64(t)
+	default:
+		return 0
+	}
+}
+func trimFloat(v float64) string {
+	s := strings.TrimRight(strings.TrimRight(formatFloat(v), "0"), ".")
+	if s == "" || s == "-" {
+		return "0"
+	}
+	return s
+}
+
+func formatFloat(v float64) string {
+	return strconv.FormatFloat(v, 'f', 1, 64)
+}
+
+func trim(s string, n int) string {
+	s = strings.TrimSpace(s)
+	if len(s) <= n {
+		return s
+	}
+	return s[:n] + "…"
+}
+
+func max(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func defaultRootCauses(id string) []string {
+	m := map[string][]string{
+		"network_errors":   {"False negative network detection", "Slow bootstrap APIs", "Missing request timeouts"},
+		"login_auth":       {"Session invalidation loops", "Biometric/MPIN edge cases", "OTP delivery delays"},
+		"crash_stability":  {"Startup race conditions", "Native crash on specific devices", "ANR on main thread I/O"},
+		"update_install":   {"Forced update failures", "Migration bugs after upgrade"},
+		"cards":            {"PIN set/reset friction", "Rewards CTA gaps"},
+		"upi_payments":     {"Pending vs failed ambiguity", "Opaque NPCI error mapping"},
+		"ux_performance":   {"Heavy home render", "Confusing navigation"},
+		"customer_support": {"No ticket status", "Generic replies"},
+	}
+	if v, ok := m[id]; ok {
+		return v
+	}
+	return []string{"TBD from telemetry"}
+}
+
+func defaultVerify(id string) []string {
+	return []string{"Reproduce on latest release", "Compare before/after metrics", "Device matrix smoke"}
+}
+
+func defaultDone(id string) []string {
+	return []string{"Primary theme share drops for 2 cycles", "No P0 repro in QA"}
+}
+
+func defaultTelemetry(id string) []string {
+	m := map[string][]string{
+		"network_errors":  {"startup_to_login_ms", "home_api_p95", "typed_error_code"},
+		"login_auth":      {"auth_fail_reason", "biometric_fail_rate", "mpin_fail_rate"},
+		"crash_stability": {"crash_free_users", "anr_rate", "open_fail_rate"},
+		"update_install":  {"upgrade_success_rate", "post_update_crash_rate"},
+		"cards":           {"card_pin_set_success", "billpay_stale_pending"},
+		"upi_payments":    {"upi_pending_ttl", "upi_terminal_state_rate"},
+		"ux_performance":  {"home_tti_ms", "task_completion_rate"},
+		"customer_support": {"ticket_created_from_app", "outage_banner_impressions"},
+	}
+	if v, ok := m[id]; ok {
+		return v
+	}
+	return []string{"review_theme_rate"}
+}

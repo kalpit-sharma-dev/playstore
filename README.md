@@ -13,6 +13,23 @@ Public **1-star and 2-star reviews with comments** for:
 - **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
 - **`hdfc-reviews/low-star.csv`** — Android comments
 - **`hdfc-reviews/ios-low-star.csv`** — iOS comments (public API)
+- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (daily fetch, PVC-safe data, import API)
+
+---
+
+## Go host (recommended for shared URL / Kubernetes)
+
+One binary serves the same UI, refreshes Android + iOS daily, and keeps review files on a durable `DATA_DIR` (mount a PVC so pod restarts do not wipe history). Optional AES-at-rest encryption and admin-token import/refresh.
+
+```bash
+cd hdfc-reviews
+go build -o hdfc-reviews ./cmd/hdfc-reviews
+export DATA_DIR=./data SEED_DIR=. ADMIN_TOKEN=change-me ADDR=:8080
+./hdfc-reviews
+# open http://localhost:8080/  — time filters: 1 day / week / month / quarter / year / month-wise
+```
+
+Docker / K8s examples: `hdfc-reviews/Dockerfile`, `hdfc-reviews/deploy/k8s.yaml`. Full API notes: **`hdfc-reviews/GO-HOST.md`**.
 
 ---
 
@@ -88,6 +105,9 @@ Public Play already includes **developer replies** and **app version**. Device m
 | File | Description |
 |------|-------------|
 | `dashboard.html` | Full intelligence + platforms + fix playbook UI |
+| `cmd/hdfc-reviews` | Go single-binary host (API + daily fetch + durable store) |
+| `GO-HOST.md` | Env vars, import/refresh API, K8s PVC notes |
+| `deploy/k8s.yaml` | Example Deployment + PVC + Secret |
 | `rebuild.mjs` | Cross-platform rebuild script (Windows + Mac) |
 | `rebuild.cmd` / `rebuild.sh` | Thin wrappers for Windows / Mac |
 | `low-star.json` / `low-star-200d.json` | Android raw reviews |

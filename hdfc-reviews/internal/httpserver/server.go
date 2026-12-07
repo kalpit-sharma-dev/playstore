@@ -1,0 +1,271 @@
+package httpserver
+
+import (
+	"encoding/json"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/analyze"
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/config"
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/fetch"
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/store"
+)
+
+type Server struct {
+	cfg    config.Config
+	store  *store.Store
+	shell  string
+	mu     sync.Mutex // refresh lock
+	logger *log.Logger
+}
+
+func New(cfg config.Config, st *store.Store, dashboardShell string) *Server {
+	return &Server{
+		cfg:    cfg,
+		store:  st,
+		shell:  dashboardShell,
+		logger: log.New(os.Stdout, "[http] ", log.LstdFlags|log.Lmsgprefix),
+	}
+}
+
+func (s *Server) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", s.handleIndex)
+	mux.HandleFunc("/healthz", s.handleHealth)
+	mux.HandleFunc("/api/health", s.handleHealth)
+	mux.HandleFunc("/api/meta", s.handleMeta)
+	mux.HandleFunc("/api/dashboard", s.handleDashboard)
+	mux.HandleFunc("/api/import", s.handleImport)
+	mux.HandleFunc("/api/refresh", s.handleRefresh)
+	return withSecurityHeaders(mux)
+}
+
+func withSecurityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+		w.Header().Set("X-Frame-Options", "DENY")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
+	meta := s.store.Meta()
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":           true,
+		"updatedAt":    meta.UpdatedAt,
+		"lastFetchAt":  meta.LastFetchAt,
+		"androidCount": meta.AndroidCount,
+		"iosCount":     meta.IOSCount,
+		"encrypted":    meta.Encrypted,
+	})
+}
+
+func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	writeJSON(w, http.StatusOK, s.store.Meta())
+}
+
+func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if !s.cfg.AllowPublicRead {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
+	rangeKey := r.URL.Query().Get("range")
+	if rangeKey == "" {
+		rangeKey = "all"
+	}
+	month := r.URL.Query().Get("month")
+	payload := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), rangeKey, month)
+	writeJSON(w, http.StatusOK, payload)
+}
+
+func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	rangeKey := r.URL.Query().Get("range")
+	if rangeKey == "" {
+		rangeKey = "all"
+	}
+	month := r.URL.Query().Get("month")
+	payload := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), rangeKey, month)
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		http.Error(w, "encode failed", http.StatusInternalServerError)
+		return
+	}
+	html := strings.Replace(s.shell, "__DASHBOARD_JSON__", string(raw), 1)
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = w.Write([]byte(html))
+}
+
+func (s *Server) handleImport(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if !s.authorize(r) {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+	defer r.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(r.Body, 64<<20))
+	if err != nil {
+		http.Error(w, "read failed", http.StatusBadRequest)
+		return
+	}
+	var payload store.ImportPayload
+	if err := json.Unmarshal(body, &payload); err != nil {
+		http.Error(w, "invalid JSON: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+	// Prefer explicit android/ios wrappers; otherwise accept a bare ReviewBundle
+	// (same shape as low-star.json / ios-low-star.json) or a top-level reviews array.
+	if payload.Android == nil && payload.IOS == nil {
+		var bundle store.ReviewBundle
+		if err := json.Unmarshal(body, &bundle); err == nil && len(bundle.Reviews) > 0 {
+			switch strings.ToLower(bundle.Platform) {
+			case "ios":
+				payload.IOS = &bundle
+				payload.Reviews = nil
+			case "android":
+				payload.Android = &bundle
+				payload.Reviews = nil
+			default:
+				// Heuristic: Play dumps omit platform; Apple dumps set platform=ios.
+				if strings.Contains(strings.ToLower(bundle.AppID.String()), "hdfcbank") || strings.Contains(bundle.AppID.String(), ".") {
+					payload.Android = &bundle
+					payload.Reviews = nil
+				} else if bundle.AppID.String() != "" {
+					payload.IOS = &bundle
+					payload.Reviews = nil
+				}
+			}
+		}
+	}
+	if err := s.store.Import(payload); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "meta": s.store.Meta()})
+}
+
+func (s *Server) handleRefresh(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if !s.authorize(r) {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+	if err := s.RefreshNow(); err != nil {
+		http.Error(w, err.Error(), http.StatusBadGateway)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "meta": s.store.Meta()})
+}
+
+func (s *Server) authorize(r *http.Request) bool {
+	if s.cfg.AdminToken == "" {
+		// fail closed for mutating routes when no token configured
+		return false
+	}
+	got := r.Header.Get("X-Admin-Token")
+	if got == "" {
+		got = r.URL.Query().Get("token")
+	}
+	return got != "" && got == s.cfg.AdminToken
+}
+
+// RefreshNow fetches Android + iOS and merges into the durable store.
+func (s *Server) RefreshNow() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	s.logger.Printf("refresh start lookback=%dd", s.cfg.LookbackDays)
+	var errs []string
+
+	android, err := fetch.FetchAndroid(fetch.AndroidOptions{
+		AppID:   s.cfg.AndroidAppID,
+		Lang:    s.cfg.Lang,
+		Country: s.cfg.Country,
+		Days:    s.cfg.LookbackDays,
+	})
+	if err != nil {
+		errs = append(errs, "android: "+err.Error())
+		s.logger.Printf("android fetch failed: %v", err)
+	} else if _, err := s.store.MergeReviews("android", android.Reviews, android); err != nil {
+		errs = append(errs, "android save: "+err.Error())
+	} else {
+		s.logger.Printf("android refresh ok count=%d", len(android.Reviews))
+	}
+
+	ios, err := fetch.FetchIOS(fetch.IOSOptions{
+		AppID:   s.cfg.IOSAppID,
+		Country: s.cfg.Country,
+		Days:    s.cfg.LookbackDays,
+	})
+	if err != nil {
+		errs = append(errs, "ios: "+err.Error())
+		s.logger.Printf("ios fetch failed: %v", err)
+	} else if _, err := s.store.MergeReviews("ios", ios.Reviews, ios); err != nil {
+		errs = append(errs, "ios save: "+err.Error())
+	} else {
+		s.logger.Printf("ios refresh ok count=%d", len(ios.Reviews))
+	}
+
+	var fetchErr error
+	if len(errs) > 0 {
+		fetchErr = errJoin(errs)
+	}
+	_ = s.store.SetFetchResult(fetchErr)
+	return fetchErr
+}
+
+func errJoin(parts []string) error {
+	return &joinedError{parts: parts}
+}
+
+type joinedError struct{ parts []string }
+
+func (e *joinedError) Error() string { return strings.Join(e.parts, "; ") }
+
+func writeJSON(w http.ResponseWriter, code int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(code)
+	enc := json.NewEncoder(w)
+	enc.SetEscapeHTML(false)
+	_ = enc.Encode(v)
+}
+
+// ListenAndServe starts the HTTP server.
+func (s *Server) ListenAndServe() error {
+	srv := &http.Server{
+		Addr:              s.cfg.Addr,
+		Handler:           s.Handler(),
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	s.logger.Printf("listening on %s (DATA_DIR=%s)", s.cfg.Addr, s.cfg.DataDir)
+	return srv.ListenAndServe()
+}
