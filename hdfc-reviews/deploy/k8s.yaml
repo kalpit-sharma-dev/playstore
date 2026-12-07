@@ -71,6 +71,8 @@ spec:
             # Optional — defaults shown
             - name: ADDR
               value: ":8080"
+            - name: BASE_PATH
+              value: /rating
             - name: SEED_DIR
               value: /seed
             - name: ALLOW_PUBLIC_READ

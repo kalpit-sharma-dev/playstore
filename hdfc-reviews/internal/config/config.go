@@ -3,11 +3,13 @@ package config
 import (
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
 type Config struct {
 	Addr            string
+	BasePath        string // e.g. "/rating" (no trailing slash); empty = root
 	DataDir         string
 	AdminToken      string
 	EncryptionKey   string // optional 32-byte key or passphrase for at-rest encryption
@@ -24,6 +26,7 @@ type Config struct {
 func FromEnv() Config {
 	return Config{
 		Addr:            getenv("ADDR", ":8080"),
+		BasePath:        normalizeBasePath(getenv("BASE_PATH", "/rating")),
 		DataDir:         getenv("DATA_DIR", "./data"),
 		AdminToken:      os.Getenv("ADMIN_TOKEN"),
 		EncryptionKey:   os.Getenv("DATA_ENCRYPTION_KEY"),
@@ -36,6 +39,18 @@ func FromEnv() Config {
 		AllowPublicRead: getenv("ALLOW_PUBLIC_READ", "true") == "true",
 		SeedDir:         getenv("SEED_DIR", "."),
 	}
+}
+
+// normalizeBasePath returns "" for root, or "/rating" style (leading slash, no trailing slash).
+func normalizeBasePath(p string) string {
+	p = strings.TrimSpace(p)
+	if p == "" || p == "/" {
+		return ""
+	}
+	if !strings.HasPrefix(p, "/") {
+		p = "/" + p
+	}
+	return strings.TrimRight(p, "/")
 }
 
 func getenv(k, def string) string {

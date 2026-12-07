@@ -9,6 +9,7 @@ LABEL maintainer="mobilebanking" releaseversion="1.0" applicationame="hdfc-revie
 USER moban
 EXPOSE 8080
 ENV ADDR=:8080 \
+    BASE_PATH=/rating \
     DATA_DIR=/data \
     SEED_DIR=/seed \
     ALLOW_PUBLIC_READ=true \

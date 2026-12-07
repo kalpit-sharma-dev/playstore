@@ -846,6 +846,7 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 
 <script id="dashboard-data" type="application/json">__DASHBOARD_JSON__</script>
 <script>
+window.__BASE_PATH__ = "__BASE_PATH_VALUE__";
 const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
 const m = DATA.meta;
 const x = DATA.crossPlatform || {};
@@ -1509,7 +1510,8 @@ sections.forEach(id => { const el = document.getElementById(id); if (el) io.obse
       const p = new URLSearchParams(location.search);
       p.set('range', btn.dataset.range);
       if (btn.dataset.range !== 'monthwise') p.delete('month');
-      location.search = p.toString();
+      const base = (window.__BASE_PATH__ || '') + '/';
+      location.href = base + '?' + p.toString();
     });
   });
   const sel = document.getElementById('monthSelect');
@@ -1525,7 +1527,8 @@ sections.forEach(id => { const el = document.getElementById(id); if (el) io.obse
         const p = new URLSearchParams(location.search);
         p.set('range', 'monthwise');
         if (sel.value) p.set('month', sel.value); else p.delete('month');
-        location.search = p.toString();
+        const base = (window.__BASE_PATH__ || '') + '/';
+        location.href = base + '?' + p.toString();
       });
     }
   }

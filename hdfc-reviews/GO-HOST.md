@@ -29,7 +29,7 @@ export ADDR=:8080
 ./hdfc-reviews
 ```
 
-Open `http://localhost:8080/` — anyone can read. Time filters: 1 day / week / month / quarter / year / all / month-wise.
+Open `http://localhost:8080/rating/` — anyone can read (default `BASE_PATH=/rating`). Time filters: 1 day / week / month / quarter / year / all / month-wise. Set `BASE_PATH=/` to serve at root.
 
 ### Daily refresh
 
@@ -54,12 +54,14 @@ Bare bundles without a wrapper are accepted when `platform` is `android` or `ios
 
 | Method | Path | Auth | Notes |
 |--------|------|------|-------|
-| GET | `/` | public | Dashboard HTML with injected filtered data (`?range=` / `?month=`) |
-| GET | `/api/dashboard?range=30d` | public | JSON payload used by the UI |
-| GET | `/api/meta` | public | Store metadata |
-| GET | `/healthz` | public | Liveness |
-| POST | `/api/refresh` | `X-Admin-Token` | Fetch Android + iOS now |
-| POST | `/api/import` | `X-Admin-Token` | Load external JSON |
+| GET | `{BASE_PATH}/` | public | Dashboard HTML with injected filtered data (`?range=` / `?month=`) |
+| GET | `{BASE_PATH}/api/dashboard?range=30d` | public | JSON payload used by the UI |
+| GET | `{BASE_PATH}/api/meta` | public | Store metadata |
+| GET | `{BASE_PATH}/healthz` (and `/healthz`) | public | Liveness |
+| POST | `{BASE_PATH}/api/refresh` | `X-Admin-Token` | Fetch Android + iOS now |
+| POST | `{BASE_PATH}/api/import` | `X-Admin-Token` | Load external JSON |
+
+Default `BASE_PATH` is `/rating`, so the UI is at `/rating/`.
 
 `range` values: `1d`, `7d`, `30d`, `90d`, `365d`, `all`, `monthwise`. Optional `month=YYYY-MM` with `monthwise`.
 
@@ -88,6 +90,8 @@ env:
   # Optional — defaults shown
   - name: ADDR
     value: ":8080"
+  - name: BASE_PATH
+    value: /rating
   - name: SEED_DIR
     value: /seed
   - name: ALLOW_PUBLIC_READ
@@ -112,6 +116,7 @@ env:
 | `ADMIN_TOKEN` | _(empty)_ | Required for `POST /api/import` and `POST /api/refresh` |
 | `DATA_ENCRYPTION_KEY` | _(empty)_ | Optional AES-GCM passphrase |
 | `ADDR` | `:8080` | Listen address |
+| `BASE_PATH` | `/rating` | URL prefix for UI + API (`/` or empty = root) |
 | `SEED_DIR` | `.` | Seeds `low-star.json` / `ios-low-star.json` when store empty |
 | `ALLOW_PUBLIC_READ` | `true` | Public dashboard + `/api/dashboard` |
 | `REFRESH_EVERY` | `24h` | Daily fetch interval |
@@ -125,7 +130,7 @@ env:
 
 See `deploy/k8s.yaml` (includes the full `env` block above). Mount a PVC at `/data` so pod restarts keep review files. Set `ADMIN_TOKEN` and `DATA_ENCRYPTION_KEY` via Secret. Optionally seed via a ConfigMap mounted at `/seed`.
 
-Open the dashboard at the Service/Ingress root: `http://<host>/` (or `http://<host>/?range=30d`).
+Open the dashboard at: `http://<host>/rating/` (or `http://<host>/rating/?range=30d`).
 
 ## Persistence after pod redeploy
 

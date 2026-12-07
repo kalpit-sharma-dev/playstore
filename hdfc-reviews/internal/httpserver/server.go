@@ -37,14 +37,34 @@ func New(cfg config.Config, st *store.Store, dashboardShell string) *Server {
 
 func (s *Server) Handler() http.Handler {
 	r := mux.NewRouter()
-	r.HandleFunc("/", s.handleIndex).Methods(http.MethodGet)
-	r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
-	r.HandleFunc("/api/health", s.handleHealth).Methods(http.MethodGet)
-	r.HandleFunc("/api/meta", s.handleMeta).Methods(http.MethodGet)
-	r.HandleFunc("/api/dashboard", s.handleDashboard).Methods(http.MethodGet)
-	r.HandleFunc("/api/import", s.handleImport).Methods(http.MethodPost)
-	r.HandleFunc("/api/refresh", s.handleRefresh).Methods(http.MethodPost)
+	base := s.cfg.BasePath // "" or "/rating"
+
+	root := r
+	if base != "" {
+		// /rating -> /rating/
+		r.HandleFunc(base, func(w http.ResponseWriter, req *http.Request) {
+			http.Redirect(w, req, base+"/"+querySuffix(req), http.StatusFound)
+		}).Methods(http.MethodGet)
+		root = r.PathPrefix(base).Subrouter()
+		// Keep bare /healthz for kube probes that hit the pod directly
+		r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
+	}
+
+	root.HandleFunc("/", s.handleIndex).Methods(http.MethodGet)
+	root.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
+	root.HandleFunc("/api/health", s.handleHealth).Methods(http.MethodGet)
+	root.HandleFunc("/api/meta", s.handleMeta).Methods(http.MethodGet)
+	root.HandleFunc("/api/dashboard", s.handleDashboard).Methods(http.MethodGet)
+	root.HandleFunc("/api/import", s.handleImport).Methods(http.MethodPost)
+	root.HandleFunc("/api/refresh", s.handleRefresh).Methods(http.MethodPost)
 	return withSecurityHeaders(r)
+}
+
+func querySuffix(r *http.Request) string {
+	if r.URL.RawQuery == "" {
+		return ""
+	}
+	return "?" + r.URL.RawQuery
 }
 
 func withSecurityHeaders(next http.Handler) http.Handler {
@@ -99,6 +119,7 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	html := strings.Replace(s.shell, "__DASHBOARD_JSON__", string(raw), 1)
+	html = strings.ReplaceAll(html, "__BASE_PATH_VALUE__", s.cfg.BasePath)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	_, _ = w.Write([]byte(html))
