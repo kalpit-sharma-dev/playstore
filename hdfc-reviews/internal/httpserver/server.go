@@ -10,6 +10,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gorilla/mux"
+
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/analyze"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/config"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/fetch"
@@ -34,15 +36,15 @@ func New(cfg config.Config, st *store.Store, dashboardShell string) *Server {
 }
 
 func (s *Server) Handler() http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", s.handleIndex)
-	mux.HandleFunc("/healthz", s.handleHealth)
-	mux.HandleFunc("/api/health", s.handleHealth)
-	mux.HandleFunc("/api/meta", s.handleMeta)
-	mux.HandleFunc("/api/dashboard", s.handleDashboard)
-	mux.HandleFunc("/api/import", s.handleImport)
-	mux.HandleFunc("/api/refresh", s.handleRefresh)
-	return withSecurityHeaders(mux)
+	r := mux.NewRouter()
+	r.HandleFunc("/", s.handleIndex).Methods(http.MethodGet)
+	r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
+	r.HandleFunc("/api/health", s.handleHealth).Methods(http.MethodGet)
+	r.HandleFunc("/api/meta", s.handleMeta).Methods(http.MethodGet)
+	r.HandleFunc("/api/dashboard", s.handleDashboard).Methods(http.MethodGet)
+	r.HandleFunc("/api/import", s.handleImport).Methods(http.MethodPost)
+	r.HandleFunc("/api/refresh", s.handleRefresh).Methods(http.MethodPost)
+	return withSecurityHeaders(r)
 }
 
 func withSecurityHeaders(next http.Handler) http.Handler {
@@ -67,18 +69,10 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	writeJSON(w, http.StatusOK, s.store.Meta())
 }
 
 func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	if !s.cfg.AllowPublicRead {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return
@@ -93,14 +87,6 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		return
-	}
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	rangeKey := r.URL.Query().Get("range")
 	if rangeKey == "" {
 		rangeKey = "all"
@@ -119,10 +105,6 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleImport(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	if !s.authorize(r) {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
@@ -170,10 +152,6 @@ func (s *Server) handleImport(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleRefresh(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	if !s.authorize(r) {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
