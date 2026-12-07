@@ -9,10 +9,13 @@ cd hdfc-reviews
 go build -o hdfc-reviews ./cmd/hdfc-reviews
 ```
 
-Docker:
+Docker (enterprise pattern — CI builds the binary, Dockerfile only packages it):
 
 ```bash
+cd hdfc-reviews
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/service ./cmd/hdfc-reviews
 docker build -t hdfc-reviews:latest -f Dockerfile .
+# runtime: mount PVC at /data; set ADMIN_TOKEN / DATA_ENCRYPTION_KEY via Secret
 ```
 
 ## Run locally
