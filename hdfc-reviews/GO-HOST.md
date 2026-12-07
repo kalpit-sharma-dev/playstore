@@ -60,9 +60,69 @@ Bare bundles without a wrapper are accepted when `platform` is `android` or `ios
 
 `range` values: `1d`, `7d`, `30d`, `90d`, `365d`, `all`, `monthwise`. Optional `month=YYYY-MM` with `monthwise`.
 
+## Environment variables (YAML)
+
+```yaml
+env:
+  # Required for K8s persistence (mount PVC here)
+  - name: DATA_DIR
+    value: /data
+
+  # Required for import/refresh APIs (fail closed if unset)
+  - name: ADMIN_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: hdfc-reviews-secrets
+        key: ADMIN_TOKEN
+
+  # Optional but recommended at rest — keep stable across redeploys
+  - name: DATA_ENCRYPTION_KEY
+    valueFrom:
+      secretKeyRef:
+        name: hdfc-reviews-secrets
+        key: DATA_ENCRYPTION_KEY
+
+  # Optional — defaults shown
+  - name: ADDR
+    value: ":8080"
+  - name: SEED_DIR
+    value: /seed
+  - name: ALLOW_PUBLIC_READ
+    value: "true"
+  - name: REFRESH_EVERY
+    value: "24h"
+  - name: LOOKBACK_DAYS
+    value: "200"
+  - name: ANDROID_APP_ID
+    value: "com.hdfcbank.android.now"
+  - name: IOS_APP_ID
+    value: "6504402552"
+  - name: COUNTRY
+    value: "in"
+  - name: LANG
+    value: "en"
+```
+
+| Variable | Default | Notes |
+|----------|---------|-------|
+| `DATA_DIR` | `./data` | PVC path in K8s (`/data`) |
+| `ADMIN_TOKEN` | _(empty)_ | Required for `POST /api/import` and `POST /api/refresh` |
+| `DATA_ENCRYPTION_KEY` | _(empty)_ | Optional AES-GCM passphrase |
+| `ADDR` | `:8080` | Listen address |
+| `SEED_DIR` | `.` | Seeds `low-star.json` / `ios-low-star.json` when store empty |
+| `ALLOW_PUBLIC_READ` | `true` | Public dashboard + `/api/dashboard` |
+| `REFRESH_EVERY` | `24h` | Daily fetch interval |
+| `LOOKBACK_DAYS` | `200` | Fetch window |
+| `ANDROID_APP_ID` | `com.hdfcbank.android.now` | Play package |
+| `IOS_APP_ID` | `6504402552` | App Store id |
+| `COUNTRY` | `in` | Store country |
+| `LANG` | `en` | Play language |
+
 ## Kubernetes
 
-See `deploy/k8s.yaml`. Mount a PVC at `/data` so pod restarts keep review files. Set `ADMIN_TOKEN` and `DATA_ENCRYPTION_KEY` via Secret. Optionally seed via a ConfigMap mounted at `/seed`.
+See `deploy/k8s.yaml` (includes the full `env` block above). Mount a PVC at `/data` so pod restarts keep review files. Set `ADMIN_TOKEN` and `DATA_ENCRYPTION_KEY` via Secret. Optionally seed via a ConfigMap mounted at `/seed`.
+
+Open the dashboard at the Service/Ingress root: `http://<host>/` (or `http://<host>/?range=30d`).
 
 ## Persistence after pod redeploy
 

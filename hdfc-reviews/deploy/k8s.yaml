@@ -53,28 +53,40 @@ spec:
             - containerPort: 8080
               name: http
           env:
-            - name: ADDR
-              value: ":8080"
+            # Required for PVC persistence
             - name: DATA_DIR
               value: /data
-            - name: SEED_DIR
-              value: /seed
-            - name: ALLOW_PUBLIC_READ
-              value: "true"
-            - name: REFRESH_EVERY
-              value: 24h
-            - name: LOOKBACK_DAYS
-              value: "200"
+            # Required for /api/import and /api/refresh (fail closed if unset)
             - name: ADMIN_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: hdfc-reviews-secrets
                   key: ADMIN_TOKEN
+            # Optional but recommended — keep stable across redeploys
             - name: DATA_ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
                   name: hdfc-reviews-secrets
                   key: DATA_ENCRYPTION_KEY
+            # Optional — defaults shown
+            - name: ADDR
+              value: ":8080"
+            - name: SEED_DIR
+              value: /seed
+            - name: ALLOW_PUBLIC_READ
+              value: "true"
+            - name: REFRESH_EVERY
+              value: "24h"
+            - name: LOOKBACK_DAYS
+              value: "200"
+            - name: ANDROID_APP_ID
+              value: "com.hdfcbank.android.now"
+            - name: IOS_APP_ID
+              value: "6504402552"
+            - name: COUNTRY
+              value: "in"
+            - name: LANG
+              value: "en"
           volumeMounts:
             - name: data
               mountPath: /data
