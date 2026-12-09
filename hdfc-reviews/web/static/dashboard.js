@@ -22,7 +22,7 @@ window.__BASE_PATH__ = document.documentElement.getAttribute("data-base-path") |
   } catch (err) {
     console.error(err);
     document.body.insertAdjacentHTML('afterbegin',
-      '<div style="margin:16px;padding:12px;border:1px solid #c00;background:#fee;font:14px sans-serif">Failed to load dashboard data: '
+      '<div class="error-banner">Failed to load dashboard data: '
       + String(err).replace(/</g,'&lt;') + '</div>');
     DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], iosWords: [], versions: [], iosVersions: [], iosThemes: [], combined: { primaryCounts: [], weeklyVolume: [] }, byRating: {}, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
   }
@@ -71,9 +71,9 @@ document.getElementById('coverageCards').innerHTML = [
   { cls: 'ok', label: 'iOS app version', value: (vc.iosWithVersionPct ?? 0) + '%', sub: `${Number(vc.iosWithVersion||0).toLocaleString()} of ${(m.iosTotal||0).toLocaleString()} reviews` },
   { cls: 'missing', label: 'Device model', value: 'Not in public API', sub: 'Needs Play Console export' },
   { cls: 'warn', label: 'Android OS version', value: 'Not in public API', sub: 'Same Console credential path' },
-].map(c => `<div class="coverage-card ${c.cls}"><div class="c-label">${esc(c.label)}</div><div class="c-value" style="font-size:1.2rem">${esc(c.value)}</div><div class="c-sub">${esc(c.sub)}</div></div>`).join('');
+].map(c => `<div class="coverage-card ${c.cls}"><div class="c-label">${esc(c.label)}</div><div class="c-value u-fs-12">${esc(c.value)}</div><div class="c-sub">${esc(c.sub)}</div></div>`).join('');
 document.getElementById('deviceNote').innerHTML =
-  `<strong style="color:var(--accent)">Device model is not included</strong> in the public Google Play or App Store feeds we scraped.
+  `<strong class="u-color-accent">Device model is not included</strong> in the public Google Play or App Store feeds we scraped.
   App <strong>version is included</strong> (Android ${vc.androidWithVersionPct ?? 0}%, iOS ${vc.iosWithVersionPct ?? 0}%).
   To add device + Android OS, bind <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span> and run <span class="mono">node fetch-play-console.mjs</span> — see PLAY-CONSOLE.md.`;
 
@@ -95,13 +95,13 @@ document.getElementById('deviceNote').innerHTML =
       <div class="bar-val">${v.count}</div>
     </div>`).join('') || '<p class="muted">No iOS versions.</p>';
   requestAnimationFrame(() => {
-    document.querySelectorAll('#androidVersionBars .bar-fill, #iosVersionOverviewBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; });
+    
   });
 })();
 
 document.getElementById('heroLead').innerHTML =
-  `Separated views for <strong style="color:var(--android)">Android Play</strong> (${(m.androidTotal||0).toLocaleString()} low-star comments)
-  and <strong style="color:var(--ios)">iOS App Store</strong> (${(m.iosTotal||0).toLocaleString()} low-star comments)
+  `Separated views for <strong class="u-color-android">Android Play</strong> (${(m.androidTotal||0).toLocaleString()} low-star comments)
+  and <strong class="u-color-ios">iOS App Store</strong> (${(m.iosTotal||0).toLocaleString()} low-star comments)
   over <strong>${m.days || 200} days</strong>. Use the focus control above to switch platforms — nothing is mixed into one pile.`;
 
 document.getElementById('metaChips').innerHTML = [
@@ -168,7 +168,6 @@ document.getElementById('metaChips').innerHTML = [
         <span class="faint">v${esc(m.iosVersion || '—')} · API capped ~500</span>
       </div>
     </article>`;
-  requestAnimationFrame(() => document.querySelectorAll('#platformLanes .fill').forEach(el => { el.style.width = el.dataset.w; }));
 })();
 
 /* Platform focus switcher */
@@ -210,19 +209,19 @@ document.getElementById('androidKpis').innerHTML = [
   { label: 'Mention slow / loading', value: (m.slowPct||0) + '%', sub: 'Strongest lexical signal', cls: 'danger' },
   { label: 'Primary: login / auth', value: (DATA.issueDetails.find(i=>i.id==='login_auth')?.pctPrimary||0) + '%', sub: 'Cannot enter the product', cls: 'accent' },
   { label: "Primary: crash / won't open", value: (DATA.issueDetails.find(i=>i.id==='crash_stability')?.pctPrimary||0) + '%', sub: 'Blocks all journeys', cls: 'accent' },
-].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value" style="font-size:1.7rem">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
+].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-17">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
 
 document.getElementById('androidRatingCompare').innerHTML = `
   <div class="compare">
     <div class="side">
       <h4>Android 1-star</h4>
-      <div class="num" style="color:var(--one)">${Number(m.androidByScore?.[1]||m.byScore[1]).toLocaleString()}</div>
+      <div class="num u-color-one">${Number(m.androidByScore?.[1]||m.byScore[1]).toLocaleString()}</div>
       <div class="faint">Play Store public comments</div>
     </div>
     <div class="vs">VS</div>
-    <div class="side" style="text-align:right">
+    <div class="side u-ta-right">
       <h4>Android 2-star</h4>
-      <div class="num" style="color:var(--two)">${Number(m.androidByScore?.[2]||m.byScore[2]).toLocaleString()}</div>
+      <div class="num u-color-two">${Number(m.androidByScore?.[2]||m.byScore[2]).toLocaleString()}</div>
       <div class="faint">Same failure stack, often more descriptive</div>
     </div>
   </div>`;
@@ -239,8 +238,7 @@ document.getElementById('androidRatingCompare').innerHTML = `
     const h2 = Math.max(two ? 4 : 0, Math.round((two / max) * 140));
     return `<div class="week-col" title="${w.weekStart}: ${one}×1★, ${two}×2★">
       <div class="week-stack">
-        <div class="week-seg one" style="height:${h1}px"></div>
-        <div class="week-seg two" style="height:${h2}px"></div>
+        <svg class="week-svg" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><rect class="one" x="4" y="${120-h1}" width="14" height="${h1}" fill="var(--one)"></rect><rect class="two" x="22" y="${120-h2}" width="14" height="${h2}" fill="var(--two)"></rect></svg>
       </div>
       <div class="week-label">${w.weekStart.slice(5)}</div>
     </div>`;
@@ -256,7 +254,6 @@ document.getElementById('androidRatingCompare').innerHTML = `
       <div class="bar-track"><div class="bar-fill android" data-w="${(100*r.count/max).toFixed(1)}%"></div></div>
       <div class="bar-val">${r.count}</div>
     </div>`).join('');
-  requestAnimationFrame(() => document.querySelectorAll('#themeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
 })();
 
 document.getElementById('wordCloud').innerHTML = (DATA.words||[]).slice(0, 36).map(w =>
@@ -268,20 +265,20 @@ document.getElementById('wordCloud').innerHTML = (DATA.words||[]).slice(0, 36).m
   const total = lb.short + lb.medium + lb.long;
   const versions = DATA.versions.slice(0, 6);
   document.getElementById('auxStats').innerHTML = `
-    <div class="bars" style="margin-bottom:16px">
+    <div class="bars u-mb-16">
       ${[['Short (<80 chars)', lb.short],['Medium (80–249)', lb.medium],['Long (250+)', lb.long]].map(([label, n]) => `
         <div class="bar-row">
           <div class="bar-label">${label}</div>
-          <div class="bar-track"><div class="bar-fill android" style="width:${(100*n/total).toFixed(1)}%"></div></div>
+          <div class="bar-track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="android" x="0" y="0" width="${(100*n/total).toFixed(1)}" height="10"></rect></svg></div>
           <div class="bar-val">${n}</div>
         </div>`).join('')}
     </div>
-    <div class="faint" style="margin-bottom:8px">Top reported Android app versions</div>
+    <div class="faint u-mb-8">Top reported Android app versions</div>
     <div class="bars">
       ${versions.map(v => `
         <div class="bar-row">
           <div class="bar-label">${esc(v.version)}</div>
-          <div class="bar-track"><div class="bar-fill android" style="width:${(100*v.count/(m.androidTotal||1)).toFixed(1)}%"></div></div>
+          <div class="bar-track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="android" x="0" y="0" width="${(100*v.count/(m.androidTotal||1)).toFixed(1)}" height="10"></rect></svg></div>
           <div class="bar-val">${v.count}</div>
         </div>`).join('')}
     </div>`;
@@ -292,19 +289,19 @@ document.getElementById('wordCloud').innerHTML = (DATA.words||[]).slice(0, 36).m
   const vers = (x.android?.versions || DATA.versions || []).slice(0, 5);
   const pc = x.playConsole || {};
   document.getElementById('androidEnrich').innerHTML = `
-    <p class="muted" style="margin-top:0">Public Play already includes developer replies (<strong style="color:var(--android)">${dr.withReplyPct ?? '—'}%</strong>) and app version. Device model / OS still need Console.</p>
-    <div class="faint" style="margin:8px 0 12px">Generic template reply rate: <strong style="color:var(--text)">${dr.genericTemplatePct ?? '—'}%</strong></div>
+    <p class="muted u-mt-0">Public Play already includes developer replies (<strong class="u-color-android">${dr.withReplyPct ?? '—'}%</strong>) and app version. Device model / OS still need Console.</p>
+    <div class="faint u-my-8-12">Generic template reply rate: <strong class="u-color-text">${dr.genericTemplatePct ?? '—'}%</strong></div>
     <div class="bars">${vers.map(v => `
       <div class="bar-row">
         <div class="bar-label">v${esc(v.version)}</div>
-        <div class="bar-track"><div class="bar-fill android" style="width:${v.pct || (100*v.count/(m.androidTotal||1)).toFixed(1)}%"></div></div>
+        <div class="bar-track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="android" x="0" y="0" width="${v.pct || (100*v.count/(m.androidTotal||1)).toFixed(1)}" height="10"></rect></svg></div>
         <div class="bar-val">${v.count}</div>
       </div>`).join('')}</div>
-    ${(dr.sampleReplies||[]).slice(0,2).map(s => `<div class="quote">${STAR(s.score)} <span class="faint">${esc(s.date)}</span><br><strong style="color:var(--text)">Review:</strong> ${esc(s.review)}<br><strong style="color:var(--android)">Reply:</strong> ${esc(s.reply)}</div>`).join('')}
+    ${(dr.sampleReplies||[]).slice(0,2).map(s => `<div class="quote">${STAR(s.score)} <span class="faint">${esc(s.date)}</span><br><strong class="u-color-text">Review:</strong> ${esc(s.review)}<br><strong class="u-color-android">Reply:</strong> ${esc(s.reply)}</div>`).join('')}
   `;
   document.getElementById('playConsoleStatus').innerHTML = pc.available
     ? `<p class="muted">Play Console connected.</p>`
-    : `<p class="muted" style="margin:0"><strong style="color:var(--accent)">Play Console not connected.</strong> Bind <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span> for device/OS export — see PLAY-CONSOLE.md.</p>`;
+    : `<p class="muted u-mt-0"><strong class="u-color-accent">Play Console not connected.</strong> Bind <span class="mono">GOOGLE_PLAY_SERVICE_ACCOUNT_JSON</span> for device/OS export — see PLAY-CONSOLE.md.</p>`;
 })();
 
 /* iOS section */
@@ -313,7 +310,7 @@ document.getElementById('iosKpis').innerHTML = [
   { label: '1-star', value: Number(m.iosByScore?.[1]||0).toLocaleString(), sub: 'of iOS low-star set', cls: 'danger' },
   { label: 'Top theme', value: shortTheme((DATA.iosThemes||[]).find(t=>t.id!=='other')?.name || '—'), sub: 'Primary tag leader', cls: 'accent' },
   { label: 'Store score', value: m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—', sub: 'App version ' + (m.iosVersion || '—'), cls: 'teal' },
-].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value" style="font-size:1.55rem">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
+].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-155">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
 
 (function(){
   const rows = (DATA.iosThemes || []).filter(t => t.id !== 'other').slice(0, 8);
@@ -324,7 +321,6 @@ document.getElementById('iosKpis').innerHTML = [
       <div class="bar-track"><div class="bar-fill ios" data-w="${(100*r.count/max).toFixed(1)}%"></div></div>
       <div class="bar-val">${r.count}</div>
     </div>`).join('') || '<p class="muted">No iOS themes.</p>';
-  requestAnimationFrame(() => document.querySelectorAll('#iosThemeBars .bar-fill').forEach(el => { el.style.width = el.dataset.w; }));
   document.getElementById('iosApiNote').textContent = m.iosApiNote || x.ios?.apiNote || '';
 })();
 
@@ -335,11 +331,11 @@ document.getElementById('iosWordCloud').innerHTML = (DATA.iosWords||[]).slice(0,
 (function(){
   const vers = DATA.iosVersions || [];
   const max = Math.max(...vers.map(v => v.count), 1);
-  document.getElementById('iosVersionBars').innerHTML = `<div class="faint" style="margin-bottom:8px">Top iOS app versions in low-star reviews</div>` +
+  document.getElementById('iosVersionBars').innerHTML = `<div class="faint u-mb-8">Top iOS app versions in low-star reviews</div>` +
     vers.slice(0,6).map(v => `
       <div class="bar-row">
         <div class="bar-label">v${esc(v.version)}</div>
-        <div class="bar-track"><div class="bar-fill ios" style="width:${(100*v.count/max).toFixed(1)}%"></div></div>
+        <div class="bar-track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="ios" x="0" y="0" width="${(100*v.count/max).toFixed(1)}" height="10"></rect></svg></div>
         <div class="bar-val">${v.count}</div>
       </div>`).join('');
 })();
@@ -357,7 +353,7 @@ document.getElementById('iosSamples').innerHTML = iosReviews
         <span class="faint">v${esc(s.version || '—')}</span>
         <span class="badge neutral">${esc(shortTheme(s.primaryName))}</span>
       </div>
-      ${s.title ? `<div style="font-weight:700;margin-bottom:4px">${esc(s.title)}</div>` : ''}
+      ${s.title ? `<div class="u-fw-700 u-mb-4">${esc(s.title)}</div>` : ''}
       <p class="review-text">${esc(s.text)}</p>
     </div>`).join('') || '<p class="muted">No iOS samples.</p>';
 
@@ -366,7 +362,7 @@ document.getElementById('compareKpis').innerHTML = [
   { label: 'Android comments', value: (m.androidTotal||0).toLocaleString(), sub: 'Play public feed', cls: 'android' },
   { label: 'iOS comments', value: (m.iosTotal||0).toLocaleString(), sub: 'App Store public API', cls: 'ios' },
   { label: 'Shared P0 themes', value: 'Login · Crash · Network', sub: 'Appear on both platforms', cls: 'accent' },
-].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value" style="font-size:1.45rem">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
+].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-145">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
 
 (function(){
   const aMap = Object.fromEntries((DATA.combined.primaryCounts || []).map(t => [t.id, t]));
@@ -384,12 +380,12 @@ document.getElementById('compareKpis').innerHTML = [
     return `<div class="compare-theme">
       <div class="theme-name">${esc(shortTheme(name))}</div>
       <div class="side-bar">
-        <div class="track"><div class="fill" style="width:${(100*ac/aMax).toFixed(1)}%;background:linear-gradient(90deg,#1faa59,var(--android))"></div></div>
-        <div class="n" style="color:var(--android)">${ac}</div>
+        <div class="track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><rect class="android" x="0" y="0" width="${(100*ac/aMax).toFixed(1)}" height="10"></rect></svg></div>
+        <div class="n u-color-android">${ac}</div>
       </div>
       <div class="side-bar">
-        <div class="track"><div class="fill" style="width:${(100*ic/iMax).toFixed(1)}%;background:linear-gradient(90deg,#2f7ec7,var(--ios))"></div></div>
-        <div class="n" style="color:var(--ios)">${ic}</div>
+        <div class="track"><svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><rect class="ios" x="0" y="0" width="${(100*ic/iMax).toFixed(1)}" height="10"></rect></svg></div>
+        <div class="n u-color-ios">${ic}</div>
       </div>
     </div>`;
   }).join('');
@@ -438,7 +434,7 @@ function renderIssues() {
             <span class="badge neutral">2★ ${issue.twoStar}</span>
           </div>
         </div>
-        <div style="display:flex;gap:12px;align-items:start">
+        <div class="u-flex-start">
           <div class="issue-stats">
             <div class="big">${issue.primaryCount}</div>
             <div class="faint">${issue.pctPrimary}% primary</div>
@@ -447,7 +443,7 @@ function renderIssues() {
         </div>
       </div>
       <div class="issue-body">
-        <div class="faint" style="padding:12px 0 4px">Android primary-tagged comments (${issue.reviews.length})</div>
+        <div class="faint u-p-12-0-4">Android primary-tagged comments (${issue.reviews.length})</div>
         ${slice.map(r => `
           <div class="review">
             <div class="review-top">
@@ -466,7 +462,7 @@ function renderIssues() {
           <div class="detail-box"><h4>Done when</h4><ul>${(issue.doneWhen||[]).map(x=>`<li>${esc(x)}</li>`).join('') || '<li>TBD</li>'}</ul></div>
           <div class="detail-box"><h4>Telemetry</h4><ul>${(issue.telemetry||[]).map(x=>`<li><span class="mono">${esc(x)}</span></li>`).join('') || '<li>TBD</li>'}</ul></div>
         </div>
-        <div class="detail-box" style="margin-top:12px">
+        <div class="detail-box u-mt-12">
           <h4>Top customer evidence</h4>
           ${(issue.evidence||[]).map(q => `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)} · helpful ${q.thumbsUp}</span><br>${esc(q.text)}</div>`).join('') || '<p class="muted">No evidence.</p>'}
         </div>
@@ -506,7 +502,7 @@ renderIssues();
 /* Playbook + fix list */
 document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => `
   <article class="playbook-card" id="${esc(f.id)}">
-    <div class="issue-meta" style="margin-bottom:8px">
+    <div class="issue-meta u-mb-8">
       <span class="badge ${f.priority}">${f.priority}</span>
       <span class="badge android">Android-sized</span>
       <span class="badge neutral">${esc(f.theme)}</span>
@@ -518,19 +514,19 @@ document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => `
       <div class="detail-box"><h4>Root causes</h4><ul>${(f.rootCauses||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="detail-box"><h4>How to verify</h4><ul>${(f.howToVerify||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>
-    <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem">
-      <thead><tr><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Owner</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Fix action</th><th style="text-align:left;padding:8px 10px;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase">Done when</th></tr></thead>
+    <table class="table-plain">
+      <thead><tr><th>Owner</th><th>Fix action</th><th>Done when</th></tr></thead>
       <tbody>${f.actions.map(a => `<tr>
-        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top">${esc(a[0])}</td>
-        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top">${esc(a[1])}</td>
-        <td style="padding:8px 10px;border-bottom:1px solid var(--stroke);vertical-align:top;color:var(--muted)">${esc(a[2]||'')}</td>
+        <td>${esc(a[0])}</td>
+        <td>${esc(a[1])}</td>
+        <td>${esc(a[2]||'')}</td>
       </tr>`).join('')}</tbody>
     </table>
-    <div class="detail-box" style="margin-top:12px">
+    <div class="detail-box u-mt-12">
       <h4>Telemetry</h4>
-      <div>${(f.telemetry||[]).map(t => `<span class="chip" style="margin:0 6px 6px 0"><span class="mono">${esc(t)}</span></span>`).join('')}</div>
+      <div>${(f.telemetry||[]).map(t => `<span class="chip u-chip-gap"><span class="mono">${esc(t)}</span></span>`).join('')}</div>
     </div>
-    <div class="detail-box" style="margin-top:12px">
+    <div class="detail-box u-mt-12">
       <h4>Customer evidence</h4>
       ${(f.evidence||[]).slice(0,4).map(q => `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)}</span><br>${esc(q.text)}</div>`).join('')}
     </div>
@@ -538,13 +534,13 @@ document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => `
 
 document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => `
   <div class="fix">
-    <div class="issue-meta" style="margin-bottom:8px">
+    <div class="issue-meta u-mb-8">
       <span class="badge ${f.priority}">${f.priority}</span>
       <span class="badge android">Android-sized</span>
       <span class="badge neutral">${esc(f.theme)}</span>
       <a class="badge neutral" href="#${esc(f.id)}">Playbook</a>
     </div>
-    <h3 style="margin:0 0 4px;font-family:var(--font-display);letter-spacing:-0.02em;font-weight:700">${esc(f.title)}</h3>
+    <h3>${esc(f.title)}</h3>
     <table>
       <thead><tr><th>Owner</th><th>Action</th><th>Done when</th></tr></thead>
       <tbody>${f.actions.map(a => `<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2]||'')}</td></tr>`).join('')}</tbody>
@@ -632,9 +628,9 @@ function renderExplorer() {
       document.getElementById('explorer').appendChild(moreBtn);
       moreBtn.addEventListener('click', () => { explorerPage++; renderExplorer(); });
     }
-    moreBtn.style.display = '';
+    moreBtn.classList.remove('u-hidden');
     moreBtn.textContent = `Load more (${rows.length - slice.length} remaining)`;
-  } else if (moreBtn) moreBtn.style.display = 'none';
+  } else if (moreBtn) moreBtn.classList.add('u-hidden');
 }
 ['q','platformFilter','scoreFilter','themeFilter','versionFilter','sortFilter'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => { explorerPage = 0; renderExplorer(); });

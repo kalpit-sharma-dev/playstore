@@ -10,7 +10,7 @@
 <div class="wrap">
   <nav class="topnav">
     <div class="brand-pill"><div class="brand-mark">HB</div> HDFC Review Intelligence</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <div class="u-flex">
       <div class="nav-links" id="navLinks">
         <a href="#overview" data-nav="overview">Overview</a>
         <a href="#android" data-nav="android">Android</a>
@@ -64,9 +64,9 @@
     </div>
     <div class="panel meta-panel">
       <div class="coverage-grid" id="coverageCards"></div>
-      <p class="muted" id="deviceNote" style="margin:14px 0 0"></p>
+      <p class="muted" id="deviceNote"></p>
     </div>
-    <div class="grid grid-2" style="margin-top:14px">
+    <div class="grid grid-2">
       <div class="panel android-panel">
         <h3>Top Android app versions</h3>
         <div class="bars" id="androidVersionBars"></div>
@@ -86,16 +86,16 @@
         <p>Same window, side-by-side theme pressure — use this to prioritize shared reliability work.</p>
       </div>
     </div>
-    <div class="grid grid-3" id="compareKpis" style="margin-bottom:14px"></div>
+    <div class="grid grid-3" id="compareKpis"></div>
     <div class="panel">
       <div class="compare-head">
         <div>Theme</div>
-        <div style="color:var(--android)">Android</div>
-        <div style="color:var(--ios)">iOS</div>
+        <div>Android</div>
+        <div>iOS</div>
       </div>
       <div id="compareThemes"></div>
     </div>
-    <div class="grid grid-3" id="insightGrid" style="margin-top:14px"></div>
+    <div class="grid grid-3" id="insightGrid"></div>
   </section>
 
   <section class="section" id="android" data-platform="android">
@@ -103,18 +103,18 @@
       <div>
         <div class="platform-tag android">Android · Google Play</div>
         <h2>Android deep dive</h2>
-        <p>Full public 1★ + 2★ comment set for <code style="color:var(--android)">com.hdfcbank.android.now</code> — themes, weekly volume, and issue detail.</p>
+        <p>Full public 1★ + 2★ comment set for <code>com.hdfcbank.android.now</code> — themes, weekly volume, and issue detail.</p>
       </div>
     </div>
-    <div class="grid grid-4" id="androidKpis" style="margin-bottom:14px"></div>
-    <div class="panel android-panel" style="margin-bottom:14px" id="androidRatingCompare"></div>
+    <div class="grid grid-4" id="androidKpis"></div>
+    <div class="panel android-panel" id="androidRatingCompare"></div>
     <div class="grid grid-2">
       <div class="panel android-panel">
         <h3>Weekly 1★ + 2★ volume (Android)</h3>
         <div class="week-chart" id="weekChart"></div>
         <div class="legend">
-          <span><i class="dot" style="background:var(--one)"></i> 1-star</span>
-          <span><i class="dot" style="background:var(--two)"></i> 2-star</span>
+          <span><i class="dot"></i> 1-star</span>
+          <span><i class="dot"></i> 2-star</span>
         </div>
       </div>
       <div class="panel android-panel">
@@ -122,7 +122,7 @@
         <div class="bars" id="themeBars"></div>
       </div>
     </div>
-    <div class="grid grid-2" style="margin-top:14px">
+    <div class="grid grid-2">
       <div class="panel android-panel">
         <h3>Top terms in Android comments</h3>
         <div class="words" id="wordCloud"></div>
@@ -132,17 +132,17 @@
         <div id="auxStats"></div>
       </div>
     </div>
-    <div class="panel android-panel" style="margin-top:14px">
+    <div class="panel android-panel">
       <h3>Developer replies &amp; Play Console</h3>
       <div id="androidEnrich"></div>
-      <div id="playConsoleStatus" style="margin-top:12px"></div>
+      <div id="playConsoleStatus"></div>
     </div>
-    <div class="section-head" style="margin-top:28px">
+    <div class="section-head">
       <div>
-        <h2 style="font-size:1.45rem">Android issues in detail</h2>
+        <h2>Android issues in detail</h2>
         <p>Every primary-tagged Android review, grouped by issue.</p>
       </div>
-      <div class="toolbar" style="margin:0">
+      <div class="toolbar">
         <div class="chips" id="severityChips"></div>
         <button class="btn" id="expandAll" type="button">Expand all</button>
         <button class="btn" id="collapseAll" type="button">Collapse all</button>
@@ -156,23 +156,23 @@
       <div>
         <div class="platform-tag ios">iOS · App Store</div>
         <h2>iOS deep dive</h2>
-        <p>Public Customer Reviews API sample for App Store id <code style="color:var(--ios)">6504402552</code> — same 200-day 1★/2★ filter.</p>
+        <p>Public Customer Reviews API sample for App Store id <code>6504402552</code> — same 200-day 1★/2★ filter.</p>
       </div>
     </div>
-    <div class="grid grid-4" id="iosKpis" style="margin-bottom:14px"></div>
+    <div class="grid grid-4" id="iosKpis"></div>
     <div class="grid grid-2">
       <div class="panel ios-panel">
         <h3>Primary theme share (iOS)</h3>
         <div class="bars" id="iosThemeBars"></div>
-        <div class="faint" id="iosApiNote" style="margin-top:10px"></div>
+        <div class="faint" id="iosApiNote"></div>
       </div>
       <div class="panel ios-panel">
         <h3>Top terms &amp; versions (iOS)</h3>
-        <div class="words" id="iosWordCloud" style="margin-bottom:14px"></div>
+        <div class="words" id="iosWordCloud"></div>
         <div class="bars" id="iosVersionBars"></div>
       </div>
     </div>
-    <div class="panel ios-panel" style="margin-top:14px">
+    <div class="panel ios-panel">
       <h3>iOS customer evidence</h3>
       <div id="iosSamples"></div>
     </div>
@@ -187,9 +187,9 @@
       </div>
     </div>
     <div class="playbook-grid" id="playbookList"></div>
-    <div class="section-head" style="margin-top:28px">
+    <div class="section-head">
       <div>
-        <h2 style="font-size:1.45rem">Fix plan backlog</h2>
+        <h2>Fix plan backlog</h2>
         <p>Assignable actions — start with P0 reliability.</p>
       </div>
     </div>
@@ -223,9 +223,9 @@
         <option value="thumbs-desc">Most helpful</option>
         <option value="len-desc">Longest comments</option>
       </select>
-      <button class="btn" id="exportCsv" type="button" style="margin-top:0">Export filtered CSV</button>
+      <button class="btn" id="exportCsv" type="button">Export filtered CSV</button>
     </div>
-    <div class="faint" id="explorerCount" style="margin-bottom:8px"></div>
+    <div class="faint" id="explorerCount"></div>
     <div class="table-wrap">
       <table class="reviews">
         <thead>

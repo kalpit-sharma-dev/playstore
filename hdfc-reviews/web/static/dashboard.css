@@ -575,3 +575,49 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
   body { background: white; color: #111; }
   .topnav, .platform-bar, .show-more, .btn, .toast { display: none !important; }
 }
+
+/* CSP-safe utilities (no inline style attrs) */
+.u-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.u-flex-start { display: flex; gap: 12px; align-items: flex-start; }
+.u-mt-0 { margin-top: 0; }
+.u-mt-12 { margin-top: 12px; }
+.u-mb-4 { margin-bottom: 4px; }
+.u-mb-8 { margin-bottom: 8px; }
+.u-mb-16 { margin-bottom: 16px; }
+.u-my-8-12 { margin: 8px 0 12px; }
+.u-p-12-0-4 { padding: 12px 0 4px; }
+.u-chip-gap { margin: 0 6px 6px 0; }
+.u-fw-700 { font-weight: 700; }
+.u-ta-right { text-align: right; }
+.u-fs-12 { font-size: 1.2rem; }
+.u-fs-145 { font-size: 1.45rem; }
+.u-fs-155 { font-size: 1.55rem; }
+.u-fs-17 { font-size: 1.7rem; }
+.u-color-one { color: var(--one); }
+.u-color-two { color: var(--two); }
+.u-color-android { color: var(--android); }
+.u-color-ios { color: var(--ios); }
+.u-color-accent { color: var(--accent); }
+.u-color-text { color: var(--text); }
+.u-color-muted { color: var(--muted); }
+.u-color-faint { color: var(--faint); }
+.u-hidden { display: none !important; }
+.error-banner {
+  margin: 16px; padding: 12px; border: 1px solid #c00; background: #fee;
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #400;
+}
+.bar-svg { display: block; width: 100%; height: 10px; border-radius: 999px; overflow: hidden; background: var(--grid-line); }
+.bar-svg rect.android { fill: var(--android); }
+.bar-svg rect.ios { fill: var(--ios); }
+.bar-svg rect.neutral { fill: var(--accent2); }
+.week-svg { width: 100%; height: 120px; display: block; }
+.table-plain { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+.table-plain th {
+  text-align: left; padding: 8px 10px; color: var(--faint);
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+}
+.table-plain td {
+  padding: 8px 10px; border-bottom: 1px solid var(--stroke); vertical-align: top;
+}
+.compare-fill-android { background: linear-gradient(90deg, #1faa59, var(--android)); }
+.compare-fill-ios { background: linear-gradient(90deg, #2f7ec7, var(--ios)); }
