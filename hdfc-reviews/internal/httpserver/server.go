@@ -3,6 +3,7 @@ package httpserver
 import (
 	"encoding/json"
 	"io"
+	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -19,29 +20,30 @@ import (
 )
 
 type Server struct {
-	cfg    config.Config
-	store  *store.Store
-	shell  string
-	mu     sync.Mutex // refresh lock
-	logger *log.Logger
+	cfg      config.Config
+	store    *store.Store
+	shell    string
+	static   fs.FS
+	mu       sync.Mutex // refresh lock
+	logger   *log.Logger
 }
 
-func New(cfg config.Config, st *store.Store, dashboardShell string) *Server {
+func New(cfg config.Config, st *store.Store, dashboardShell string, staticFS fs.FS) *Server {
 	return &Server{
 		cfg:    cfg,
 		store:  st,
 		shell:  dashboardShell,
+		static: staticFS,
 		logger: log.New(os.Stdout, "[http] ", log.LstdFlags|log.Lmsgprefix),
 	}
 }
 
 func (s *Server) Handler() http.Handler {
 	r := mux.NewRouter()
-	base := s.cfg.BasePath // "" or "/rating"
+	base := s.cfg.BasePath // "" or "/digital-banking-telemetry"
 
 	root := r
 	if base != "" {
-		// /digital-banking-telemetry/rating -> .../rating/
 		r.HandleFunc(base, func(w http.ResponseWriter, req *http.Request) {
 			http.Redirect(w, req, base+"/"+querySuffix(req), http.StatusFound)
 		}).Methods(http.MethodGet)
@@ -50,6 +52,19 @@ func (s *Server) Handler() http.Handler {
 	// Root probes for BackendConfig / kube (hit pod :8080 directly, no ingress prefix)
 	r.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)
 	r.HandleFunc("/health", s.handleHealth).Methods(http.MethodGet)
+
+	// Same-origin static assets (works with CSP style-src/script-src 'self')
+	staticRoot, err := fs.Sub(s.static, "static")
+	if err != nil {
+		s.logger.Printf("static fs: %v", err)
+		staticRoot = s.static
+	}
+	fileServer := http.FileServer(http.FS(staticRoot))
+	staticStrip := "/static/"
+	if base != "" {
+		staticStrip = base + "/static/"
+	}
+	root.PathPrefix("/static/").Handler(http.StripPrefix(staticStrip, fileServer))
 
 	root.HandleFunc("/", s.handleIndex).Methods(http.MethodGet)
 	root.HandleFunc("/healthz", s.handleHealth).Methods(http.MethodGet)

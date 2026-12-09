@@ -48,7 +48,7 @@ func main() {
 		}
 	}
 
-	srv := httpserver.New(cfg, st, web.DashboardHTML)
+	srv := httpserver.New(cfg, st, web.DashboardHTML, web.StaticFS)
 
 	if *refreshOnce {
 		if err := srv.RefreshNow(); err != nil {
