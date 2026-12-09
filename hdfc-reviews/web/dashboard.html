@@ -90,8 +90,8 @@
     <div class="panel">
       <div class="compare-head">
         <div>Theme</div>
-        <div>Android</div>
-        <div>iOS</div>
+        <div class="col-android">Android</div>
+        <div class="col-ios">iOS</div>
       </div>
       <div id="compareThemes"></div>
     </div>
@@ -113,8 +113,8 @@
         <h3>Weekly 1★ + 2★ volume (Android)</h3>
         <div class="week-chart" id="weekChart"></div>
         <div class="legend">
-          <span><i class="dot"></i> 1-star</span>
-          <span><i class="dot"></i> 2-star</span>
+          <span><i class="dot one"></i> 1-star</span>
+          <span><i class="dot two"></i> 2-star</span>
         </div>
       </div>
       <div class="panel android-panel">
@@ -139,10 +139,10 @@
     </div>
     <div class="section-head">
       <div>
-        <h2>Android issues in detail</h2>
+        <h2 class="subhead">Android issues in detail</h2>
         <p>Every primary-tagged Android review, grouped by issue.</p>
       </div>
-      <div class="toolbar">
+      <div class="toolbar toolbar-flush">
         <div class="chips" id="severityChips"></div>
         <button class="btn" id="expandAll" type="button">Expand all</button>
         <button class="btn" id="collapseAll" type="button">Collapse all</button>
@@ -189,7 +189,7 @@
     <div class="playbook-grid" id="playbookList"></div>
     <div class="section-head">
       <div>
-        <h2>Fix plan backlog</h2>
+        <h2 class="subhead">Fix plan backlog</h2>
         <p>Assignable actions — start with P0 reliability.</p>
       </div>
     </div>

@@ -37,6 +37,11 @@ const PLAT = (p) => p === 'ios'
   ? '<span class="badge ios">iOS</span>'
   : '<span class="badge android">Android</span>';
 
+function barSvg(pct, kind) {
+  const w = Number(pct);
+  const width = Number.isFinite(w) ? Math.max(0, Math.min(100, w)).toFixed(1) : '0';
+  return `<svg class="bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="${kind}" x="0" y="0" width="${width}" height="10"></rect></svg>`;
+}
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -85,18 +90,15 @@ document.getElementById('deviceNote').innerHTML =
   document.getElementById('androidVersionBars').innerHTML = aVers.map(v => `
     <div class="bar-row">
       <div class="bar-label">v${esc(v.version)}</div>
-      <div class="bar-track"><div class="bar-fill android" data-w="${(100*v.count/aMax).toFixed(1)}%"></div></div>
+      <div class="bar-track">${barSvg((100*v.count/aMax).toFixed(1), "android")}</div>
       <div class="bar-val">${v.count}</div>
     </div>`).join('') || '<p class="muted">No Android versions.</p>';
   document.getElementById('iosVersionOverviewBars').innerHTML = iVers.map(v => `
     <div class="bar-row">
       <div class="bar-label">v${esc(v.version)}</div>
-      <div class="bar-track"><div class="bar-fill ios" data-w="${(100*v.count/iMax).toFixed(1)}%"></div></div>
+      <div class="bar-track">${barSvg((100*v.count/iMax).toFixed(1), "ios")}</div>
       <div class="bar-val">${v.count}</div>
     </div>`).join('') || '<p class="muted">No iOS versions.</p>';
-  requestAnimationFrame(() => {
-    
-  });
 })();
 
 document.getElementById('heroLead').innerHTML =
@@ -137,7 +139,7 @@ document.getElementById('metaChips').innerHTML = [
           <div class="mini-bar">
             <div class="name">${esc(shortTheme(t.name))}</div>
             <div class="val">${t.count}</div>
-            <div class="track"><div class="fill" data-w="${(100*t.count/aMax).toFixed(1)}%"></div></div>
+            <div class="track">${barSvg((100*t.count/aMax).toFixed(1), "android")}</div>
           </div>`).join('')}
       </div>
       <div class="lane-foot">
@@ -160,7 +162,7 @@ document.getElementById('metaChips').innerHTML = [
           <div class="mini-bar">
             <div class="name">${esc(shortTheme(t.name))}</div>
             <div class="val">${t.count}</div>
-            <div class="track"><div class="fill" data-w="${(100*t.count/iMax).toFixed(1)}%"></div></div>
+            <div class="track">${barSvg((100*t.count/iMax).toFixed(1), "ios")}</div>
           </div>`).join('')}
       </div>
       <div class="lane-foot">
@@ -251,7 +253,7 @@ document.getElementById('androidRatingCompare').innerHTML = `
   document.getElementById('themeBars').innerHTML = rows.map(r => `
     <div class="bar-row">
       <div class="bar-label" title="${esc(r.name)}">${esc(shortTheme(r.name))}</div>
-      <div class="bar-track"><div class="bar-fill android" data-w="${(100*r.count/max).toFixed(1)}%"></div></div>
+      <div class="bar-track">${barSvg((100*r.count/max).toFixed(1), "android")}</div>
       <div class="bar-val">${r.count}</div>
     </div>`).join('');
 })();
@@ -318,7 +320,7 @@ document.getElementById('iosKpis').innerHTML = [
   document.getElementById('iosThemeBars').innerHTML = rows.map(r => `
     <div class="bar-row">
       <div class="bar-label" title="${esc(r.name)}">${esc(shortTheme(r.name))}</div>
-      <div class="bar-track"><div class="bar-fill ios" data-w="${(100*r.count/max).toFixed(1)}%"></div></div>
+      <div class="bar-track">${barSvg((100*r.count/max).toFixed(1), "ios")}</div>
       <div class="bar-val">${r.count}</div>
     </div>`).join('') || '<p class="muted">No iOS themes.</p>';
   document.getElementById('iosApiNote').textContent = m.iosApiNote || x.ios?.apiNote || '';
