@@ -844,15 +844,38 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 </div>
 <div class="toast" id="toast"></div>
 
-<script id="dashboard-data" type="application/json">__DASHBOARD_JSON__</script>
+<script id="dashboard-data" type="application/json">{}</script>
 <script>
+
 window.__BASE_PATH__ = "__BASE_PATH_VALUE__";
-const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
-const m = DATA.meta;
-const x = DATA.crossPlatform || {};
-const vc = m.versionCoverage || {};
-const androidReviews = DATA.reviews.filter(r => r.platform === 'android');
-const iosReviews = DATA.reviews.filter(r => r.platform === 'ios');
+
+(async function () {
+  async function __loadDashboard() {
+    const params = new URLSearchParams(location.search);
+    if (!params.get('range')) params.set('range', 'all');
+    const base = window.__BASE_PATH__ || '';
+    const url = base + '/api/dashboard?' + params.toString();
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('Failed to load ' + url + ' (' + res.status + ')');
+    return res.json();
+  }
+
+  let DATA;
+  try {
+    DATA = await __loadDashboard();
+  } catch (err) {
+    console.error(err);
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div style="margin:16px;padding:12px;border:1px solid #c00;background:#fee;font:14px sans-serif">Failed to load dashboard data: '
+      + String(err).replace(/</g,'&lt;') + '</div>');
+    DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], iosWords: [], versions: [], iosVersions: [], iosThemes: [], combined: { primaryCounts: [], weeklyVolume: [] }, byRating: {}, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
+  }
+  const m = DATA.meta || {};
+  const x = DATA.crossPlatform || {};
+  const vc = m.versionCoverage || {};
+  const androidReviews = (DATA.reviews || []).filter(r => r.platform === 'android');
+  const iosReviews = (DATA.reviews || []).filter(r => r.platform === 'ios');
+
 const STAR = (n) => `<span class="star s${n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.7.9-4.8 4.6 1.2 6.6L12 17.8 6 20.7l1.2-6.6L2.4 9.5l6.7-.9L12 2.5z"/></svg>${n}</span>`;
 const PLAT = (p) => p === 'ios'
   ? '<span class="badge ios">iOS</span>'
@@ -1540,6 +1563,9 @@ sections.forEach(id => { const el = document.getElementById(id); if (el) io.obse
 
 document.getElementById('footerNote').innerHTML =
   `Android Play + iOS App Store public 1★/2★ (${m.days||200}d). Generated ${esc(m.generatedLabel)}. Platform lanes are separated — use Focus to switch. Play Console device export optional via PLAY-CONSOLE.md.`;
+
+
+})().catch(function (err) { console.error(err); });
 </script>
 </body>
 </html>

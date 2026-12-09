@@ -109,19 +109,9 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
-	rangeKey := r.URL.Query().Get("range")
-	if rangeKey == "" {
-		rangeKey = "all"
-	}
-	month := r.URL.Query().Get("month")
-	payload := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), rangeKey, month)
-	raw, err := json.Marshal(payload)
-	if err != nil {
-		http.Error(w, "encode failed", http.StatusInternalServerError)
-		return
-	}
-	html := strings.Replace(s.shell, "__DASHBOARD_JSON__", string(raw), 1)
-	html = strings.ReplaceAll(html, "__BASE_PATH_VALUE__", s.cfg.BasePath)
+	// Slim HTML shell only — CSS/JS stay intact. Review data loads via /api/dashboard
+	// (avoids multi‑MB inline JSON that breaks/truncates the page behind ingress).
+	html := strings.ReplaceAll(s.shell, "__BASE_PATH_VALUE__", s.cfg.BasePath)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	_, _ = w.Write([]byte(html))
