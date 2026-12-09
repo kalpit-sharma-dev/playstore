@@ -19,17 +19,17 @@ Public **1-star and 2-star reviews with comments** for:
 
 ## Go host (recommended for shared URL / Kubernetes)
 
-One binary serves the same UI, refreshes Android + iOS daily, and keeps review files on a durable `DATA_DIR` (mount a PVC so pod restarts do not wipe history). Optional AES-at-rest encryption and admin-token import/refresh.
+One binary serves the same UI. Data is **in memory** (no PVC / mkdir). Each pod start fetches the last 200 days of Android + iOS reviews.
 
 ```bash
 cd hdfc-reviews
 go build -o hdfc-reviews ./cmd/hdfc-reviews
-export DATA_DIR=./data SEED_DIR=. ADMIN_TOKEN=change-me ADDR=:8080
+export ADMIN_TOKEN=change-me ADDR=:8080 BASE_PATH=/digital-banking-telemetry
 ./hdfc-reviews
-# open http://localhost:8080/  — time filters: 1 day / week / month / quarter / year / month-wise
+# open http://localhost:8080/digital-banking-telemetry/
 ```
 
-Docker / K8s examples: `hdfc-reviews/Dockerfile`, `hdfc-reviews/deploy/k8s.yaml`. Full API notes: **`hdfc-reviews/GO-HOST.md`**.
+Docker / K8s examples: `hdfc-reviews/Dockerfile`, `hdfc-reviews/deploy/k8s.yaml`. Full notes: **`hdfc-reviews/GO-HOST.md`**.
 
 ---
 
