@@ -13,19 +13,20 @@ Public **1-star and 2-star reviews with comments** for:
 - **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
 - **`hdfc-reviews/low-star.csv`** — Android comments
 - **`hdfc-reviews/ios-low-star.csv`** — iOS comments (public API)
-- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (in-memory, fetch on each deploy)
+- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (embedded seed, works offline)
 
 ---
 
 ## Go host (recommended for shared URL / Kubernetes)
 
-One binary serves the same UI. Data is **in memory** (no PVC / mkdir). Each pod start fetches the last 200 days of Android + iOS reviews.
+One binary serves the same UI. Review JSON is **embedded at build time** (no PVC / mkdir / runtime internet). Rebuild the image to refresh data.
 
 ```bash
 cd hdfc-reviews
-go build -o hdfc-reviews ./cmd/hdfc-reviews
-export ADMIN_TOKEN=change-me ADDR=:8080 BASE_PATH=/digital-banking-telemetry
-./hdfc-reviews
+./scripts/sync-seed.sh
+go build -o bin/service ./cmd/hdfc-reviews
+export ADMIN_TOKEN=change-me ADDR=:8080 BASE_PATH=/digital-banking-telemetry FETCH_ON_START=false
+./bin/service
 # open http://localhost:8080/digital-banking-telemetry/
 ```
 

@@ -1,27 +1,33 @@
 # HDFC Reviews — Go host (single binary)
 
-Serves the dashboard UI from one Go binary. Review data is **in memory only** (no `mkdir`, no PVC, no volume mounts). On every pod start the process fetches the last `LOOKBACK_DAYS` (default 200) of Android + iOS 1★/2★ reviews.
+Serves the dashboard from one Go binary. **Review JSON is embedded at build time**, so Kubernetes pods with **no internet** still show data.
 
-## Build
+## How data gets into the pod
+
+1. On a machine with network (or from existing scrapes), refresh JSON:
+   ```bash
+   cd hdfc-reviews
+   npm run rebuild          # optional: re-scrape Play/App Store
+   ./scripts/sync-seed.sh   # copies into internal/seeddata/
+   ```
+2. Build binary (embeds `android.json` + `ios.json`):
+   ```bash
+   CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/service ./cmd/hdfc-reviews
+   ```
+3. Docker/Jenkins packages `bin/service` — no PVC, no mkdir, no runtime fetch.
+
+On start the process loads the embedded seed into memory. Set `FETCH_ON_START=true` only if the pod can reach Play/App Store.
+
+## Build + Docker
 
 ```bash
 cd hdfc-reviews
+./scripts/sync-seed.sh
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/service ./cmd/hdfc-reviews
 docker build -t hdfc-reviews:latest -f Dockerfile .
 ```
 
-## Run locally
-
-```bash
-export ADMIN_TOKEN=dev-token
-export ADDR=:8080
-export BASE_PATH=/digital-banking-telemetry
-./bin/service   # fetches on start by default (-fetch-on-start=true)
-```
-
-Open `http://localhost:8080/digital-banking-telemetry/`
-
-## Helm env (simple — no DATA_DIR / volumes)
+## Helm env (air-gapped)
 
 ```yaml
 env:
@@ -29,21 +35,11 @@ env:
     - name: ADDR
       value: ":8080"
     - name: BASE_PATH
-      value: /digital-banking-telemetry
+      value: /digital-banking-telemetry   # must match vsconfig.value
     - name: ALLOW_PUBLIC_READ
       value: "true"
-    - name: REFRESH_EVERY
-      value: "24h"
-    - name: LOOKBACK_DAYS
-      value: "200"
-    - name: ANDROID_APP_ID
-      value: "com.hdfcbank.android.now"
-    - name: IOS_APP_ID
-      value: "6504402552"
-    - name: COUNTRY
-      value: "in"
-    - name: LANG
-      value: "en"
+    - name: FETCH_ON_START
+      value: "false"
     - name: ADMIN_TOKEN
       valueFrom:
         secretKeyRef:
@@ -51,27 +47,12 @@ env:
           key: ADMIN_TOKEN
 ```
 
-**Do not set** `DATA_DIR`, `SEED_DIR`, or volume mounts for `/data` / `/seed`.
-
-`vsconfig.value` and `BASE_PATH` must match (e.g. both `/digital-banking-telemetry`).
+No `DATA_DIR`, volumes, or seed mounts.
 
 Open: `https://<host>/digital-banking-telemetry/`
 
-BackendConfig health check (hits pod :8080 directly):
+Health: BackendConfig `requestPath: /health` on port `8080`.
 
-```yaml
-backendconfig:
-  healthCheck:
-    requestPath: /health
-    port: 8080
-```
+## Updating data later
 
-## Behaviour
-
-| Event | What happens |
-|-------|----------------|
-| Pod start / redeploy | Memory is empty → fetch last 200 days Android + iOS |
-| Pod running | Re-fetch every `REFRESH_EVERY` (default 24h) |
-| Pod deleted | All review data gone (by design) |
-
-Manual refresh: `curl -X POST -H "X-Admin-Token: $ADMIN_TOKEN" http://<host>/digital-banking-telemetry/api/refresh`
+Re-scrape → `./scripts/sync-seed.sh` → rebuild binary → redeploy image. That is the only way to refresh data when the cluster has no egress.

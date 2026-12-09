@@ -10,8 +10,8 @@ import (
 )
 
 // Store keeps Android/iOS reviews in memory only.
-// No mkdir / PVC / disk writes — data is discarded when the pod restarts
-// and re-fetched on startup (see -fetch-on-start).
+// No mkdir / PVC / disk writes. On start, main loads //go:embed seed JSON
+// into this store. Optional network refresh via -fetch-on-start / FETCH_ON_START.
 type Store struct {
 	mu      sync.RWMutex
 	android *ReviewBundle
@@ -218,6 +218,42 @@ func (s *Store) Import(payload ImportPayload) error {
 		}
 	}
 	return nil
+}
+
+// SeedFromBytes loads embedded (or any) Android/iOS JSON bundles into memory.
+func (s *Store) SeedFromBytes(androidJSON, iosJSON []byte) error {
+	var firstErr error
+	if len(androidJSON) > 0 {
+		var bundle ReviewBundle
+		if err := json.Unmarshal(androidJSON, &bundle); err != nil {
+			firstErr = fmt.Errorf("seed android: %w", err)
+		} else {
+			for i := range bundle.Reviews {
+				bundle.Reviews[i].Platform = "android"
+			}
+			bundle.Platform = "android"
+			if err := s.SaveAndroid(&bundle); err != nil && firstErr == nil {
+				firstErr = err
+			}
+		}
+	}
+	if len(iosJSON) > 0 {
+		var bundle ReviewBundle
+		if err := json.Unmarshal(iosJSON, &bundle); err != nil {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("seed ios: %w", err)
+			}
+		} else {
+			for i := range bundle.Reviews {
+				bundle.Reviews[i].Platform = "ios"
+			}
+			bundle.Platform = "ios"
+			if err := s.SaveIOS(&bundle); err != nil && firstErr == nil {
+				firstErr = err
+			}
+		}
+	}
+	return firstErr
 }
 
 // SeedFromDir optionally loads low-star.json / ios-low-star.json if present (read-only; no mkdir).

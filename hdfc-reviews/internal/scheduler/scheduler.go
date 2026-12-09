@@ -10,26 +10,29 @@ type Refresher interface {
 	RefreshNow() error
 }
 
-// Start runs RefreshNow when due, then on every interval until stop is closed.
-//
-// If runOnStart is true, refresh immediately.
-// If lastFetch is zero or older than interval, also refresh immediately.
-// This matters in Kubernetes: pod redeploys reset in-memory tickers, so relying
-// only on time.Ticker would skip daily fetches when the pod lifetime is < interval.
-func Start(interval time.Duration, runOnStart bool, lastFetch time.Time, r Refresher, stop <-chan struct{}) {
+// Start optionally runs RefreshNow once, then on every interval until stop is closed.
+// When runOnStart is false (typical for air-gapped pods using embedded seed data),
+// no network fetch is attempted at startup — only the ticker runs if you later enable it.
+func Start(interval time.Duration, runOnStart bool, r Refresher, stop <-chan struct{}) {
 	logger := log.New(os.Stdout, "[scheduler] ", log.LstdFlags|log.Lmsgprefix)
 	if interval <= 0 {
 		interval = 24 * time.Hour
 	}
 	go func() {
-		due := runOnStart || lastFetch.IsZero() || time.Since(lastFetch) >= interval
-		if due {
-			logger.Printf("startup refresh (runOnStart=%v lastFetch=%v)", runOnStart, lastFetch)
+		if runOnStart {
+			logger.Printf("startup refresh (network)")
 			if err := r.RefreshNow(); err != nil {
 				logger.Printf("startup refresh error: %v", err)
 			}
 		} else {
-			logger.Printf("skip startup refresh; next due in %s", interval-time.Since(lastFetch))
+			logger.Printf("skip startup network refresh (using embedded/in-memory seed)")
+		}
+		if !runOnStart {
+			// Still allow a long-lived ticker only when explicitly fetching;
+			// air-gapped deploys typically leave fetch-on-start=false and never hit the network.
+			<-stop
+			logger.Printf("stopped")
+			return
 		}
 		t := time.NewTicker(interval)
 		defer t.Stop()

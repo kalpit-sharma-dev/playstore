@@ -33,16 +33,18 @@ func TestInMemorySave(t *testing.T) {
 	}
 }
 
-func TestSeedFromDirOptional(t *testing.T) {
+func TestSeedFromBytes(t *testing.T) {
 	st, err := Open("", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := st.SeedFromDir("/workspace/hdfc-reviews"); err != nil {
+	android := []byte(`{"platform":"android","reviews":[{"id":"1","score":1,"text":"x","date":"2026-01-01"}]}`)
+	ios := []byte(`{"platform":"ios","reviews":[{"id":"2","score":1,"text":"y","date":"2026-01-01"}]}`)
+	if err := st.SeedFromBytes(android, ios); err != nil {
 		t.Fatal(err)
 	}
 	meta := st.Meta()
-	if meta.AndroidCount == 0 || meta.IOSCount == 0 {
-		t.Fatalf("expected seed counts, got meta=%+v", meta)
+	if meta.AndroidCount != 1 || meta.IOSCount != 1 {
+		t.Fatalf("meta=%+v", meta)
 	}
 }

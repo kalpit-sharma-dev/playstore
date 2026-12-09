@@ -5,21 +5,30 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/config"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/httpserver"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/scheduler"
+	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/seeddata"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/store"
 	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/web"
 )
 
 func main() {
 	refreshOnce := flag.Bool("refresh-once", false, "fetch Android+iOS once and exit")
-	skipSeed := flag.Bool("no-seed", false, "do not seed from SEED_DIR JSON files")
-	// Default true: every pod start fetches last LOOKBACK_DAYS (ephemeral memory store).
-	runFetchOnStart := flag.Bool("fetch-on-start", true, "fetch Android+iOS when the server starts")
+	skipEmbedded := flag.Bool("no-embed-seed", false, "do not load reviews embedded in the binary")
+	// Default false: K8s pods often have no internet; serve embedded seed instead.
+	runFetchOnStart := flag.Bool("fetch-on-start", false, "fetch Android+iOS from the network when the server starts")
 	flag.Parse()
+
+	// Env can override flag default when set (FETCH_ON_START=true|false)
+	if v := os.Getenv("FETCH_ON_START"); v != "" {
+		if b, err := strconv.ParseBool(v); err == nil {
+			*runFetchOnStart = b
+		}
+	}
 
 	cfg := config.FromEnv()
 	log.SetFlags(log.LstdFlags | log.Lmsgprefix)
@@ -29,12 +38,13 @@ func main() {
 	if err != nil {
 		log.Fatalf("open store: %v", err)
 	}
-	if !*skipSeed && cfg.SeedDir != "" {
-		if err := st.SeedFromDir(cfg.SeedDir); err != nil {
-			log.Printf("seed warning: %v", err)
+
+	if !*skipEmbedded {
+		if err := st.SeedFromBytes(seeddata.AndroidJSON, seeddata.IOSJSON); err != nil {
+			log.Printf("embedded seed warning: %v", err)
 		} else {
 			meta := st.Meta()
-			log.Printf("optional seed android=%d ios=%d", meta.AndroidCount, meta.IOSCount)
+			log.Printf("loaded embedded seed android=%d ios=%d", meta.AndroidCount, meta.IOSCount)
 		}
 	}
 
@@ -49,8 +59,7 @@ func main() {
 	}
 
 	stop := make(chan struct{})
-	// Always refresh on start when store is empty / fetch-on-start (default).
-	scheduler.Start(cfg.RefreshEvery, *runFetchOnStart, st.Meta().LastFetchAt, srv, stop)
+	scheduler.Start(cfg.RefreshEvery, *runFetchOnStart, srv, stop)
 
 	go func() {
 		ch := make(chan os.Signal, 1)
