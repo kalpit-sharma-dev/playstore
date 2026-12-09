@@ -7,40 +7,23 @@ import (
 	"path/filepath"
 	"sync"
 	"time"
-
-	"github.com/kalpit-sharma-dev/playstore/hdfc-reviews/internal/secure"
 )
 
+// Store keeps Android/iOS reviews in memory only.
+// No mkdir / PVC / disk writes — data is discarded when the pod restarts
+// and re-fetched on startup (see -fetch-on-start).
 type Store struct {
 	mu      sync.RWMutex
-	dir     string
-	key     []byte // nil = plaintext
 	android *ReviewBundle
 	ios     *ReviewBundle
 	meta    Meta
 }
 
-func Open(dir, encryptionPassphrase string) (*Store, error) {
-	if err := secure.EnsurePrivateDir(dir); err != nil {
-		return nil, err
-	}
-	for _, sub := range []string{"android", "ios", "snapshots", "imports"} {
-		if err := secure.EnsurePrivateDir(filepath.Join(dir, sub)); err != nil {
-			return nil, err
-		}
-	}
-	s := &Store{dir: dir}
-	if encryptionPassphrase != "" {
-		s.key = secure.DeriveKey(encryptionPassphrase)
-		s.meta.Encrypted = true
-	}
-	if err := s.load(); err != nil {
-		return nil, err
-	}
-	return s, nil
+func Open(_, _ string) (*Store, error) {
+	return &Store{}, nil
 }
 
-func (s *Store) Dir() string { return s.dir }
+func (s *Store) Dir() string { return "" }
 
 func (s *Store) Meta() Meta {
 	s.mu.RLock()
@@ -73,122 +56,37 @@ func (s *Store) AllReviews() []Review {
 	return out
 }
 
-func (s *Store) load() error {
-	android, err := s.readBundle(filepath.Join(s.dir, "android", "reviews.json"))
-	if err != nil && !os.IsNotExist(err) {
-		return err
-	}
-	ios, err := s.readBundle(filepath.Join(s.dir, "ios", "reviews.json"))
-	if err != nil && !os.IsNotExist(err) {
-		return err
-	}
-	meta, err := s.readMeta(filepath.Join(s.dir, "meta.json"))
-	if err != nil && !os.IsNotExist(err) {
-		return err
-	}
-	s.android = android
-	s.ios = ios
-	if meta != nil {
-		s.meta = *meta
-	}
-	s.refreshMetaCounts()
-	return nil
-}
-
 func (s *Store) refreshMetaCounts() {
 	if s.android != nil {
 		s.meta.AndroidCount = len(s.android.Reviews)
+	} else {
+		s.meta.AndroidCount = 0
 	}
 	if s.ios != nil {
 		s.meta.IOSCount = len(s.ios.Reviews)
+	} else {
+		s.meta.IOSCount = 0
 	}
 	s.meta.UpdatedAt = time.Now().UTC()
-	s.meta.Encrypted = s.key != nil
-}
-
-func (s *Store) readBundle(path string) (*ReviewBundle, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	if s.key != nil || secure.IsEncrypted(b) {
-		if s.key == nil {
-			return nil, fmt.Errorf("%s is encrypted but DATA_ENCRYPTION_KEY is not set", path)
-		}
-		plain, err := secure.Decrypt(s.key, b)
-		if err != nil {
-			return nil, err
-		}
-		b = plain
-	}
-	var out ReviewBundle
-	if err := json.Unmarshal(b, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-func (s *Store) readMeta(path string) (*Meta, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	if s.key != nil || secure.IsEncrypted(b) {
-		if s.key == nil {
-			return nil, fmt.Errorf("%s is encrypted but DATA_ENCRYPTION_KEY is not set", path)
-		}
-		plain, err := secure.Decrypt(s.key, b)
-		if err != nil {
-			return nil, err
-		}
-		b = plain
-	}
-	var m Meta
-	if err := json.Unmarshal(b, &m); err != nil {
-		return nil, err
-	}
-	return &m, nil
-}
-
-func (s *Store) writeJSON(path string, v any) error {
-	raw, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
-		return err
-	}
-	if s.key != nil {
-		enc, err := secure.Encrypt(s.key, raw)
-		if err != nil {
-			return err
-		}
-		raw = enc
-	}
-	return secure.WriteFileAtomic(path, raw, 0o600)
+	s.meta.Encrypted = false
 }
 
 func (s *Store) SaveAndroid(b *ReviewBundle) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	normalizeBundle(b, "android")
-	if err := s.writeJSON(filepath.Join(s.dir, "android", "reviews.json"), b); err != nil {
-		return err
-	}
-	_ = s.writeJSON(filepath.Join(s.dir, "snapshots", fmt.Sprintf("android-%s.json", time.Now().UTC().Format("2006-01-02"))), b)
 	s.android = b
 	s.refreshMetaCounts()
-	return s.writeJSON(filepath.Join(s.dir, "meta.json"), s.meta)
+	return nil
 }
 
 func (s *Store) SaveIOS(b *ReviewBundle) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	normalizeBundle(b, "ios")
-	if err := s.writeJSON(filepath.Join(s.dir, "ios", "reviews.json"), b); err != nil {
-		return err
-	}
-	_ = s.writeJSON(filepath.Join(s.dir, "snapshots", fmt.Sprintf("ios-%s.json", time.Now().UTC().Format("2006-01-02"))), b)
 	s.ios = b
 	s.refreshMetaCounts()
-	return s.writeJSON(filepath.Join(s.dir, "meta.json"), s.meta)
+	return nil
 }
 
 func (s *Store) SetFetchResult(err error) error {
@@ -201,10 +99,10 @@ func (s *Store) SetFetchResult(err error) error {
 		s.meta.LastFetchError = ""
 	}
 	s.refreshMetaCounts()
-	return s.writeJSON(filepath.Join(s.dir, "meta.json"), s.meta)
+	return nil
 }
 
-// MergeReviews merges by id into the platform bundle.
+// MergeReviews merges by id into the platform bundle (memory only).
 func (s *Store) MergeReviews(platform string, incoming []Review, meta *ReviewBundle) (*ReviewBundle, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -277,18 +175,12 @@ func (s *Store) MergeReviews(platform string, incoming []Review, meta *ReviewBun
 		}
 	}
 	current.FetchedAt = time.Now().UTC().Format(time.RFC3339)
-	path := filepath.Join(s.dir, platform, "reviews.json")
-	if err := s.writeJSON(path, current); err != nil {
-		return nil, err
-	}
-	_ = s.writeJSON(filepath.Join(s.dir, "snapshots", fmt.Sprintf("%s-%s.json", platform, time.Now().UTC().Format("2006-01-02"))), current)
 	if platform == "android" {
 		s.android = current
 	} else {
 		s.ios = current
 	}
 	s.refreshMetaCounts()
-	_ = s.writeJSON(filepath.Join(s.dir, "meta.json"), s.meta)
 	return cloneBundle(current), nil
 }
 
@@ -325,25 +217,15 @@ func (s *Store) Import(payload ImportPayload) error {
 			}
 		}
 	}
-	// keep a copy of last import under imports/
-	raw, _ := json.MarshalIndent(payload, "", "  ")
-	name := filepath.Join(s.dir, "imports", time.Now().UTC().Format("2006-01-02T150405")+".json")
-	if s.key != nil {
-		enc, err := secure.Encrypt(s.key, raw)
-		if err == nil {
-			raw = enc
-		}
-	}
-	_ = secure.WriteFileAtomic(name, raw, 0o600)
 	return nil
 }
 
-// SeedFromDir loads classic low-star.json / ios-low-star.json if store empty.
+// SeedFromDir optionally loads low-star.json / ios-low-star.json if present (read-only; no mkdir).
 func (s *Store) SeedFromDir(seedDir string) error {
 	s.mu.RLock()
 	empty := (s.android == nil || len(s.android.Reviews) == 0) && (s.ios == nil || len(s.ios.Reviews) == 0)
 	s.mu.RUnlock()
-	if !empty {
+	if !empty || seedDir == "" {
 		return nil
 	}
 	androidPath := filepath.Join(seedDir, "low-star.json")

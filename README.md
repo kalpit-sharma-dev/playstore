@@ -13,7 +13,7 @@ Public **1-star and 2-star reviews with comments** for:
 - **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
 - **`hdfc-reviews/low-star.csv`** — Android comments
 - **`hdfc-reviews/ios-low-star.csv`** — iOS comments (public API)
-- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (daily fetch, PVC-safe data, import API)
+- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (in-memory, fetch on each deploy)
 
 ---
 
@@ -106,8 +106,8 @@ Public Play already includes **developer replies** and **app version**. Device m
 |------|-------------|
 | `dashboard.html` | Full intelligence + platforms + fix playbook UI |
 | `cmd/hdfc-reviews` | Go single-binary host (API + daily fetch + durable store) |
-| `GO-HOST.md` | Env vars, import/refresh API, K8s PVC notes |
-| `deploy/k8s.yaml` | Example Deployment + PVC + Secret |
+| `GO-HOST.md` | Env vars, import/refresh API, ephemeral K8s notes |
+| `deploy/k8s.yaml` | Example Deployment + Secret (no volumes) |
 | `rebuild.mjs` | Cross-platform rebuild script (Windows + Mac) |
 | `rebuild.cmd` / `rebuild.sh` | Thin wrappers for Windows / Mac |
 | `low-star.json` / `low-star-200d.json` | Android raw reviews |

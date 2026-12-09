@@ -26,10 +26,10 @@ type Config struct {
 func FromEnv() Config {
 	return Config{
 		Addr:            getenv("ADDR", ":8080"),
-		BasePath:        normalizeBasePath(getenv("BASE_PATH", "/digital-banking-telemetry/rating")),
-		DataDir:         getenv("DATA_DIR", "./data"),
+		BasePath:        normalizeBasePath(getenv("BASE_PATH", "/digital-banking-telemetry")),
+		DataDir:         getenv("DATA_DIR", ""), // unused — in-memory store (no mkdir / PVC)
 		AdminToken:      os.Getenv("ADMIN_TOKEN"),
-		EncryptionKey:   os.Getenv("DATA_ENCRYPTION_KEY"),
+		EncryptionKey:   os.Getenv("DATA_ENCRYPTION_KEY"), // unused when ephemeral
 		AndroidAppID:    getenv("ANDROID_APP_ID", "com.hdfcbank.android.now"),
 		IOSAppID:        getenv("IOS_APP_ID", "6504402552"),
 		Country:         getenv("COUNTRY", "in"),
@@ -37,7 +37,7 @@ func FromEnv() Config {
 		LookbackDays:    getenvInt("LOOKBACK_DAYS", 200),
 		RefreshEvery:    getenvDuration("REFRESH_EVERY", 24*time.Hour),
 		AllowPublicRead: getenv("ALLOW_PUBLIC_READ", "true") == "true",
-		SeedDir:         getenv("SEED_DIR", "."),
+		SeedDir:         getenv("SEED_DIR", ""), // optional local JSON seed only
 	}
 }
 

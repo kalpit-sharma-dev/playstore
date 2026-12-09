@@ -1,50 +1,48 @@
 package store
 
 import (
-	"encoding/json"
-	"os"
-	"path/filepath"
 	"testing"
 )
 
-func TestSeedFromDir(t *testing.T) {
-	dir := t.TempDir()
-	st, err := Open(dir, "")
+func TestInMemorySave(t *testing.T) {
+	st, err := Open("", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-
-	androidPath := filepath.Join("/workspace/hdfc-reviews", "low-star.json")
-	b, err := os.ReadFile(androidPath)
-	t.Logf("read android %v bytes=%d", err, len(b))
-	var bundle ReviewBundle
-	err = json.Unmarshal(b, &bundle)
-	t.Logf("unmarshal android %v count=%d reviews=%d", err, bundle.Count, len(bundle.Reviews))
-	if err == nil {
-		bundle.Platform = "android"
-		if err := st.SaveAndroid(&bundle); err != nil {
-			t.Fatalf("save android: %v", err)
-		}
+	if err := st.SaveAndroid(&ReviewBundle{
+		Platform: "android",
+		AppID:    "com.hdfcbank.android.now",
+		Reviews: []Review{
+			{ID: "a1", Platform: "android", Score: 1, Text: "slow network", Date: "2026-12-01"},
+		},
+	}); err != nil {
+		t.Fatal(err)
 	}
-
-	iosPath := filepath.Join("/workspace/hdfc-reviews", "ios-low-star.json")
-	b, err = os.ReadFile(iosPath)
-	t.Logf("read ios %v bytes=%d", err, len(b))
-	var ios ReviewBundle
-	err = json.Unmarshal(b, &ios)
-	t.Logf("unmarshal ios %v count=%d reviews=%d", err, ios.Count, len(ios.Reviews))
-	if err == nil {
-		if err := st.SaveIOS(&ios); err != nil {
-			t.Fatalf("save ios: %v", err)
-		}
+	if err := st.SaveIOS(&ReviewBundle{
+		Platform: "ios",
+		AppID:    "6504402552",
+		Reviews: []Review{
+			{ID: "i1", Platform: "ios", Score: 1, Text: "crash", Date: "2026-12-01"},
+		},
+	}); err != nil {
+		t.Fatal(err)
 	}
-
 	meta := st.Meta()
-	t.Logf("meta=%+v", meta)
-	if meta.AndroidCount == 0 {
-		t.Fatalf("expected android seed, got 0")
+	if meta.AndroidCount != 1 || meta.IOSCount != 1 {
+		t.Fatalf("meta=%+v", meta)
 	}
-	if meta.IOSCount == 0 {
-		t.Fatalf("expected ios seed, got 0")
+}
+
+func TestSeedFromDirOptional(t *testing.T) {
+	st, err := Open("", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := st.SeedFromDir("/workspace/hdfc-reviews"); err != nil {
+		t.Fatal(err)
+	}
+	meta := st.Meta()
+	if meta.AndroidCount == 0 || meta.IOSCount == 0 {
+		t.Fatalf("expected seed counts, got meta=%+v", meta)
 	}
 }

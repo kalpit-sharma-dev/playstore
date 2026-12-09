@@ -1,19 +1,9 @@
-# Example Kubernetes deployment with a PVC so daily review data survives restarts.
+# Simple ephemeral deploy: no PVC / volume mounts.
+# Pod start fetches last LOOKBACK_DAYS of Android+iOS reviews into memory.
 apiVersion: v1
 kind: Namespace
 metadata:
   name: hdfc-reviews
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: hdfc-reviews-data
-  namespace: hdfc-reviews
-spec:
-  accessModes: ["ReadWriteOnce"]
-  resources:
-    requests:
-      storage: 5Gi
 ---
 apiVersion: v1
 kind: Secret
@@ -23,7 +13,6 @@ metadata:
 type: Opaque
 stringData:
   ADMIN_TOKEN: "change-me"
-  DATA_ENCRYPTION_KEY: "change-me-long-passphrase"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -40,45 +29,19 @@ spec:
       labels:
         app: hdfc-reviews
     spec:
-      securityContext:
-        fsGroup: 65532
       containers:
         - name: hdfc-reviews
           image: hdfc-reviews:latest
           imagePullPolicy: IfNotPresent
-          # Scheduler also refreshes on startup when LastFetchAt is older than REFRESH_EVERY,
-          # so daily data continues after pod redeploys without waiting for a full ticker cycle.
-          args: ["-fetch-on-start=false"]
+          # Default binary already fetches on start; no volumes needed.
           ports:
             - containerPort: 8080
               name: http
           env:
-            # Required for PVC persistence
-            - name: DATA_DIR
-              value: /data
-            # Required for /api/import and /api/refresh (fail closed if unset)
-            - name: ADMIN_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: hdfc-reviews-secrets
-                  key: ADMIN_TOKEN
-            # Optional but recommended — keep stable across redeploys
-            - name: DATA_ENCRYPTION_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: hdfc-reviews-secrets
-                  key: DATA_ENCRYPTION_KEY
-            # Optional — defaults shown
             - name: ADDR
               value: ":8080"
-            # Must match the FULL path the pod receives after Ingress/VS
-            # (ingress path + optional suffix). Example for mb-helmcharts:
-            #   vsconfig.value=/digital-banking-telemetry  →  BASE_PATH=/digital-banking-telemetry
-            #   URL .../digital-banking-telemetry/rating   →  BASE_PATH=/digital-banking-telemetry/rating
             - name: BASE_PATH
-              value: /digital-banking-telemetry/rating
-            - name: SEED_DIR
-              value: /seed
+              value: /digital-banking-telemetry
             - name: ALLOW_PUBLIC_READ
               value: "true"
             - name: REFRESH_EVERY
@@ -93,44 +56,30 @@ spec:
               value: "in"
             - name: LANG
               value: "en"
-          volumeMounts:
-            - name: data
-              mountPath: /data
-            - name: seed
-              mountPath: /seed
-              readOnly: true
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hdfc-reviews-secrets
+                  key: ADMIN_TOKEN
           readinessProbe:
             httpGet:
-              path: /healthz
+              path: /health
               port: http
-            initialDelaySeconds: 3
+            initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /health
               port: http
-            initialDelaySeconds: 10
+            initialDelaySeconds: 15
             periodSeconds: 20
           resources:
             requests:
               cpu: 50m
-              memory: 128Mi
+              memory: 256Mi
             limits:
               cpu: "1"
               memory: 1Gi
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            runAsNonRoot: true
-            runAsUser: 65532
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: hdfc-reviews-data
-        - name: seed
-          configMap:
-            name: hdfc-reviews-seed
-            optional: true
 ---
 apiVersion: v1
 kind: Service

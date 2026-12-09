@@ -267,6 +267,6 @@ func (s *Server) ListenAndServe() error {
 		Handler:           s.Handler(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
-	s.logger.Printf("listening on %s (DATA_DIR=%s)", s.cfg.Addr, s.cfg.DataDir)
+	s.logger.Printf("listening on %s base=%q (in-memory store, fetch on start)", s.cfg.Addr, s.cfg.BasePath)
 	return srv.ListenAndServe()
 }

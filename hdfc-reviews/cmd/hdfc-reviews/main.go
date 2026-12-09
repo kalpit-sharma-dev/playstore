@@ -17,23 +17,24 @@ import (
 func main() {
 	refreshOnce := flag.Bool("refresh-once", false, "fetch Android+iOS once and exit")
 	skipSeed := flag.Bool("no-seed", false, "do not seed from SEED_DIR JSON files")
-	runFetchOnStart := flag.Bool("fetch-on-start", false, "trigger a store refresh when the server starts")
+	// Default true: every pod start fetches last LOOKBACK_DAYS (ephemeral memory store).
+	runFetchOnStart := flag.Bool("fetch-on-start", true, "fetch Android+iOS when the server starts")
 	flag.Parse()
 
 	cfg := config.FromEnv()
 	log.SetFlags(log.LstdFlags | log.Lmsgprefix)
 	log.SetPrefix("[hdfc-reviews] ")
 
-	st, err := store.Open(cfg.DataDir, cfg.EncryptionKey)
+	st, err := store.Open("", "")
 	if err != nil {
 		log.Fatalf("open store: %v", err)
 	}
-	if !*skipSeed {
+	if !*skipSeed && cfg.SeedDir != "" {
 		if err := st.SeedFromDir(cfg.SeedDir); err != nil {
 			log.Printf("seed warning: %v", err)
 		} else {
 			meta := st.Meta()
-			log.Printf("store ready android=%d ios=%d encrypted=%v", meta.AndroidCount, meta.IOSCount, meta.Encrypted)
+			log.Printf("optional seed android=%d ios=%d", meta.AndroidCount, meta.IOSCount)
 		}
 	}
 
@@ -48,6 +49,7 @@ func main() {
 	}
 
 	stop := make(chan struct{})
+	// Always refresh on start when store is empty / fetch-on-start (default).
 	scheduler.Start(cfg.RefreshEvery, *runFetchOnStart, st.Meta().LastFetchAt, srv, stop)
 
 	go func() {
