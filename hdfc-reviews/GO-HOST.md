@@ -13,6 +13,12 @@ Serves the dashboard from one Go binary. **Review JSON is embedded at build time
    npm run rebuild                # re-scrape Play/App Store
    ./scripts/sync-seed.sh         # copies into internal/seeddata/
    ```
+   Corporate TLS (`unable to get local issuer certificate`):
+   ```bash
+   export NODE_EXTRA_CA_CERTS=/path/to/corp-root-ca.pem
+   # or temporarily:
+   HDFC_INSECURE_TLS=1 npm run rebuild
+   ```
    If you already have `low-star.json` / `ios-low-star.json` and only need to rebuild HTML:
    `npm run rebuild:skip-fetch`
 2. Build binary (embeds `android.json` + `ios.json`):

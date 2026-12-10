@@ -1,5 +1,14 @@
+import './tls-bootstrap.mjs';
 import store from 'app-store-scraper';
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { isTlsCertError, tlsHint } from './tls-bootstrap.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const OUT_DIR = process.env.HDFC_OUT_DIR
+  ? path.resolve(process.env.HDFC_OUT_DIR)
+  : __dirname;
 
 const APP_ID = 6504402552;
 const DAYS = 200;
@@ -30,6 +39,7 @@ try {
   };
 } catch (e) {
   console.warn('App meta failed:', e.message);
+  if (isTlsCertError(e)) console.warn(tlsHint(e).trimEnd());
 }
 
 const seen = new Set();
@@ -47,6 +57,9 @@ async function pull(sort, label) {
       });
     } catch (e) {
       console.log(`${label} p${page}: ${e.message}`);
+      if (page === 1 && isTlsCertError(e)) {
+        throw new Error(`App Store TLS failed while fetching ${label} reviews.${tlsHint(e)}`);
+      }
       break;
     }
     if (!rows?.length) {
@@ -113,8 +126,16 @@ const out = {
   reviews: all,
 };
 
-fs.writeFileSync('./ios-low-star-200d.json', JSON.stringify(out, null, 2));
-fs.writeFileSync('./ios-low-star.json', JSON.stringify(out, null, 2));
+function writeOut(filename, contents) {
+  const dest = path.join(OUT_DIR, filename);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, contents);
+  return dest;
+}
+
+console.log(`Output directory: ${OUT_DIR}`);
+writeOut('ios-low-star-200d.json', JSON.stringify(out, null, 2));
+writeOut('ios-low-star.json', JSON.stringify(out, null, 2));
 
 const esc = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
 const header = ['score', 'date', 'userName', 'version', 'title', 'text', 'source'];
@@ -123,8 +144,8 @@ const lines = [header.join(',')].concat(
     [r.score, r.date, r.userName, r.version, r.title, r.text, r.source].map(esc).join(',')
   )
 );
-fs.writeFileSync('./ios-low-star-200d.csv', lines.join('\n'));
-fs.writeFileSync('./ios-low-star.csv', lines.join('\n'));
+writeOut('ios-low-star-200d.csv', lines.join('\n'));
+writeOut('ios-low-star.csv', lines.join('\n'));
 
 console.log('\nSaved', all.length, 'iOS 1★+2★ reviews', byScore);
 console.log('with text', all.filter((r) => r.text).length);
