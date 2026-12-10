@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "scripts": {
     "rebuild": "node rebuild.mjs",
     "rebuild:skip-fetch": "node rebuild.mjs --skip-fetch",
@@ -17,5 +20,8 @@
   "dependencies": {
     "app-store-scraper": "^0.18.0",
     "google-play-scraper": "^10.1.4"
+  },
+  "overrides": {
+    "cheerio": "1.0.0-rc.12"
   }
 }

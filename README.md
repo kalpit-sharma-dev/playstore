@@ -13,6 +13,24 @@ Public **1-star and 2-star reviews with comments** for:
 - **`hdfc-reviews/FIX-PLAN.md`** — backlog summary
 - **`hdfc-reviews/low-star.csv`** — Android comments
 - **`hdfc-reviews/ios-low-star.csv`** — iOS comments (public API)
+- **`hdfc-reviews/GO-HOST.md`** — single Go binary host (embedded seed, works offline)
+
+---
+
+## Go host (recommended for shared URL / Kubernetes)
+
+One binary serves the same UI. Review JSON is **embedded at build time** (no PVC / mkdir / runtime internet). Rebuild the image to refresh data.
+
+```bash
+cd hdfc-reviews
+./scripts/sync-seed.sh
+go build -o bin/service ./cmd/hdfc-reviews
+export ADMIN_TOKEN=change-me ADDR=:8080 BASE_PATH=/digital-banking-telemetry FETCH_ON_START=false
+./bin/service
+# open http://localhost:8080/digital-banking-telemetry/
+```
+
+Docker / K8s examples: `hdfc-reviews/Dockerfile`, `hdfc-reviews/deploy/k8s.yaml`. Full notes: **`hdfc-reviews/GO-HOST.md`**.
 
 ---
 
@@ -88,6 +106,9 @@ Public Play already includes **developer replies** and **app version**. Device m
 | File | Description |
 |------|-------------|
 | `dashboard.html` | Full intelligence + platforms + fix playbook UI |
+| `cmd/hdfc-reviews` | Go single-binary host (API + daily fetch + durable store) |
+| `GO-HOST.md` | Env vars, import/refresh API, ephemeral K8s notes |
+| `deploy/k8s.yaml` | Example Deployment + Secret (no volumes) |
 | `rebuild.mjs` | Cross-platform rebuild script (Windows + Mac) |
 | `rebuild.cmd` / `rebuild.sh` | Thin wrappers for Windows / Mac |
 | `low-star.json` / `low-star-200d.json` | Android raw reviews |

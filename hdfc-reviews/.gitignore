@@ -3,3 +3,7 @@ node_modules/
 fonts/*.b64
 fonts/*.zip
 fonts/*.ttf
+data/
+*.exe
+/hdfc-reviews
+/hdfc-reviews-bin
