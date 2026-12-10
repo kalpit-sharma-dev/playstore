@@ -4,12 +4,17 @@ Serves the dashboard from one Go binary. **Review JSON is embedded at build time
 
 ## How data gets into the pod
 
-1. On a machine with network (or from existing scrapes), refresh JSON:
+1. On a machine with network (or from existing scrapes), refresh JSON.
+   Needs **Node >= 18.17** (20 LTS recommended). Node 17 fails with `ReadableStream is not defined`.
    ```bash
    cd hdfc-reviews
-   npm run rebuild          # optional: re-scrape Play/App Store
-   ./scripts/sync-seed.sh   # copies into internal/seeddata/
+   nvm install 20 && nvm use 20   # if needed
+   rm -rf node_modules && npm install
+   npm run rebuild                # re-scrape Play/App Store
+   ./scripts/sync-seed.sh         # copies into internal/seeddata/
    ```
+   If you already have `low-star.json` / `ios-low-star.json` and only need to rebuild HTML:
+   `npm run rebuild:skip-fetch`
 2. Build binary (embeds `android.json` + `ios.json`):
    ```bash
    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/service ./cmd/hdfc-reviews
