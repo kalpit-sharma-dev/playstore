@@ -12,12 +12,15 @@ import (
 )
 
 type IOSOptions struct {
-	AppID   string
-	Country string
-	Days    int
+	AppID      string
+	Country    string
+	Days       int
+	IssuerID   string // App Store Connect (optional)
+	KeyID      string
+	PrivateKey string // PEM or .p8 path
 }
 
-// FetchIOS pulls public Customer Reviews RSS pages (mostRecent + mostHelpful style via sort page params).
+// FetchIOS prefers App Store Connect when credentials are set; otherwise public RSS.
 func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 	if opts.AppID == "" {
 		opts.AppID = "6504402552"
@@ -27,6 +30,23 @@ func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 	}
 	if opts.Days <= 0 {
 		opts.Days = 200
+	}
+	if opts.IssuerID != "" && opts.KeyID != "" && opts.PrivateKey != "" {
+		bundle, err := FetchIOSConnect(IOSConnectOptions{
+			AppID:      opts.AppID,
+			IssuerID:   opts.IssuerID,
+			KeyID:      opts.KeyID,
+			PrivateKey: opts.PrivateKey,
+			Days:       opts.Days,
+		})
+		if err == nil && bundle != nil && bundle.Count > 0 {
+			return bundle, nil
+		}
+		if err != nil {
+			fmt.Printf("app store connect unavailable, falling back to public RSS: %v\n", err)
+		} else {
+			fmt.Printf("app store connect returned 0 reviews, falling back to public RSS\n")
+		}
 	}
 	cutoff := time.Now().UTC().AddDate(0, 0, -opts.Days)
 	seen := map[string]struct{}{}

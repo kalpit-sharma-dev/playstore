@@ -33,35 +33,35 @@
   --bg-glow-c: rgba(255, 138, 61, 0.12);
 }
 [data-theme="dark"] {
-  --bg: #071018;
-  --bg2: #0c1a24;
-  --surface: #122230;
-  --surface2: #183042;
-  --stroke: rgba(186, 216, 230, 0.14);
-  --text: #eef6fa;
-  --muted: #b4c7d4;
-  --faint: #7e96a8;
+  --bg: #000000;
+  --bg2: #0a0a0a;
+  --surface: #121212;
+  --surface2: #1a1a1a;
+  --stroke: rgba(255, 255, 255, 0.12);
+  --text: #f2f2f2;
+  --muted: #b0b0b0;
+  --faint: #888888;
   --accent: #f4b861;
   --accent2: #3ecfbf;
   --danger: #ff6b6b;
-  --info: #5eb8ff;
+  --info: #9aa0a6;
   --one: #ff6b6b;
   --two: #f4b861;
   --android: #3ddc84;
   --android-dim: rgba(61, 220, 132, 0.14);
   --android-border: rgba(61, 220, 132, 0.38);
-  --ios: #64b5f6;
-  --ios-dim: rgba(100, 181, 246, 0.14);
-  --ios-border: rgba(100, 181, 246, 0.4);
-  --nav-bg: rgba(12, 26, 36, 0.82);
-  --bar-bg: rgba(8, 20, 28, 0.88);
+  --ios: #8ab4f8;
+  --ios-dim: rgba(138, 180, 248, 0.12);
+  --ios-border: rgba(138, 180, 248, 0.35);
+  --nav-bg: rgba(18, 18, 18, 0.92);
+  --bar-bg: rgba(18, 18, 18, 0.92);
   --panel-shadow: 0 0 0 1px var(--stroke);
-  --grid-line: rgba(255,255,255,0.035);
-  --table-head: #153044;
+  --grid-line: rgba(255,255,255,0.04);
+  --table-head: #1c1c1c;
   --hero-grad: linear-gradient(120deg, var(--android), var(--accent), var(--ios));
-  --bg-glow-a: rgba(61, 220, 132, 0.12);
-  --bg-glow-b: rgba(100, 181, 246, 0.14);
-  --bg-glow-c: rgba(244, 184, 97, 0.1);
+  --bg-glow-a: rgba(61, 220, 132, 0.08);
+  --bg-glow-b: rgba(255, 255, 255, 0.04);
+  --bg-glow-c: rgba(244, 184, 97, 0.08);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -409,12 +409,47 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .bar-track .bar-svg { height: 10px; background: transparent; }
 .bar-val { font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 
+.alert-banner {
+  margin: 0 0 20px; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--stroke));
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+.alert-banner h3 { margin: 0 0 10px; font-size: 1rem; font-family: var(--font-display); }
+.alert-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.alert-list li {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+  padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--stroke);
+}
+.alert-sev {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger);
+}
+.alert-sev.p1 { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.alert-list strong { display: block; margin-bottom: 2px; }
+.alert-list span { color: var(--muted); font-size: 0.92rem; }
+
+.week-chart-wrap { position: relative; }
 .week-chart {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(28px, 1fr);
   gap: 6px; align-items: end; min-height: 180px; padding-top: 8px;
   overflow-x: auto; padding-bottom: 4px;
 }
-.week-col { display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: end; }
+.dot.marker { background: var(--accent2); }
+.version-marker-legend { margin-top: 8px; line-height: 1.45; }
+.week-col {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: end;
+}
+.week-col.has-marker::after {
+  content: attr(data-marker);
+  position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; font-weight: 700; color: var(--accent2); white-space: nowrap;
+  max-width: 64px; overflow: hidden; text-overflow: ellipsis;
+}
+.week-col.has-marker .week-stack {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent2) 55%, transparent);
+  border-radius: 6px;
+}
 .week-stack { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; min-height: 120px; justify-content: end; }
 .week-seg { width: 100%; border-radius: 6px 6px 4px 4px; transition: height .8s ease; }
 .week-seg.one { background: var(--one); }

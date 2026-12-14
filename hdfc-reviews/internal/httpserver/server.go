@@ -1,7 +1,9 @@
 package httpserver
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"io/fs"
 	"log"
@@ -72,6 +74,7 @@ func (s *Server) Handler() http.Handler {
 	root.HandleFunc("/api/health", s.handleHealth).Methods(http.MethodGet)
 	root.HandleFunc("/api/meta", s.handleMeta).Methods(http.MethodGet)
 	root.HandleFunc("/api/dashboard", s.handleDashboard).Methods(http.MethodGet)
+	root.HandleFunc("/api/reviews", s.handleReviews).Methods(http.MethodGet)
 	root.HandleFunc("/api/import", s.handleImport).Methods(http.MethodPost)
 	root.HandleFunc("/api/refresh", s.handleRefresh).Methods(http.MethodPost)
 	return withSecurityHeaders(r)
@@ -121,6 +124,42 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	month := r.URL.Query().Get("month")
 	payload := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), rangeKey, month)
 	writeJSON(w, http.StatusOK, payload)
+}
+
+func (s *Server) handleReviews(w http.ResponseWriter, r *http.Request) {
+	if !s.cfg.AllowPublicRead {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
+	q := analyze.ReviewQuery{
+		Q:        r.URL.Query().Get("q"),
+		Platform: r.URL.Query().Get("platform"),
+		Score:    r.URL.Query().Get("score"),
+		Theme:    r.URL.Query().Get("theme"),
+		Version:  r.URL.Query().Get("version"),
+		Sort:     r.URL.Query().Get("sort"),
+		Limit:    100,
+	}
+	if v := r.URL.Query().Get("limit"); v != "" {
+		fmt.Sscanf(v, "%d", &q.Limit)
+	}
+	if v := r.URL.Query().Get("offset"); v != "" {
+		fmt.Sscanf(v, "%d", &q.Offset)
+	}
+	if q.Limit <= 0 || q.Limit > 500 {
+		q.Limit = 100
+	}
+	if q.Offset < 0 {
+		q.Offset = 0
+	}
+	rows, total, facets := analyze.SearchReviews(s.store.Android(), s.store.IOS(), q)
+	writeJSON(w, http.StatusOK, map[string]any{
+		"total":   total,
+		"limit":   q.Limit,
+		"offset":  q.Offset,
+		"reviews": rows,
+		"facets":  facets,
+	})
 }
 
 func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
@@ -227,9 +266,12 @@ func (s *Server) RefreshNow() error {
 	}
 
 	ios, err := fetch.FetchIOS(fetch.IOSOptions{
-		AppID:   s.cfg.IOSAppID,
-		Country: s.cfg.Country,
-		Days:    s.cfg.LookbackDays,
+		AppID:      s.cfg.IOSAppID,
+		Country:    s.cfg.Country,
+		Days:       s.cfg.LookbackDays,
+		IssuerID:   s.cfg.ASCIssuerID,
+		KeyID:      s.cfg.ASCKeyID,
+		PrivateKey: s.cfg.ASCPrivateKey,
 	})
 	if err != nil {
 		errs = append(errs, "ios: "+err.Error())
@@ -237,7 +279,11 @@ func (s *Server) RefreshNow() error {
 	} else if _, err := s.store.MergeReviews("ios", ios.Reviews, ios); err != nil {
 		errs = append(errs, "ios save: "+err.Error())
 	} else {
-		s.logger.Printf("ios refresh ok count=%d", len(ios.Reviews))
+		note := ""
+		if ios != nil {
+			note = ios.APINote
+		}
+		s.logger.Printf("ios refresh ok count=%d note=%q", len(ios.Reviews), note)
 	}
 
 	var fetchErr error
@@ -245,7 +291,57 @@ func (s *Server) RefreshNow() error {
 		fetchErr = errJoin(errs)
 	}
 	_ = s.store.SetFetchResult(fetchErr)
+	s.maybePostAlerts()
 	return fetchErr
+}
+
+func (s *Server) maybePostAlerts() {
+	if s.cfg.AlertWebhookURL == "" {
+		return
+	}
+	dash := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), "all", "")
+	var alerts []map[string]any
+	switch v := dash["alerts"].(type) {
+	case []map[string]any:
+		alerts = v
+	case []any:
+		for _, item := range v {
+			if m, ok := item.(map[string]any); ok {
+				alerts = append(alerts, m)
+			}
+		}
+	}
+	if len(alerts) == 0 {
+		return
+	}
+	p0 := 0
+	for _, a := range alerts {
+		if fmt.Sprint(a["severity"]) == "P0" {
+			p0++
+		}
+	}
+	if p0 == 0 {
+		return
+	}
+	payload, _ := json.Marshal(map[string]any{
+		"text":   fmt.Sprintf("HDFC review alerts: %d P0 regression signal(s)", p0),
+		"alerts": alerts,
+	})
+	req, err := http.NewRequest(http.MethodPost, s.cfg.AlertWebhookURL, bytes.NewReader(payload))
+	if err != nil {
+		return
+	}
+	req.Header.Set("Content-Type", "application/json")
+	go func() {
+		client := &http.Client{Timeout: 10 * time.Second}
+		res, err := client.Do(req)
+		if err != nil {
+			s.logger.Printf("alert webhook error: %v", err)
+			return
+		}
+		res.Body.Close()
+		s.logger.Printf("alert webhook status=%s p0=%d", res.Status, p0)
+	}()
 }
 
 func errJoin(parts []string) error {
