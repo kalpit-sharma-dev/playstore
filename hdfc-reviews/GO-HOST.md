@@ -67,3 +67,18 @@ Health: BackendConfig `requestPath: /health` on port `8080`.
 ## Updating data later
 
 Re-scrape → `./scripts/sync-seed.sh` → rebuild binary → redeploy image. That is the only way to refresh data when the cluster has no egress.
+
+## Optional: richer iOS + alerts
+
+```yaml
+- name: ASC_ISSUER_ID
+  valueFrom: { secretKeyRef: { name: hdfc-reviews-secrets, key: ASC_ISSUER_ID } }
+- name: ASC_KEY_ID
+  valueFrom: { secretKeyRef: { name: hdfc-reviews-secrets, key: ASC_KEY_ID } }
+- name: ASC_PRIVATE_KEY
+  valueFrom: { secretKeyRef: { name: hdfc-reviews-secrets, key: ASC_PRIVATE_KEY } }
+- name: ALERT_WEBHOOK_URL
+  valueFrom: { secretKeyRef: { name: hdfc-reviews-secrets, key: ALERT_WEBHOOK_URL } }
+```
+
+See `APP-STORE-CONNECT.md`. Explorer deep-links: `?q=login&theme=login&version=11.1.0#explorer`. Server search: `GET /api/reviews`.

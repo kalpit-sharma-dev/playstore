@@ -52,6 +52,8 @@
     <div class="meta-row" id="metaChips"></div>
   </header>
 
+  <div id="alertBanner" class="alert-banner u-hidden" aria-live="polite"></div>
+
   <div class="lane-grid" id="platformLanes"></div>
 
   <section class="section" id="versions">
@@ -111,10 +113,14 @@
     <div class="grid grid-2">
       <div class="panel android-panel">
         <h3>Weekly 1★ + 2★ volume (Android)</h3>
-        <div class="week-chart" id="weekChart"></div>
+        <div class="week-chart-wrap">
+          <div class="week-chart" id="weekChart"></div>
+          <div class="version-marker-legend faint" id="versionMarkerLegend"></div>
+        </div>
         <div class="legend">
           <span><i class="dot one"></i> 1-star</span>
           <span><i class="dot two"></i> 2-star</span>
+          <span><i class="dot marker"></i> Version first seen</span>
         </div>
       </div>
       <div class="panel android-panel">
@@ -200,7 +206,7 @@
     <div class="section-head">
       <div>
         <h2>Comment explorer</h2>
-        <p>Search Android and iOS 1★/2★ comments. Filter by platform. Press <kbd>/</kbd> to focus search.</p>
+        <p>Server-side search with shareable deep-links and saved presets. Press <kbd>/</kbd> to focus search.</p>
       </div>
     </div>
     <div class="toolbar">
@@ -224,6 +230,11 @@
         <option value="len-desc">Longest comments</option>
       </select>
       <button class="btn" id="exportCsv" type="button">Export filtered CSV</button>
+      <button class="btn" id="savePreset" type="button">Save preset</button>
+      <select id="presetSelect" aria-label="Saved presets">
+        <option value="">Presets…</option>
+      </select>
+      <button class="btn" id="copyDeepLink" type="button">Copy link</button>
     </div>
     <div class="faint" id="explorerCount"></div>
     <div class="table-wrap">

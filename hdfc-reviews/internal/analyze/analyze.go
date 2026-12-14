@@ -151,24 +151,29 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		}
 	}
 
+	alerts := BuildAlerts(all, now)
+	markers := VersionMarkers(aReviews, 8)
+
 	return map[string]any{
-		"meta":          meta,
-		"combined":      map[string]any{"primaryCounts": themeCounts(aReviews), "weeklyVolume": weekly(aReviews)},
-		"byRating":      map[string]any{"1": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 1))}, "2": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 2))}},
-		"insights":      insights,
-		"fixPlan":       fixPlan,
-		"issueDetails":  issues,
-		"signalLexicon": signalLexicon(aReviews),
-		"words":         topWords(aReviews, 48),
-		"iosWords":      topWords(iReviews, 24),
-		"lengthBuckets": lengthBuckets(aReviews),
-		"versions":      versionTop(aReviews, 12),
-		"iosVersions":   versionTop(iReviews, 8),
-		"iosThemes":     themeCounts(iReviews),
-		"daily":         daily(aReviews),
-		"reviews":       all,
-		"crossPlatform": cross,
-		"months":        monthBuckets(monthSource),
+		"meta":            meta,
+		"combined":        map[string]any{"primaryCounts": themeCounts(aReviews), "weeklyVolume": weekly(aReviews)},
+		"byRating":        map[string]any{"1": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 1))}, "2": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 2))}},
+		"insights":        insights,
+		"fixPlan":         fixPlan,
+		"issueDetails":    issues,
+		"signalLexicon":   signalLexicon(aReviews),
+		"words":           topWords(aReviews, 48),
+		"iosWords":        topWords(iReviews, 24),
+		"lengthBuckets":   lengthBuckets(aReviews),
+		"versions":        versionTop(aReviews, 12),
+		"iosVersions":     versionTop(iReviews, 8),
+		"iosThemes":       themeCounts(iReviews),
+		"daily":           daily(aReviews),
+		"reviews":         all,
+		"crossPlatform":   cross,
+		"months":          monthBuckets(monthSource),
+		"alerts":          alerts,
+		"versionMarkers":  markers,
 	}
 }
 

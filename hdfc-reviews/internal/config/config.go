@@ -21,6 +21,12 @@ type Config struct {
 	RefreshEvery    time.Duration
 	AllowPublicRead bool
 	SeedDir         string // optional path with existing low-star.json / ios-low-star.json
+	// App Store Connect (optional iOS depth)
+	ASCIssuerID   string
+	ASCKeyID      string
+	ASCPrivateKey string // PEM contents or path to AuthKey_XXX.p8
+	// Optional webhook for regression alerts (Slack/Teams-compatible JSON POST)
+	AlertWebhookURL string
 }
 
 func FromEnv() Config {
@@ -38,7 +44,20 @@ func FromEnv() Config {
 		RefreshEvery:    getenvDuration("REFRESH_EVERY", 24*time.Hour),
 		AllowPublicRead: getenv("ALLOW_PUBLIC_READ", "true") == "true",
 		SeedDir:         getenv("SEED_DIR", ""), // optional local JSON seed only
+		ASCIssuerID:     os.Getenv("ASC_ISSUER_ID"),
+		ASCKeyID:        os.Getenv("ASC_KEY_ID"),
+		ASCPrivateKey:   firstNonEmpty(os.Getenv("ASC_PRIVATE_KEY"), os.Getenv("ASC_PRIVATE_KEY_PATH")),
+		AlertWebhookURL: os.Getenv("ALERT_WEBHOOK_URL"),
 	}
+}
+
+func firstNonEmpty(vals ...string) string {
+	for _, v := range vals {
+		if strings.TrimSpace(v) != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 // normalizeBasePath returns "" for root, or "/rating" style (leading slash, no trailing slash).

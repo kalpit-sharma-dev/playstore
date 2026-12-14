@@ -113,6 +113,20 @@ document.getElementById('metaChips').innerHTML = [
   ['iOS app id', m.iosAppId],
 ].map(([k,v]) => `<span class="chip">${esc(k)}: <strong>${esc(v)}</strong></span>`).join('');
 
+/* Trend / regression alerts */
+(function renderAlerts(){
+  const el = document.getElementById('alertBanner');
+  const alerts = DATA.alerts || [];
+  if (!el || !alerts.length) return;
+  el.classList.remove('u-hidden');
+  el.innerHTML = `<h3>Regression alerts (last 7d vs prior 7d)</h3>
+    <ul class="alert-list">${alerts.map(a => `
+      <li>
+        <span class="alert-sev ${String(a.severity||'').toLowerCase()}">${esc(a.severity || 'P1')}</span>
+        <div><strong>${esc(a.title)}</strong><span>${esc(a.detail)}</span></div>
+      </li>`).join('')}</ul>`;
+})();
+
 /* Dual platform lanes */
 (function(){
   const aThemes = (x.android?.themes || DATA.combined.primaryCounts || []).filter(t => t.id !== 'other').slice(0, 5);
@@ -232,19 +246,35 @@ document.getElementById('androidRatingCompare').innerHTML = `
   const weeks = DATA.combined.weeklyVolume || [];
   const byWeek1 = Object.fromEntries((DATA.byRating?.[1]?.weeklyVolume||[]).map(w => [w.weekStart, w.count]));
   const byWeek2 = Object.fromEntries((DATA.byRating?.[2]?.weeklyVolume||[]).map(w => [w.weekStart, w.count]));
+  const markers = DATA.versionMarkers || [];
+  const byWeekMarker = {};
+  markers.forEach(mk => {
+    if (!mk.weekStart) return;
+    (byWeekMarker[mk.weekStart] ||= []).push(mk.label || ('v' + mk.version));
+  });
   const max = Math.max(...weeks.map(w => w.count), 1);
   document.getElementById('weekChart').innerHTML = weeks.map(w => {
     const one = byWeek1[w.weekStart] || 0;
     const two = byWeek2[w.weekStart] || 0;
     const h1 = Math.max(4, Math.round((one / max) * 140));
     const h2 = Math.max(two ? 4 : 0, Math.round((two / max) * 140));
-    return `<div class="week-col" title="${w.weekStart}: ${one}×1★, ${two}×2★">
+    const marks = byWeekMarker[w.weekStart] || [];
+    const markCls = marks.length ? ' has-marker' : '';
+    const markLabel = marks.slice(0, 2).join(', ');
+    const titleExtra = marks.length ? ` · first seen ${marks.join(', ')}` : '';
+    return `<div class="week-col${markCls}" data-marker="${esc(markLabel)}" title="${w.weekStart}: ${one}×1★, ${two}×2★${titleExtra}">
       <div class="week-stack">
         <svg class="week-svg" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><rect class="one" x="4" y="${120-h1}" width="14" height="${h1}" fill="var(--one)"></rect><rect class="two" x="22" y="${120-h2}" width="14" height="${h2}" fill="var(--two)"></rect></svg>
       </div>
       <div class="week-label">${w.weekStart.slice(5)}</div>
     </div>`;
   }).join('');
+  const legend = document.getElementById('versionMarkerLegend');
+  if (legend) {
+    legend.textContent = markers.length
+      ? ('Version first-seen markers: ' + markers.map(mk => `${mk.label} (${mk.firstSeen})`).join(' · '))
+      : '';
+  }
 })();
 
 (function(){
@@ -549,53 +579,84 @@ document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => `
     </table>
   </div>`).join('');
 
-/* Explorer */
+/* Explorer — server-side /api/reviews + deep-links + presets */
+const PRESET_KEY = 'hdfc-explorer-presets';
 const themeSelect = document.getElementById('themeFilter');
-DATA.issueDetails.forEach(i => {
-  const opt = document.createElement('option');
-  opt.value = i.id; opt.textContent = i.name;
-  themeSelect.appendChild(opt);
-});
 const versionSelect = document.getElementById('versionFilter');
-[...new Set(DATA.reviews.map(r => r.version).filter(Boolean))]
-  .sort((a,b) => String(b).localeCompare(String(a), undefined, { numeric: true }))
-  .slice(0, 40)
-  .forEach(v => {
+let explorerOffset = 0;
+const EX_PAGE = 100;
+let explorerTotal = 0;
+let explorerRows = [];
+let explorerQ = '';
+let explorerTimer = null;
+let facetsReady = false;
+
+function explorerState() {
+  return {
+    q: document.getElementById('q').value.trim(),
+    platform: document.getElementById('platformFilter').value,
+    score: document.getElementById('scoreFilter').value,
+    theme: document.getElementById('themeFilter').value,
+    version: document.getElementById('versionFilter').value,
+    sort: document.getElementById('sortFilter').value,
+  };
+}
+function applyExplorerState(st) {
+  if (!st) return;
+  if (st.q != null) document.getElementById('q').value = st.q;
+  if (st.platform) document.getElementById('platformFilter').value = st.platform;
+  if (st.score) document.getElementById('scoreFilter').value = st.score;
+  if (st.theme) document.getElementById('themeFilter').value = st.theme;
+  if (st.version) document.getElementById('versionFilter').value = st.version;
+  if (st.sort) document.getElementById('sortFilter').value = st.sort;
+}
+function syncExplorerDeepLink() {
+  const st = explorerState();
+  const p = new URLSearchParams(location.search);
+  ['q','platform','score','theme','version','sort'].forEach(k => {
+    const v = st[k];
+    if (!v || v === 'all' || (k === 'sort' && v === 'date-desc')) p.delete(k);
+    else p.set(k, v);
+  });
+  const qs = p.toString();
+  const base = (window.__BASE_PATH__ || '') + '/' + (location.hash || '#explorer');
+  history.replaceState(null, '', qs ? `${(window.__BASE_PATH__ || '')}/?${qs}${location.hash || '#explorer'}` : base);
+}
+function loadPresets() {
+  try { return JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch { return []; }
+}
+function savePresets(list) {
+  localStorage.setItem(PRESET_KEY, JSON.stringify(list.slice(0, 20)));
+}
+function refreshPresetSelect() {
+  const sel = document.getElementById('presetSelect');
+  if (!sel) return;
+  const list = loadPresets();
+  sel.innerHTML = '<option value="">Presets…</option>' + list.map((p, i) =>
+    `<option value="${i}">${esc(p.name)}</option>`
+  ).join('');
+}
+function fillFacetSelects(facets) {
+  if (!facets || facetsReady) return;
+  const themes = facets.themes || [];
+  themes.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id; opt.textContent = t.name || t.id;
+    themeSelect.appendChild(opt);
+  });
+  (facets.versions || []).slice(0, 40).forEach(v => {
     const opt = document.createElement('option');
     opt.value = v; opt.textContent = 'v' + v;
     versionSelect.appendChild(opt);
   });
-{
   const opt = document.createElement('option');
   opt.value = '__none__'; opt.textContent = 'Missing version';
   versionSelect.appendChild(opt);
-}
-
-let explorerPage = 0;
-const EX_PAGE = 100;
-function filteredReviews() {
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const plat = document.getElementById('platformFilter').value;
-  const score = document.getElementById('scoreFilter').value;
-  const theme = document.getElementById('themeFilter').value;
-  const version = document.getElementById('versionFilter').value;
-  const sort = document.getElementById('sortFilter').value;
-  let rows = DATA.reviews.filter(r => {
-    if (plat !== 'all' && r.platform !== plat) return false;
-    if (score !== 'all' && String(r.score) !== score) return false;
-    if (theme !== 'all' && r.primary !== theme) return false;
-    if (version === '__none__' && r.version) return false;
-    if (version !== 'all' && version !== '__none__' && r.version !== version) return false;
-    if (!q) return true;
-    return ((r.title||'') + ' ' + r.text + ' ' + r.userName + ' ' + (r.version||'') + ' ' + (r.device||'') + ' ' + r.primaryName + ' ' + r.platform).toLowerCase().includes(q);
-  });
-  rows = rows.slice().sort((a,b) => {
-    if (sort === 'date-asc') return a.date.localeCompare(b.date);
-    if (sort === 'thumbs-desc') return (b.thumbsUp||0) - (a.thumbsUp||0);
-    if (sort === 'len-desc') return ((b.text||'')+(b.title||'')).length - ((a.text||'')+(a.title||'')).length;
-    return b.date.localeCompare(a.date);
-  });
-  return { rows, q };
+  facetsReady = true;
+  // re-apply deep-link theme/version now that options exist
+  const params = new URLSearchParams(location.search);
+  if (params.get('theme')) themeSelect.value = params.get('theme');
+  if (params.get('version')) versionSelect.value = params.get('version');
 }
 function highlight(text, q) {
   const safe = esc(text);
@@ -603,14 +664,33 @@ function highlight(text, q) {
   const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
   return safe.replace(re, '<mark>$1</mark>');
 }
-function renderExplorer() {
-  const { rows, q } = filteredReviews();
-  const aN = rows.filter(r => r.platform === 'android').length;
-  const iN = rows.filter(r => r.platform === 'ios').length;
+async function fetchExplorer({ append = false } = {}) {
+  const st = explorerState();
+  explorerQ = st.q.toLowerCase();
+  if (!append) explorerOffset = 0;
+  const params = new URLSearchParams({
+    q: st.q,
+    platform: st.platform,
+    score: st.score,
+    theme: st.theme,
+    version: st.version,
+    sort: st.sort,
+    limit: String(EX_PAGE),
+    offset: String(explorerOffset),
+  });
+  const url = (window.__BASE_PATH__ || '') + '/api/reviews?' + params.toString();
+  const res = await fetch(url, { credentials: 'same-origin' });
+  if (!res.ok) throw new Error('reviews ' + res.status);
+  const payload = await res.json();
+  fillFacetSelects(payload.facets);
+  explorerTotal = payload.total || 0;
+  const batch = payload.reviews || [];
+  explorerRows = append ? explorerRows.concat(batch) : batch;
+  const aN = explorerRows.filter(r => r.platform === 'android').length;
+  const iN = explorerRows.filter(r => r.platform === 'ios').length;
   document.getElementById('explorerCount').textContent =
-    `Showing ${Math.min(rows.length, (explorerPage+1)*EX_PAGE).toLocaleString()} of ${rows.length.toLocaleString()} matching · Android ${aN.toLocaleString()} · iOS ${iN.toLocaleString()} (dataset ${DATA.reviews.length.toLocaleString()})`;
-  const slice = rows.slice(0, (explorerPage + 1) * EX_PAGE);
-  document.getElementById('explorerBody').innerHTML = slice.map(r => `
+    `Showing ${explorerRows.length.toLocaleString()} of ${explorerTotal.toLocaleString()} matching · Android ${aN.toLocaleString()} · iOS ${iN.toLocaleString()} (server search)`;
+  document.getElementById('explorerBody').innerHTML = explorerRows.map(r => `
     <tr>
       <td>${PLAT(r.platform)}</td>
       <td>${esc(r.date)}</td>
@@ -620,39 +700,103 @@ function renderExplorer() {
       <td>${r.thumbsUp || '—'}</td>
       <td>${esc(r.version || '—')}</td>
       <td class="faint">${esc(r.device || r.deviceModel || '—')}</td>
-      <td class="text-cell">${r.title ? `<strong>${highlight(r.title, q)}</strong><br>` : ''}${highlight(r.text, q)}</td>
+      <td class="text-cell">${r.title ? `<strong>${highlight(r.title, explorerQ)}</strong><br>` : ''}${highlight(r.text, explorerQ)}</td>
     </tr>`).join('');
   let moreBtn = document.getElementById('exMore');
-  if (slice.length < rows.length) {
+  if (explorerRows.length < explorerTotal) {
     if (!moreBtn) {
       moreBtn = document.createElement('button');
       moreBtn.id = 'exMore'; moreBtn.className = 'show-more'; moreBtn.type = 'button';
       document.getElementById('explorer').appendChild(moreBtn);
-      moreBtn.addEventListener('click', () => { explorerPage++; renderExplorer(); });
+      moreBtn.addEventListener('click', () => {
+        explorerOffset = explorerRows.length;
+        fetchExplorer({ append: true }).catch(err => toast(String(err)));
+      });
     }
     moreBtn.classList.remove('u-hidden');
-    moreBtn.textContent = `Load more (${rows.length - slice.length} remaining)`;
+    moreBtn.textContent = `Load more (${(explorerTotal - explorerRows.length).toLocaleString()} remaining)`;
   } else if (moreBtn) moreBtn.classList.add('u-hidden');
+  syncExplorerDeepLink();
 }
-['q','platformFilter','scoreFilter','themeFilter','versionFilter','sortFilter'].forEach(id => {
-  document.getElementById(id).addEventListener('input', () => { explorerPage = 0; renderExplorer(); });
-  document.getElementById(id).addEventListener('change', () => { explorerPage = 0; renderExplorer(); });
-});
-renderExplorer();
+function scheduleExplorer() {
+  clearTimeout(explorerTimer);
+  explorerTimer = setTimeout(() => {
+    fetchExplorer().catch(err => {
+      console.error(err);
+      document.getElementById('explorerCount').textContent = 'Search failed — ' + err;
+    });
+  }, 200);
+}
 
-document.getElementById('exportCsv').addEventListener('click', () => {
-  const { rows } = filteredReviews();
-  const escCsv = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const lines = [['platform','score','date','theme','userName','thumbsUp','version','device','title','text'].join(',')].concat(
-    rows.map(r => [r.platform, r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.device || r.deviceModel || '', r.title, r.text].map(escCsv).join(','))
-  );
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'hdfc-filtered-reviews.csv';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('Exported ' + rows.length.toLocaleString() + ' comments');
+// Deep-link bootstrap from ?q=&theme=&version=…
+{
+  const params = new URLSearchParams(location.search);
+  applyExplorerState({
+    q: params.get('q') || '',
+    platform: params.get('platform') || 'all',
+    score: params.get('score') || 'all',
+    theme: params.get('theme') || 'all',
+    version: params.get('version') || 'all',
+    sort: params.get('sort') || 'date-desc',
+  });
+}
+refreshPresetSelect();
+['q','platformFilter','scoreFilter','themeFilter','versionFilter','sortFilter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', scheduleExplorer);
+  document.getElementById(id).addEventListener('change', scheduleExplorer);
+});
+document.getElementById('savePreset')?.addEventListener('click', () => {
+  const name = prompt('Preset name');
+  if (!name) return;
+  const list = loadPresets();
+  list.unshift({ name: name.trim(), ...explorerState() });
+  savePresets(list);
+  refreshPresetSelect();
+  toast('Preset saved');
+});
+document.getElementById('presetSelect')?.addEventListener('change', (e) => {
+  const list = loadPresets();
+  const item = list[Number(e.target.value)];
+  if (!item) return;
+  applyExplorerState(item);
+  scheduleExplorer();
+});
+document.getElementById('copyDeepLink')?.addEventListener('click', async () => {
+  syncExplorerDeepLink();
+  try {
+    await navigator.clipboard.writeText(location.href);
+    toast('Deep link copied');
+  } catch {
+    toast(location.href);
+  }
+});
+scheduleExplorer();
+
+document.getElementById('exportCsv').addEventListener('click', async () => {
+  const st = explorerState();
+  const params = new URLSearchParams({
+    q: st.q, platform: st.platform, score: st.score, theme: st.theme,
+    version: st.version, sort: st.sort, limit: '500', offset: '0',
+  });
+  const url = (window.__BASE_PATH__ || '') + '/api/reviews?' + params.toString();
+  try {
+    const res = await fetch(url, { credentials: 'same-origin' });
+    const payload = await res.json();
+    const rows = payload.reviews || [];
+    const escCsv = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const lines = [['platform','score','date','theme','userName','thumbsUp','version','device','title','text'].join(',')].concat(
+      rows.map(r => [r.platform, r.score, r.date, r.primaryName, r.userName, r.thumbsUp, r.version, r.device || r.deviceModel || '', r.title, r.text].map(escCsv).join(','))
+    );
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hdfc-filtered-reviews.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Exported ' + rows.length.toLocaleString() + ' comments');
+  } catch (err) {
+    toast('Export failed: ' + err);
+  }
 });
 
 document.addEventListener('keydown', (e) => {

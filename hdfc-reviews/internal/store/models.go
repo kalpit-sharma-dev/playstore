@@ -18,6 +18,7 @@ type Review struct {
 	Version     string   `json:"version,omitempty"`
 	ReplyText   string   `json:"replyText,omitempty"`
 	Device      string   `json:"device,omitempty"`
+	OSVersion   string   `json:"osVersion,omitempty"`
 	URL         string   `json:"url,omitempty"`
 	Source      string   `json:"source,omitempty"`
 	Primary     string   `json:"primary,omitempty"`
