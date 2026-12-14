@@ -619,8 +619,9 @@ function syncExplorerDeepLink() {
     else p.set(k, v);
   });
   const qs = p.toString();
-  const base = (window.__BASE_PATH__ || '') + '/' + (location.hash || '#explorer');
-  history.replaceState(null, '', qs ? `${(window.__BASE_PATH__ || '')}/?${qs}${location.hash || '#explorer'}` : base);
+  const path = (window.__BASE_PATH__ || '') + '/';
+  const hash = location.hash || '';
+  history.replaceState(null, '', qs ? `${path}?${qs}${hash}` : `${path}${hash}`);
 }
 function loadPresets() {
   try { return JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch { return []; }

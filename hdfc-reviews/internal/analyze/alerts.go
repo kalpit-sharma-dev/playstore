@@ -19,7 +19,7 @@ func BuildAlerts(reviews []store.Review, now time.Time) []map[string]any {
 	cur := inWindow(reviews, curFrom, now)
 	prev := inWindow(reviews, prevFrom, curFrom)
 
-	var out []map[string]any
+	out := make([]map[string]any, 0)
 	curN, prevN := len(cur), len(prev)
 	if spike, ratio := isSpike(curN, prevN, 8, 1.5); spike {
 		out = append(out, map[string]any{

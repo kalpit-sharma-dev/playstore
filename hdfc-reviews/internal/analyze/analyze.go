@@ -151,7 +151,13 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		}
 	}
 
-	alerts := BuildAlerts(all, now)
+	// Alerts always use full history (not the UI range filter) so regressions stay visible.
+	fullA := filterReviews(nil, android, zero, zero)
+	fullI := filterReviews(nil, ios, zero, zero)
+	tagReviews(fullA)
+	tagReviews(fullI)
+	fullAll := append(append([]store.Review{}, fullA...), fullI...)
+	alerts := BuildAlerts(fullAll, now)
 	markers := VersionMarkers(aReviews, 8)
 
 	return map[string]any{

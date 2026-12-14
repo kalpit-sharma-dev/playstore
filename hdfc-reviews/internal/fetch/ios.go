@@ -42,7 +42,11 @@ func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 		if err == nil && bundle != nil && bundle.Count > 0 {
 			return bundle, nil
 		}
-		// Connect failed or empty — fall through to public RSS
+		if err != nil {
+			fmt.Printf("app store connect unavailable, falling back to public RSS: %v\n", err)
+		} else {
+			fmt.Printf("app store connect returned 0 reviews, falling back to public RSS\n")
+		}
 	}
 	cutoff := time.Now().UTC().AddDate(0, 0, -opts.Days)
 	seen := map[string]struct{}{}

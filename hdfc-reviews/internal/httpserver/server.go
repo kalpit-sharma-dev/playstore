@@ -138,12 +138,19 @@ func (s *Server) handleReviews(w http.ResponseWriter, r *http.Request) {
 		Theme:    r.URL.Query().Get("theme"),
 		Version:  r.URL.Query().Get("version"),
 		Sort:     r.URL.Query().Get("sort"),
+		Limit:    100,
 	}
 	if v := r.URL.Query().Get("limit"); v != "" {
 		fmt.Sscanf(v, "%d", &q.Limit)
 	}
 	if v := r.URL.Query().Get("offset"); v != "" {
 		fmt.Sscanf(v, "%d", &q.Offset)
+	}
+	if q.Limit <= 0 || q.Limit > 500 {
+		q.Limit = 100
+	}
+	if q.Offset < 0 {
+		q.Offset = 0
 	}
 	rows, total, facets := analyze.SearchReviews(s.store.Android(), s.store.IOS(), q)
 	writeJSON(w, http.StatusOK, map[string]any{
@@ -293,7 +300,17 @@ func (s *Server) maybePostAlerts() {
 		return
 	}
 	dash := analyze.BuildDashboard(s.store.Android(), s.store.IOS(), "all", "")
-	alerts, _ := dash["alerts"].([]map[string]any)
+	var alerts []map[string]any
+	switch v := dash["alerts"].(type) {
+	case []map[string]any:
+		alerts = v
+	case []any:
+		for _, item := range v {
+			if m, ok := item.(map[string]any); ok {
+				alerts = append(alerts, m)
+			}
+		}
+	}
 	if len(alerts) == 0 {
 		return
 	}
