@@ -418,6 +418,8 @@ func praiseThemeCounts(reviews []store.Review) []map[string]any {
 
 func tagReviews(list []store.Review) {
 	for i := range list {
+		list[i].Title = CleanReviewText(list[i].Title)
+		list[i].Text = CleanReviewText(list[i].Text)
 		tags := categorize(strings.TrimSpace(list[i].Title + " " + list[i].Text))
 		list[i].Tags = tags
 		list[i].Primary = tags[0]
@@ -749,10 +751,11 @@ func evidenceQuotes(reviews []store.Review, n int) []map[string]any {
 	sort.Slice(cp, func(i, j int) bool { return len(cp[i].Text) > len(cp[j].Text) })
 	out := []map[string]any{}
 	for _, r := range cp {
-		if len(r.Text) < 40 {
+		text := CleanReviewText(r.Text)
+		if IsLowSignalReview(text) || len(text) < 40 {
 			continue
 		}
-		out = append(out, map[string]any{"score": r.Score, "date": r.Date, "thumbsUp": r.ThumbsUp, "text": trim(r.Text, 280)})
+		out = append(out, map[string]any{"score": r.Score, "date": r.Date, "thumbsUp": r.ThumbsUp, "text": trim(text, 280)})
 		if len(out) >= n {
 			break
 		}
@@ -864,11 +867,16 @@ func formatFloat(v float64) string {
 }
 
 func trim(s string, n int) string {
-	s = strings.TrimSpace(s)
+	s = CleanReviewText(s)
 	if len(s) <= n {
 		return s
 	}
-	return s[:n] + "…"
+	// Avoid cutting mid-rune.
+	rs := []rune(s)
+	if len(rs) <= n {
+		return s
+	}
+	return string(rs[:n]) + "…"
 }
 
 func max(a, b int) int {
