@@ -209,12 +209,13 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 	}
 
 	// Alerts always use full history (not the UI range filter) so regressions stay visible.
+	// Size alerts from 1★/2★ only — 4★/5★ volume would drown issue spikes after all-ratings fetch.
 	fullA := filterReviews(nil, android, zero, zero)
 	fullI := filterReviews(nil, ios, zero, zero)
 	tagReviews(fullA)
 	tagReviews(fullI)
-	fullAll := append(append([]store.Review{}, fullA...), fullI...)
-	alerts := BuildAlerts(fullAll, now)
+	fullLow := append(append([]store.Review{}, filterScores(fullA, 1, 2)...), filterScores(fullI, 1, 2)...)
+	alerts := BuildAlerts(fullLow, now)
 	markers := VersionMarkers(aReviews, 8)
 
 	return map[string]any{

@@ -40,6 +40,29 @@ func TestBuildAlertsDetectsThemeSpike(t *testing.T) {
 	}
 }
 
+func TestBuildAlertsIgnoresHappyVolumeWhenOnlyLowStarPassed(t *testing.T) {
+	// Callers must pass 1★/2★ only; this guards the spike math on issue volume.
+	now := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	var reviews []store.Review
+	for i := 0; i < 2; i++ {
+		reviews = append(reviews, store.Review{
+			Date: now.AddDate(0, 0, -10).Format("2006-01-02"),
+			Text: "crash on open", Score: 1, Platform: "android",
+		})
+	}
+	for i := 0; i < 15; i++ {
+		reviews = append(reviews, store.Review{
+			Date: now.AddDate(0, 0, -1).Format("2006-01-02"),
+			Text: "app crash freeze stuck", Score: 1, Platform: "android",
+		})
+	}
+	tagReviews(reviews)
+	alerts := BuildAlerts(reviews, now)
+	if len(alerts) == 0 {
+		t.Fatal("expected issue-volume/theme alerts from 1★ spike")
+	}
+}
+
 func TestVersionMarkers(t *testing.T) {
 	reviews := []store.Review{
 		{Version: "11.1.0", Date: "2026-10-01"},

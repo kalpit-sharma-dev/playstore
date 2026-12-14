@@ -1,6 +1,7 @@
 (function(){
   const saved = localStorage.getItem('hdfc-theme');
-  document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+  // Default to black dark theme unless the user explicitly chose light.
+  document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
 })();
 
 window.__BASE_PATH__ = document.documentElement.getAttribute("data-base-path") || "";
