@@ -1,0 +1,13 @@
+node_modules/
+*.bak
+fonts/*.b64
+fonts/*.zip
+fonts/*.ttf
+data/
+*.exe
+/hdfc-reviews
+/hdfc-reviews-bin
+
+# Ephemeral per-star scrape dumps (combined all-ratings.json is enough)
+/[0-9]-star.json
+/[0-9]-star-*.json
