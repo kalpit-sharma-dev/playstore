@@ -90,6 +90,9 @@ func SearchReviews(android, ios *store.ReviewBundle, q ReviewQuery) (rows []stor
 		if q.Version != "all" && q.Version != "__none__" && r.Version != q.Version {
 			continue
 		}
+		if IsLowSignalReview(r.Title + " " + r.Text) {
+			continue
+		}
 		if needle != "" {
 			hay := strings.ToLower(strings.Join([]string{
 				r.Title, r.Text, r.UserName, r.Version, r.Device, r.PrimaryName, r.Platform, r.OSVersion,
