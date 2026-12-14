@@ -2,24 +2,156 @@
   "appId": "com.hdfcbank.android.now",
   "appName": "HDFC Bank App: Banking & Cards",
   "developer": "HDFC BANK",
-  "appScore": 4.5401564,
-  "appRatings": 1409126,
+  "appScore": 4.5373626,
+  "appRatings": 1409354,
   "appVersion": "11.1.0",
   "days": 200,
-  "cutoffISO": "2026-05-24T05:33:57.038Z",
-  "fetchedAt": "2026-12-10T05:34:44.204Z",
+  "cutoffISO": "2026-05-28T05:11:46.026Z",
+  "fetchedAt": "2026-12-14T05:12:34.391Z",
   "ratingsIncluded": [
     2
   ],
-  "count": 895,
+  "count": 899,
   "reviews": [
+    {
+      "id": "b7911b04-480b-4ef7-8678-8699dd01cc41",
+      "userName": "Shivang Jain",
+      "date": "2026-12-12T14:23:41.724Z",
+      "score": 2,
+      "text": "very slow app earlier version eas good",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Shivang, this is not the experience we want you to have. Please email us at support@hdfcbank.com along with your registered contact details and issue details. Mention the reference ID NMB11122680914 in the subject line for us to track it.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "f1c90f62-1ed2-4a2c-933d-828afea4d4fd",
+      "userName": "Nirjhar Majumder",
+      "date": "2026-12-12T07:28:18.292Z",
+      "score": 2,
+      "text": "The reliably slow, its so slow that it opens some time and some it doesn't. It never responds for the first time. Otherwise other features are ok. Shows data reliably. So the only constant is it's slowness and unresponsiveness. It's easier to check balance using upi apps.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB12122647410 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "8d64a4a2-fe98-4505-9d9b-97cf265aaa43",
+      "userName": "Suresh Rana",
+      "date": "2026-12-12T05:21:21.725Z",
+      "score": 2,
+      "text": "getting closed stating not secure connection even in mobile data",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Suresh, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB12122666373 in the subject for further assistance.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "c357855b-f0b2-443f-befc-cbcc5c7ac494",
+      "userName": "nilesh Mahajan",
+      "date": "2026-12-12T04:05:34.983Z",
+      "score": 2,
+      "text": "very slow working response is bad. after touch 5 to 10 seconds to work. never expected such lag issue from bigger bank like HDFC",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Nilesh, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB12122669673 in the subject for further assistance.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "7846b9e1-682e-49e9-b24a-8ab3d89b413d",
+      "userName": "Rajeev Sharma",
+      "date": "2026-12-12T03:20:31.255Z",
+      "score": 2,
+      "text": "App working very slow, Confirm CTA is not visible in redeem reward section of debit credit card points",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we appreciate your feedback. We'll keep working at giving you the best of services.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "e679bab3-705f-45a4-8064-527f240232e3",
+      "userName": "suneet sahadevan",
+      "date": "2026-12-11T17:58:33.989Z",
+      "score": 2,
+      "text": "The UI needs to be more professional, I found it to be cartoonish. Also there seems to be no clear structure to all the features; everything seems to be mixed and mashed together like Frankenstein's Monster.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we’ve redesigned the app for a simpler, clearer layout, faster navigation & easier access to key features. It’s built to make your banking smooth & secure. Give it a try! https://youtu.be/c5B5Bkq1E3E",
+      "source": "en-in"
+    },
+    {
+      "id": "1541267e-be5b-48b3-87d2-69b059399942",
+      "userName": "Satya Prakash",
+      "date": "2026-12-11T10:50:14.460Z",
+      "score": 2,
+      "text": "slowed Open of application .",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Satya, this is not the experience we want you to have. Please email us at support@hdfcbank.com along with your registered contact details and issue details. Mention the reference ID NMB11122643289 in the subject line for us to track it.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "5878c129-ec9d-401d-9943-bc4284a64d04",
+      "userName": "HARDIK JAIN",
+      "date": "2026-12-11T08:24:08.913Z",
+      "score": 2,
+      "text": "very slow and lagging",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Hardik, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfcbank.com along with your registered contact details. Mention the ref ID NMB11122660715 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "9458d400-b8b0-4f6f-be8b-22b7cbff34fa",
+      "userName": "Philomin Raju",
+      "date": "2026-12-10T16:42:48.302Z",
+      "score": 2,
+      "text": "I am facing a severe issue with the HDFC Bank app. Every time I open the app to log in, my internet connection suddenly slows down, making it impossible to access the portal or complete any transactions. My internet works fine for all other apps and websites. Please look into this bug and fix it in the next update.",
+      "thumbsUp": 1,
+      "version": "11.1.0",
+      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB10122697635 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "9360c008-dc3f-4d01-8835-ce7e31a5375d",
+      "userName": "Narendra Sanodiya",
+      "date": "2026-12-10T10:23:34.402Z",
+      "score": 2,
+      "text": "the app is very slow to use.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Narendra, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfcbank.com along with your registered contact details. Mention the ref ID NMB10122677342 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "616e5ca5-9757-43a4-a931-00b62479bbf1",
+      "userName": "Anurag Kashyap",
+      "date": "2026-12-10T01:54:43.910Z",
+      "score": 2,
+      "text": "previous version was best. but this version takes too time to open and it opens after 2/3 times attempt. kindly resolve this issue.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Anurag, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.inalong with your registered contact details. Mention the ref ID NMB10122618374 in the subject line for us to track it.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "41e7a8d5-a8dd-4242-aa05-0b62a0a13714",
+      "userName": "vishal thakkar",
+      "date": "2026-12-10T00:37:55.805Z",
+      "score": 2,
+      "text": "HDFC BANK Chor Hai Maine 1 year ka loan liye tha us loan ko 5 Year ka bana diya.loan cancell karne ko bola tho bhi Cancell Nahi kiya. ye sidha publick ko lutne wale hai. sabdhan raho HDFC SE.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Vishal, we aim to deliver the best experience at all times. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB10122602333 for us to track it and assist you further.\n",
+      "source": "en-in"
+    },
     {
       "id": "54bb9d2d-e900-4180-afa1-6153a81eed4b",
       "userName": "Hassel 2019",
       "date": "2026-12-09T04:41:44.360Z",
       "score": 2,
       "text": "Taking Long time to open and Process",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": null,
       "replyText": "Hi, we aim to deliver the best experience at all times. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB09122632767 in the subject line for us to track it.\n",
       "source": "en-in"
@@ -129,7 +261,7 @@
       "date": "2026-12-06T15:40:43.195Z",
       "score": 2,
       "text": "The app keeps throwing alert to close it and says My device is not secure as others can install apps in it. I have checked all the phone settings and all Installation sources are disabled. Have been unable to properly use the app for the past 15-20 days.",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": "11.1.0",
       "replyText": "Hi, we apologies for the inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB06122604573 in the subject for further assistance.",
       "source": "en-in"
@@ -272,7 +404,7 @@
       "date": "2026-12-01T04:39:19.936Z",
       "score": 2,
       "text": "I don't what is happening with the app.. last 2 months I m not able to open my mobile banking app.... It shows harmful app detected.... but no new apps installed.... tried installing again nd again but hardly 1-2 days it will work then again error of close app... even contacted customer care number but the IVR is so lengthy that no option to speak to executive is found....",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": "11.1.0",
       "replyText": "Hi Pooja, we aim to deliver the best experience at all times. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB01122675085 in the subject line for us to track it.",
       "source": "en-in"
@@ -305,7 +437,7 @@
       "date": "2026-11-30T03:00:36.102Z",
       "score": 2,
       "text": "Not able to redeem the Debit card point to my account through the app . After entering the point balance in the redeem box there is no option for the submit button in the app and automatic back to the previous page .this is full of Bugs . arrange to fix this",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": "11.1.0",
       "replyText": "Hi, we understand your concern. Kindly reach out to us at support@hdfc.bank.in with complete details of the issue along with your registered contact information. Please ensure to mention the reference ID NMB23112628295 in the subject line for faster resolution.\n",
       "source": "en-in"
@@ -316,7 +448,7 @@
       "date": "2026-11-29T08:51:10.994Z",
       "score": 2,
       "text": "The interface of this new App is very good compared to the old App. however most of the time it is difficult to log in. very tough to connect and transact in hours of need. not at all reliable. HDFC should take care of this prolonged issue and fix this asap.",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": "11.1.0",
       "replyText": "Hi, we understand your concern. Kindly reach out to us at support@hdfc.bank.in with complete details of the issue along with your registered contact information. Please ensure to mention the reference ID NMB29112658844 in the subject line for faster resolution.\n",
       "source": "en-in"
@@ -9768,94 +9900,6 @@
       "thumbsUp": 0,
       "version": "9.0.4",
       "replyText": "Hi, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "1c3baafb-2326-4000-9029-d8abcfdf81cd",
-      "userName": "Kashish Rajpurohit",
-      "date": "2026-05-26T18:39:23.242Z",
-      "score": 2,
-      "text": "good",
-      "thumbsUp": 0,
-      "version": "8.0.41",
-      "replyText": "Hi Kashish, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "f7b6956b-6a27-4e2c-ae69-34a40501742a",
-      "userName": "Rehan Haq",
-      "date": "2026-05-26T10:14:14.583Z",
-      "score": 2,
-      "text": "convenient. easy-to-use",
-      "thumbsUp": 0,
-      "version": "8.3.1",
-      "replyText": "Hi Rehan, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.",
-      "source": "en-in"
-    },
-    {
-      "id": "50f6bfdf-b8ef-4be4-a56b-ad858953171f",
-      "userName": "RAVI KUMAR",
-      "date": "2026-05-25T10:26:23.623Z",
-      "score": 2,
-      "text": "After updating the app , the app is not starting it self. Is there any glitches has been came after updating it.",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Ravi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB25052645310 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "756bf719-0f5a-4a84-8d02-57609802a561",
-      "userName": "Vipin Sharma",
-      "date": "2026-05-25T06:34:42.681Z",
-      "score": 2,
-      "text": "nice👍👍👍",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Vipin, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "f055737f-34b9-45c9-a0ba-f7088402938f",
-      "userName": "nirgun mungal",
-      "date": "2026-05-25T05:00:43.868Z",
-      "score": 2,
-      "text": "ok",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Nirgun, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB25052623066 in the subject for further assistance.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "decf090b-ab27-4835-9a65-d53491755eaa",
-      "userName": "Sk Sakir",
-      "date": "2026-05-24T15:15:13.226Z",
-      "score": 2,
-      "text": "good",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Sakir, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "8549dddf-9f6d-482d-a720-857036aaea89",
-      "userName": "ashvin Rathod",
-      "date": "2026-05-24T07:40:49.684Z",
-      "score": 2,
-      "text": "ok",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": null,
-      "source": "en-in"
-    },
-    {
-      "id": "42fb37a2-8d2e-4e97-9f1e-7879d9e72df3",
-      "userName": "Chitti",
-      "date": "2026-05-24T06:49:33.604Z",
-      "score": 2,
-      "text": "even new app aswell not working properly,always needs to install again.",
-      "thumbsUp": 0,
-      "version": null,
-      "replyText": "Hi Chitti, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB24052691605 in the subject for further assistance.\n",
       "source": "en-in"
     }
   ]
