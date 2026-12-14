@@ -77,13 +77,35 @@ async function openDashboard() {
   });
 }
 
+function assertNodeVersion() {
+  const [major, minor = 0] = process.versions.node.split('.').map(Number);
+  // ReadableStream became a stable global in Node 18; cheerio/undici need modern Node.
+  if (major < 18 || (major === 18 && minor < 17)) {
+    throw new Error(
+      `Node ${process.versions.node} is too old for Play/App Store fetch.\n` +
+        `  Required: Node >= 18.17 (Node 20 LTS recommended).\n` +
+        `  Fix: nvm install 20 && nvm use 20\n` +
+        `       then: rm -rf node_modules && npm install && npm run rebuild\n` +
+        `  Or reuse existing JSON: npm run rebuild:skip-fetch`
+    );
+  }
+  if (typeof globalThis.ReadableStream === 'undefined') {
+    throw new Error(
+      `This Node build is missing global ReadableStream (needed by fetch deps).\n` +
+        `  Upgrade to Node 20 LTS, then reinstall: rm -rf node_modules && npm install`
+    );
+  }
+}
+
 async function main() {
   console.log(`HDFC reviews rebuild (${process.platform})`);
+  console.log(`Node: ${process.versions.node}`);
   console.log(`Folder: ${__dirname}`);
   if (skipFetch) console.log('Mode: --skip-fetch (reuse existing review JSON)');
   if (withConsole) console.log('Mode: --with-console (attempt Play Console export)');
 
   if (!skipFetch) {
+    assertNodeVersion();
     await run('Fetch Android (Play Store)', 'fetch-reviews.mjs');
     await run('Fetch iOS (App Store)', 'fetch-ios-reviews.mjs');
   } else {

@@ -1,0 +1,83 @@
+# Air-gapped friendly: embedded seed in binary, no PVC, no runtime fetch.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hdfc-reviews
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hdfc-reviews-secrets
+  namespace: hdfc-reviews
+type: Opaque
+stringData:
+  ADMIN_TOKEN: "change-me"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hdfc-reviews
+  namespace: hdfc-reviews
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hdfc-reviews
+  template:
+    metadata:
+      labels:
+        app: hdfc-reviews
+    spec:
+      containers:
+        - name: hdfc-reviews
+          image: hdfc-reviews:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: ADDR
+              value: ":8080"
+            - name: BASE_PATH
+              value: /digital-banking-telemetry
+            - name: ALLOW_PUBLIC_READ
+              value: "true"
+            - name: FETCH_ON_START
+              value: "false"
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hdfc-reviews-secrets
+                  key: ADMIN_TOKEN
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hdfc-reviews
+  namespace: hdfc-reviews
+spec:
+  selector:
+    app: hdfc-reviews
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

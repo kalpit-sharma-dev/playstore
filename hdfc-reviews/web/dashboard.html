@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="__BASE_PATH_VALUE__">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HDFC Bank App — Android + iOS Low-Star Intelligence</title>
+<link rel="stylesheet" href="__BASE_PATH_VALUE__/static/dashboard.css" />
+</head>
+<body class="view-all">
+<div class="wrap">
+  <nav class="topnav">
+    <div class="brand-pill"><div class="brand-mark">HB</div> HDFC Review Intelligence</div>
+    <div class="u-flex">
+      <div class="nav-links" id="navLinks">
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#android" data-nav="android">Android</a>
+        <a href="#ios" data-nav="ios">iOS</a>
+        <a href="#compare" data-nav="compare">Compare</a>
+        <a href="#versions" data-nav="versions">Versions</a>
+        <a href="#playbook" data-nav="playbook">Fix playbook</a>
+        <a href="#explorer" data-nav="explorer">Explorer</a>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Light</button>
+    </div>
+  </nav>
+
+  <div class="platform-bar" id="platformBar">
+    <span class="hint">Focus</span>
+    <button type="button" class="plat-btn active" data-plat="all">Both platforms</button>
+    <button type="button" class="plat-btn" data-plat="android">Android <span class="plat-count" id="androidCountBtn">0</span></button>
+    <button type="button" class="plat-btn" data-plat="ios">iOS <span class="plat-count" id="iosCountBtn">0</span></button>
+  </div>
+
+  <div class="range-bar" id="rangeBar">
+    <span class="hint">Time</span>
+    <button type="button" class="range-btn" data-range="1d">1 day</button>
+    <button type="button" class="range-btn" data-range="7d">Week</button>
+    <button type="button" class="range-btn" data-range="30d">Month</button>
+    <button type="button" class="range-btn" data-range="90d">Quarter</button>
+    <button type="button" class="range-btn" data-range="365d">Year</button>
+    <button type="button" class="range-btn" data-range="all">All</button>
+    <button type="button" class="range-btn" data-range="monthwise">Month-wise</button>
+    <select id="monthSelect" aria-label="Month" hidden>
+      <option value="">All months</option>
+    </select>
+  </div>
+
+  <header class="hero" id="overview">
+    <div class="eyebrow">Android Play · iOS App Store · Last 200 days</div>
+    <h1>Low-star voice of the customer for <span>HDFC Bank App</span></h1>
+    <p class="hero-lead" id="heroLead"></p>
+    <div class="meta-row" id="metaChips"></div>
+  </header>
+
+  <div class="lane-grid" id="platformLanes"></div>
+
+  <section class="section" id="versions">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Metadata coverage</div>
+        <h2>App version &amp; device model</h2>
+        <p>What we have from public feeds today, and what still needs Play Console credentials.</p>
+      </div>
+    </div>
+    <div class="panel meta-panel">
+      <div class="coverage-grid" id="coverageCards"></div>
+      <p class="muted" id="deviceNote"></p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel android-panel">
+        <h3>Top Android app versions</h3>
+        <div class="bars" id="androidVersionBars"></div>
+      </div>
+      <div class="panel ios-panel">
+        <h3>Top iOS app versions</h3>
+        <div class="bars" id="iosVersionOverviewBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Cross-platform</div>
+        <h2>Android vs iOS compare</h2>
+        <p>Same window, side-by-side theme pressure — use this to prioritize shared reliability work.</p>
+      </div>
+    </div>
+    <div class="grid grid-3" id="compareKpis"></div>
+    <div class="panel">
+      <div class="compare-head">
+        <div>Theme</div>
+        <div class="col-android">Android</div>
+        <div class="col-ios">iOS</div>
+      </div>
+      <div id="compareThemes"></div>
+    </div>
+    <div class="grid grid-3" id="insightGrid"></div>
+  </section>
+
+  <section class="section" id="android" data-platform="android">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag android">Android · Google Play</div>
+        <h2>Android deep dive</h2>
+        <p>Full public 1★ + 2★ comment set for <code>com.hdfcbank.android.now</code> — themes, weekly volume, and issue detail.</p>
+      </div>
+    </div>
+    <div class="grid grid-4" id="androidKpis"></div>
+    <div class="panel android-panel" id="androidRatingCompare"></div>
+    <div class="grid grid-2">
+      <div class="panel android-panel">
+        <h3>Weekly 1★ + 2★ volume (Android)</h3>
+        <div class="week-chart" id="weekChart"></div>
+        <div class="legend">
+          <span><i class="dot one"></i> 1-star</span>
+          <span><i class="dot two"></i> 2-star</span>
+        </div>
+      </div>
+      <div class="panel android-panel">
+        <h3>Primary theme share (Android)</h3>
+        <div class="bars" id="themeBars"></div>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel android-panel">
+        <h3>Top terms in Android comments</h3>
+        <div class="words" id="wordCloud"></div>
+      </div>
+      <div class="panel android-panel">
+        <h3>Comment length &amp; app versions</h3>
+        <div id="auxStats"></div>
+      </div>
+    </div>
+    <div class="panel android-panel">
+      <h3>Developer replies &amp; Play Console</h3>
+      <div id="androidEnrich"></div>
+      <div id="playConsoleStatus"></div>
+    </div>
+    <div class="section-head">
+      <div>
+        <h2 class="subhead">Android issues in detail</h2>
+        <p>Every primary-tagged Android review, grouped by issue.</p>
+      </div>
+      <div class="toolbar toolbar-flush">
+        <div class="chips" id="severityChips"></div>
+        <button class="btn" id="expandAll" type="button">Expand all</button>
+        <button class="btn" id="collapseAll" type="button">Collapse all</button>
+      </div>
+    </div>
+    <div id="issueList"></div>
+  </section>
+
+  <section class="section" id="ios" data-platform="ios">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag ios">iOS · App Store</div>
+        <h2>iOS deep dive</h2>
+        <p>Public Customer Reviews API sample for App Store id <code>6504402552</code> — same 200-day 1★/2★ filter.</p>
+      </div>
+    </div>
+    <div class="grid grid-4" id="iosKpis"></div>
+    <div class="grid grid-2">
+      <div class="panel ios-panel">
+        <h3>Primary theme share (iOS)</h3>
+        <div class="bars" id="iosThemeBars"></div>
+        <div class="faint" id="iosApiNote"></div>
+      </div>
+      <div class="panel ios-panel">
+        <h3>Top terms &amp; versions (iOS)</h3>
+        <div class="words" id="iosWordCloud"></div>
+        <div class="bars" id="iosVersionBars"></div>
+      </div>
+    </div>
+    <div class="panel ios-panel">
+      <h3>iOS customer evidence</h3>
+      <div id="iosSamples"></div>
+    </div>
+  </section>
+
+  <section class="section" id="playbook">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Shared fix backlog</div>
+        <h2>Fix playbook</h2>
+        <p>Root causes, verification, done-when, telemetry, and evidence — primarily sized from Android volume, validated against iOS themes.</p>
+      </div>
+    </div>
+    <div class="playbook-grid" id="playbookList"></div>
+    <div class="section-head">
+      <div>
+        <h2 class="subhead">Fix plan backlog</h2>
+        <p>Assignable actions — start with P0 reliability.</p>
+      </div>
+    </div>
+    <div id="fixList"></div>
+  </section>
+
+  <section class="section" id="explorer">
+    <div class="section-head">
+      <div>
+        <h2>Comment explorer</h2>
+        <p>Search Android and iOS 1★/2★ comments. Filter by platform. Press <kbd>/</kbd> to focus search.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search comments, users, versions…" autocomplete="off" />
+      <select id="platformFilter">
+        <option value="all">Both platforms</option>
+        <option value="android">Android only</option>
+        <option value="ios">iOS only</option>
+      </select>
+      <select id="scoreFilter">
+        <option value="all">All ratings</option>
+        <option value="1">1-star only</option>
+        <option value="2">2-star only</option>
+      </select>
+      <select id="themeFilter"><option value="all">All themes</option></select>
+      <select id="versionFilter"><option value="all">All versions</option></select>
+      <select id="sortFilter">
+        <option value="date-desc">Newest first</option>
+        <option value="date-asc">Oldest first</option>
+        <option value="thumbs-desc">Most helpful</option>
+        <option value="len-desc">Longest comments</option>
+      </select>
+      <button class="btn" id="exportCsv" type="button">Export filtered CSV</button>
+    </div>
+    <div class="faint" id="explorerCount"></div>
+    <div class="table-wrap">
+      <table class="reviews">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Date</th>
+            <th>Rating</th>
+            <th>Theme</th>
+            <th>User</th>
+            <th>Helpful</th>
+            <th>App version</th>
+            <th>Device</th>
+            <th>Comment</th>
+          </tr>
+        </thead>
+        <tbody id="explorerBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer" id="footerNote"></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="__BASE_PATH_VALUE__/static/dashboard.js" defer></script>
+</body>
+</html>
