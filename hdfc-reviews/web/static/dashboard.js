@@ -24,7 +24,7 @@ window.__BASE_PATH__ = document.documentElement.getAttribute("data-base-path") |
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="error-banner">Failed to load dashboard data: '
       + String(err).replace(/</g,'&lt;') + '</div>');
-    DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], iosWords: [], versions: [], iosVersions: [], iosThemes: [], combined: { primaryCounts: [], weeklyVolume: [] }, byRating: {}, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
+    DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], happyWords: [], iosWords: [], iosHappyWords: [], versions: [], iosVersions: [], iosThemes: [], iosHappyThemes: [], combined: { primaryCounts: [], weeklyVolume: [], happyCounts: [] }, byRating: {}, sentiment: { happy: {}, issues: {}, mixed: {}, byScore: {} }, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
   }
   const m = DATA.meta || {};
   const x = DATA.crossPlatform || {};
@@ -102,9 +102,9 @@ document.getElementById('deviceNote').innerHTML =
 })();
 
 document.getElementById('heroLead').innerHTML =
-  `Separated views for <strong class="u-color-android">Android Play</strong> (${(m.androidTotal||0).toLocaleString()} low-star comments)
-  and <strong class="u-color-ios">iOS App Store</strong> (${(m.iosTotal||0).toLocaleString()} low-star comments)
-  over <strong>${m.days || 200} days</strong>. Use the focus control above to switch platforms — nothing is mixed into one pile.`;
+  `Separated views for <strong class="u-color-android">Android Play</strong> (${(m.androidTotal||0).toLocaleString()} reviews, all ratings)
+  and <strong class="u-color-ios">iOS App Store</strong> (${(m.iosTotal||0).toLocaleString()} reviews)
+  over <strong>${m.days || 200} days</strong>. See <a href="#sentiment">Happy vs issues</a> for what delighted customers and what blocked them.`;
 
 document.getElementById('metaChips').innerHTML = [
   ['Window', m.windowLabel],
@@ -133,20 +133,22 @@ document.getElementById('metaChips').innerHTML = [
   const iThemes = (DATA.iosThemes || []).filter(t => t.id !== 'other').slice(0, 5);
   const aMax = Math.max(...aThemes.map(t => t.count), 1);
   const iMax = Math.max(...iThemes.map(t => t.count), 1);
-  const a1 = m.androidByScore?.[1] ?? m.byScore?.[1] ?? 0;
-  const a2 = m.androidByScore?.[2] ?? m.byScore?.[2] ?? 0;
-  const i1 = m.iosByScore?.[1] ?? 0;
-  const i2 = m.iosByScore?.[2] ?? 0;
+  const aBy = m.androidByScore || m.byScore || {};
+  const iBy = m.iosByScore || {};
+  const a1 = aBy[1] ?? aBy['1'] ?? 0;
+  const a5 = aBy[5] ?? aBy['5'] ?? 0;
+  const i1 = iBy[1] ?? iBy['1'] ?? 0;
+  const i5 = iBy[5] ?? iBy['5'] ?? 0;
   document.getElementById('platformLanes').innerHTML = `
     <article class="lane android">
       <div class="lane-head">
         <div class="lane-title"><span class="lane-icon">A</span> Android · Play Store</div>
-        <div class="lane-kicker">Public feed</div>
+        <div class="lane-kicker">Public feed · 1★–5★</div>
       </div>
       <div class="lane-metrics">
-        <div class="lane-metric"><div class="lm-label">Low-star</div><div class="lm-value">${(m.androidTotal||0).toLocaleString()}</div><div class="lm-sub">with comments</div></div>
+        <div class="lane-metric"><div class="lm-label">All ratings</div><div class="lm-value">${(m.androidTotal||0).toLocaleString()}</div><div class="lm-sub">${(m.androidLowStar||0).toLocaleString()} issues · ${(m.androidHappy||0).toLocaleString()} happy</div></div>
         <div class="lane-metric"><div class="lm-label">1-star</div><div class="lm-value">${Number(a1).toLocaleString()}</div><div class="lm-sub">${((100*a1)/(m.androidTotal||1)).toFixed(0)}% of set</div></div>
-        <div class="lane-metric"><div class="lm-label">2-star</div><div class="lm-value">${Number(a2).toLocaleString()}</div><div class="lm-sub">Score ${Number(m.appScore||0).toFixed(2)}</div></div>
+        <div class="lane-metric"><div class="lm-label">5-star</div><div class="lm-value">${Number(a5).toLocaleString()}</div><div class="lm-sub">Score ${Number(m.appScore||0).toFixed(2)}</div></div>
       </div>
       <div class="lane-themes">
         ${aThemes.map(t => `
@@ -167,9 +169,9 @@ document.getElementById('metaChips').innerHTML = [
         <div class="lane-kicker">Public API sample</div>
       </div>
       <div class="lane-metrics">
-        <div class="lane-metric"><div class="lm-label">Low-star</div><div class="lm-value">${(m.iosTotal||0).toLocaleString()}</div><div class="lm-sub">1★/2★ filtered</div></div>
+        <div class="lane-metric"><div class="lm-label">All ratings</div><div class="lm-value">${(m.iosTotal||0).toLocaleString()}</div><div class="lm-sub">${(m.iosLowStar||0).toLocaleString()} issues · ${(m.iosHappy||0).toLocaleString()} happy</div></div>
         <div class="lane-metric"><div class="lm-label">1-star</div><div class="lm-value">${Number(i1).toLocaleString()}</div><div class="lm-sub">${((100*i1)/(m.iosTotal||1)).toFixed(0)}% of set</div></div>
-        <div class="lane-metric"><div class="lm-label">2-star</div><div class="lm-value">${Number(i2).toLocaleString()}</div><div class="lm-sub">Score ${m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—'}</div></div>
+        <div class="lane-metric"><div class="lm-label">5-star</div><div class="lm-value">${Number(i5).toLocaleString()}</div><div class="lm-sub">Score ${m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—'}</div></div>
       </div>
       <div class="lane-themes">
         ${iThemes.map(t => `
@@ -219,33 +221,90 @@ document.getElementById('metaChips').innerHTML = [
   window.setPlatformFocus = setPlat;
 })();
 
+/* Sentiment: happy vs issues */
+(function(){
+  const s = DATA.sentiment || {};
+  const happy = s.happy || {};
+  const issues = s.issues || {};
+  const mixed = s.mixed || {};
+  const by = (s.byScore && s.byScore.combined) || m.byScore || {};
+  document.getElementById('sentimentKpis').innerHTML = [
+    { label: 'Happy (4★–5★)', value: Number(happy.count||0).toLocaleString(), sub: (happy.pctOfTotal||0) + '% of reviews · ' + (happy.scoreRange||'4★–5★'), cls: 'teal' },
+    { label: 'Issues (1★–2★)', value: Number(issues.count||0).toLocaleString(), sub: (issues.pctOfTotal||0) + '% of reviews · fix-plan source', cls: 'danger' },
+    { label: 'Mixed (3★)', value: Number(mixed.count||0).toLocaleString(), sub: (mixed.pctOfTotal||0) + '% · neither praise nor crisis', cls: 'accent' },
+  ].map(x => `<div class="stat ${x.cls}"><div class="label">${esc(x.label)}</div><div class="value u-fs-17">${esc(x.value)}</div><div class="sub">${esc(x.sub)}</div></div>`).join('');
+
+  const totalStars = [1,2,3,4,5].reduce((n, k) => n + Number(by[k] ?? by[String(k)] ?? 0), 0) || 1;
+  document.getElementById('ratingMix').innerHTML = [1,2,3,4,5].map(star => {
+    const n = Number(by[star] ?? by[String(star)] ?? 0);
+    const pct = Math.max(0, Math.round(1000 * n / totalStars) / 10);
+    return `<div class="rating-mix-row">
+      <div class="rm-label">${star}★</div>
+      <div class="rm-track">${barSvg(pct, "star-" + star)}</div>
+      <div class="rm-val">${n.toLocaleString()}</div>
+    </div>`;
+  }).join('');
+
+  const happyThemes = (happy.themes || DATA.combined.happyCounts || []).filter(t => t.id !== 'praise_other').slice(0, 8);
+  const sadThemes = (issues.themes || DATA.combined.primaryCounts || []).filter(t => t.id !== 'other').slice(0, 8);
+  const hMax = Math.max(...happyThemes.map(t => t.count), 1);
+  const sMax = Math.max(...sadThemes.map(t => t.count), 1);
+  document.getElementById('happyThemeBars').innerHTML = happyThemes.map(t => `
+    <div class="bar-row">
+      <div class="bar-label" title="${esc(t.name)}">${esc(shortTheme(t.name))}</div>
+      <div class="bar-track">${barSvg((100*t.count/hMax).toFixed(1), "happy")}</div>
+      <div class="bar-val">${t.count}</div>
+    </div>`).join('') || '<p class="muted">No praise themes yet — fetch 4★/5★ reviews.</p>';
+  document.getElementById('sadThemeBars').innerHTML = sadThemes.map(t => `
+    <div class="bar-row">
+      <div class="bar-label" title="${esc(t.name)}">${esc(shortTheme(t.name))}</div>
+      <div class="bar-track">${barSvg((100*t.count/sMax).toFixed(1), "danger")}</div>
+      <div class="bar-val">${t.count}</div>
+    </div>`).join('') || '<p class="muted">No issue themes.</p>';
+
+  document.getElementById('happyWordCloud').innerHTML = (happy.words || DATA.happyWords || []).slice(0, 20).map(w =>
+    `<span class="word happy"><b>${esc(w.word)}</b> · ${w.count}</span>`
+  ).join('') || '';
+  document.getElementById('sadWordCloud').innerHTML = (issues.words || DATA.words || []).slice(0, 20).map(w =>
+    `<span class="word sad"><b>${esc(w.word)}</b> · ${w.count}</span>`
+  ).join('') || '';
+
+  document.getElementById('happyEvidence').innerHTML = (happy.evidence || []).slice(0, 5).map(q =>
+    `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)}</span><br>${esc(q.text)}</div>`
+  ).join('') || '<p class="muted">No happy evidence quotes yet.</p>';
+  document.getElementById('sadEvidence').innerHTML = (issues.evidence || []).slice(0, 5).map(q =>
+    `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)}</span><br>${esc(q.text)}</div>`
+  ).join('') || '<p class="muted">No issue evidence quotes.</p>';
+})();
+
 /* Android KPIs + enrich */
 document.getElementById('androidKpis').innerHTML = [
-  { label: 'Android low-star', value: (m.androidTotal||0).toLocaleString(), sub: '1★ + 2★ with text', cls: 'android' },
-  { label: 'Mention slow / loading', value: (m.slowPct||0) + '%', sub: 'Strongest lexical signal', cls: 'danger' },
-  { label: 'Primary: login / auth', value: (DATA.issueDetails.find(i=>i.id==='login_auth')?.pctPrimary||0) + '%', sub: 'Cannot enter the product', cls: 'accent' },
-  { label: "Primary: crash / won't open", value: (DATA.issueDetails.find(i=>i.id==='crash_stability')?.pctPrimary||0) + '%', sub: 'Blocks all journeys', cls: 'accent' },
+  { label: 'Android reviews', value: (m.androidTotal||0).toLocaleString(), sub: '1★–5★ with text', cls: 'android' },
+  { label: 'Issues (1★–2★)', value: (m.androidLowStar||0).toLocaleString(), sub: (m.slowPct||0) + '% mention slow/loading', cls: 'danger' },
+  { label: 'Happy (4★–5★)', value: (m.androidHappy||0).toLocaleString(), sub: 'Praise themes below', cls: 'teal' },
+  { label: "Primary: crash / won't open", value: (DATA.issueDetails.find(i=>i.id==='crash_stability')?.pctPrimary||0) + '%', sub: 'Of issue set', cls: 'accent' },
 ].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-17">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
 
-document.getElementById('androidRatingCompare').innerHTML = `
-  <div class="compare">
-    <div class="side">
-      <h4>Android 1-star</h4>
-      <div class="num u-color-one">${Number(m.androidByScore?.[1]||m.byScore[1]).toLocaleString()}</div>
-      <div class="faint">Play Store public comments</div>
-    </div>
-    <div class="vs">VS</div>
-    <div class="side u-ta-right">
-      <h4>Android 2-star</h4>
-      <div class="num u-color-two">${Number(m.androidByScore?.[2]||m.byScore[2]).toLocaleString()}</div>
-      <div class="faint">Same failure stack, often more descriptive</div>
-    </div>
-  </div>`;
+(function(){
+  const by = m.androidByScore || m.byScore || {};
+  document.getElementById('androidRatingCompare').innerHTML = `
+    <div class="rating-strip">
+      ${[1,2,3,4,5].map(star => {
+        const n = Number(by[star] ?? by[String(star)] ?? 0);
+        return `<div class="rating-tile star-${star}">
+          <div class="rt-label">${star}★</div>
+          <div class="rt-num">${n.toLocaleString()}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+})();
 
 (function(){
   const weeks = DATA.combined.weeklyVolume || [];
-  const byWeek1 = Object.fromEntries((DATA.byRating?.[1]?.weeklyVolume||[]).map(w => [w.weekStart, w.count]));
-  const byWeek2 = Object.fromEntries((DATA.byRating?.[2]?.weeklyVolume||[]).map(w => [w.weekStart, w.count]));
+  const byWeek = {};
+  for (let s = 1; s <= 5; s++) {
+    byWeek[s] = Object.fromEntries((DATA.byRating?.[s]?.weeklyVolume || DATA.byRating?.[String(s)]?.weeklyVolume || []).map(w => [w.weekStart, w.count]));
+  }
   const markers = DATA.versionMarkers || [];
   const byWeekMarker = {};
   markers.forEach(mk => {
@@ -254,17 +313,18 @@ document.getElementById('androidRatingCompare').innerHTML = `
   });
   const max = Math.max(...weeks.map(w => w.count), 1);
   document.getElementById('weekChart').innerHTML = weeks.map(w => {
-    const one = byWeek1[w.weekStart] || 0;
-    const two = byWeek2[w.weekStart] || 0;
-    const h1 = Math.max(4, Math.round((one / max) * 140));
-    const h2 = Math.max(two ? 4 : 0, Math.round((two / max) * 140));
+    const counts = [1,2,3,4,5].map(s => byWeek[s][w.weekStart] || 0);
+    const heights = counts.map(c => Math.max(c ? 3 : 0, Math.round((c / max) * 110)));
+    const tip = counts.map((c,i) => `${c}×${i+1}★`).join(', ');
+    const gap = 7;
+    const rects = heights.map((h,i) => `<rect class="s${i+1}" x="${2+i*gap}" y="${120-h}" width="5" height="${h}"></rect>`).join('');
     const marks = byWeekMarker[w.weekStart] || [];
     const markCls = marks.length ? ' has-marker' : '';
     const markLabel = marks.slice(0, 2).join(', ');
     const titleExtra = marks.length ? ` · first seen ${marks.join(', ')}` : '';
-    return `<div class="week-col${markCls}" data-marker="${esc(markLabel)}" title="${w.weekStart}: ${one}×1★, ${two}×2★${titleExtra}">
+    return `<div class="week-col${markCls}" data-marker="${esc(markLabel)}" title="${w.weekStart}: ${tip}${titleExtra}">
       <div class="week-stack">
-        <svg class="week-svg" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><rect class="one" x="4" y="${120-h1}" width="14" height="${h1}" fill="var(--one)"></rect><rect class="two" x="22" y="${120-h2}" width="14" height="${h2}" fill="var(--two)"></rect></svg>
+        <svg class="week-svg" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true">${rects}</svg>
       </div>
       <div class="week-label">${w.weekStart.slice(5)}</div>
     </div>`;
@@ -338,10 +398,10 @@ document.getElementById('wordCloud').innerHTML = (DATA.words||[]).slice(0, 36).m
 
 /* iOS section */
 document.getElementById('iosKpis').innerHTML = [
-  { label: 'iOS low-star', value: (m.iosTotal||0).toLocaleString(), sub: 'Public API · 200d filter', cls: 'ios' },
-  { label: '1-star', value: Number(m.iosByScore?.[1]||0).toLocaleString(), sub: 'of iOS low-star set', cls: 'danger' },
-  { label: 'Top theme', value: shortTheme((DATA.iosThemes||[]).find(t=>t.id!=='other')?.name || '—'), sub: 'Primary tag leader', cls: 'accent' },
-  { label: 'Store score', value: m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—', sub: 'App version ' + (m.iosVersion || '—'), cls: 'teal' },
+  { label: 'iOS reviews', value: (m.iosTotal||0).toLocaleString(), sub: 'Public API · 1★–5★', cls: 'ios' },
+  { label: 'Issues (1★–2★)', value: (m.iosLowStar||0).toLocaleString(), sub: Number(m.iosByScore?.[1]||0).toLocaleString() + ' are 1★', cls: 'danger' },
+  { label: 'Happy (4★–5★)', value: (m.iosHappy||0).toLocaleString(), sub: 'Praise sample', cls: 'teal' },
+  { label: 'Store score', value: m.iosScore != null ? Number(m.iosScore).toFixed(2) : '—', sub: 'App version ' + (m.iosVersion || '—'), cls: 'accent' },
 ].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-155">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
 
 (function(){
@@ -363,7 +423,7 @@ document.getElementById('iosWordCloud').innerHTML = (DATA.iosWords||[]).slice(0,
 (function(){
   const vers = DATA.iosVersions || [];
   const max = Math.max(...vers.map(v => v.count), 1);
-  document.getElementById('iosVersionBars').innerHTML = `<div class="faint u-mb-8">Top iOS app versions in low-star reviews</div>` +
+  document.getElementById('iosVersionBars').innerHTML = `<div class="faint u-mb-8">Top iOS app versions in reviews</div>` +
     vers.slice(0,6).map(v => `
       <div class="bar-row">
         <div class="bar-label">v${esc(v.version)}</div>
@@ -856,12 +916,12 @@ sections.forEach(id => { const el = document.getElementById(id); if (el) io.obse
   }
   const eyebrow = document.querySelector('.hero .eyebrow');
   if (eyebrow && DATA.meta && DATA.meta.rangeLabel) {
-    eyebrow.textContent = `Android Play · iOS App Store · ${DATA.meta.rangeLabel}`;
+    eyebrow.textContent = `Android Play · iOS App Store · 1★–5★ · ${DATA.meta.rangeLabel}`;
   }
 })();
 
 document.getElementById('footerNote').innerHTML =
-  `Android Play + iOS App Store public 1★/2★ (${m.days||200}d). Generated ${esc(m.generatedLabel)}. Platform lanes are separated — use Focus to switch. Play Console device export optional via PLAY-CONSOLE.md.`;
+  `Android Play + iOS App Store public 1★–5★ (${m.days||200}d). Happy = 4★/5★ praise · Issues = 1★/2★ fix plan. Generated ${esc(m.generatedLabel)}. Play Console device export optional via PLAY-CONSOLE.md.`;
 
 
 })().catch(function (err) { console.error(err); });

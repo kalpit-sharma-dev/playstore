@@ -71,7 +71,7 @@ async function pull(sort, label) {
     for (const r of rows) {
       const ts = r.updated ? new Date(r.updated).getTime() : 0;
       oldest = Math.min(oldest, ts || Infinity);
-      if (![1, 2].includes(r.score)) continue;
+      if (![1, 2, 3, 4, 5].includes(r.score)) continue;
       if (ts && ts < cutoff) continue;
       const key = r.id || `${r.userName}|${r.updated}|${(r.text || '').slice(0, 40)}`;
       if (seen.has(key)) continue;
@@ -91,7 +91,7 @@ async function pull(sort, label) {
       added++;
     }
     console.log(
-      `${label} p${page}: ${rows.length} fetched, +${added} low-star in window, oldest=${new Date(oldest).toISOString()}, total=${all.length}`
+      `${label} p${page}: ${rows.length} fetched, +${added} in window, oldest=${new Date(oldest).toISOString()}, total=${all.length}`
     );
     if (oldest < cutoff && label === 'recent') {
       console.log(`${label}: past cutoff`);
@@ -105,10 +105,10 @@ await pull(store.sort.RECENT, 'recent');
 await pull(store.sort.HELPFUL, 'helpful');
 
 all.sort((a, b) => new Date(b.date) - new Date(a.date));
-const byScore = {
-  1: all.filter((r) => r.score === 1).length,
-  2: all.filter((r) => r.score === 2).length,
-};
+const byScore = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+for (const r of all) {
+  if (byScore[r.score] != null) byScore[r.score]++;
+}
 
 const out = {
   platform: 'ios',
@@ -118,11 +118,11 @@ const out = {
   days: DAYS,
   cutoffISO: new Date(cutoff).toISOString(),
   fetchedAt: new Date().toISOString(),
-  ratingsIncluded: [1, 2],
+  ratingsIncluded: [1, 2, 3, 4, 5],
   count: all.length,
   byScore,
   apiNote:
-    'Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, filtered to 1★/2★ within 200 days. Not a full private App Store Connect export.',
+    'Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, all star ratings 1★–5★ within 200 days. Not a full private App Store Connect export.',
   reviews: all,
 };
 
@@ -134,6 +134,9 @@ function writeOut(filename, contents) {
 }
 
 console.log(`Output directory: ${OUT_DIR}`);
+writeOut('ios-all-ratings-200d.json', JSON.stringify(out, null, 2));
+writeOut('ios-all-ratings.json', JSON.stringify(out, null, 2));
+// Keep legacy filenames for seed sync
 writeOut('ios-low-star-200d.json', JSON.stringify(out, null, 2));
 writeOut('ios-low-star.json', JSON.stringify(out, null, 2));
 
@@ -144,8 +147,9 @@ const lines = [header.join(',')].concat(
     [r.score, r.date, r.userName, r.version, r.title, r.text, r.source].map(esc).join(',')
   )
 );
+writeOut('ios-all-ratings-200d.csv', lines.join('\n'));
 writeOut('ios-low-star-200d.csv', lines.join('\n'));
 writeOut('ios-low-star.csv', lines.join('\n'));
 
-console.log('\nSaved', all.length, 'iOS 1★+2★ reviews', byScore);
+console.log('\nSaved', all.length, 'iOS 1★–5★ reviews', byScore);
 console.log('with text', all.filter((r) => r.text).length);

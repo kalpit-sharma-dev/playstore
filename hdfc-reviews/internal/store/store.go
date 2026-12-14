@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"sync"
 	"time"
 )
@@ -264,8 +265,14 @@ func (s *Store) SeedFromDir(seedDir string) error {
 	if !empty || seedDir == "" {
 		return nil
 	}
-	androidPath := filepath.Join(seedDir, "low-star.json")
-	iosPath := filepath.Join(seedDir, "ios-low-star.json")
+	androidPath := filepath.Join(seedDir, "all-ratings.json")
+	if _, err := os.Stat(androidPath); err != nil {
+		androidPath = filepath.Join(seedDir, "low-star.json")
+	}
+	iosPath := filepath.Join(seedDir, "ios-all-ratings.json")
+	if _, err := os.Stat(iosPath); err != nil {
+		iosPath = filepath.Join(seedDir, "ios-low-star.json")
+	}
 	var firstErr error
 	if b, err := os.ReadFile(androidPath); err == nil {
 		var bundle ReviewBundle
@@ -305,17 +312,18 @@ func normalizeBundle(b *ReviewBundle, platform string) {
 		return
 	}
 	b.Platform = platform
-	one, two := 0, 0
+	byScore := map[string]int{"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}
 	for i := range b.Reviews {
 		b.Reviews[i].Platform = platform
-		if b.Reviews[i].Score == 1 {
-			one++
-		} else if b.Reviews[i].Score == 2 {
-			two++
+		if s := b.Reviews[i].Score; s >= 1 && s <= 5 {
+			byScore[strconv.Itoa(s)]++
 		}
 	}
 	b.Count = len(b.Reviews)
-	b.ByScore = map[string]int{"1": one, "2": two}
+	b.ByScore = byScore
+	if b.RatingsIncluded == nil {
+		b.RatingsIncluded = []int{1, 2, 3, 4, 5}
+	}
 	if b.FetchedAt == "" {
 		b.FetchedAt = time.Now().UTC().Format(time.RFC3339)
 	}

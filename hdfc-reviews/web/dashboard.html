@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HDFC Bank App — Android + iOS Low-Star Intelligence</title>
+<title>HDFC Bank App — Android + iOS Review Intelligence (1★–5★)</title>
 <link rel="stylesheet" href="__BASE_PATH_VALUE__/static/dashboard.css" />
 </head>
 <body class="view-all">
@@ -13,6 +13,7 @@
     <div class="u-flex">
       <div class="nav-links" id="navLinks">
         <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#sentiment" data-nav="overview">Happy / Issues</a>
         <a href="#android" data-nav="android">Android</a>
         <a href="#ios" data-nav="ios">iOS</a>
         <a href="#compare" data-nav="compare">Compare</a>
@@ -46,8 +47,8 @@
   </div>
 
   <header class="hero" id="overview">
-    <div class="eyebrow">Android Play · iOS App Store · Last 200 days</div>
-    <h1>Low-star voice of the customer for <span>HDFC Bank App</span></h1>
+    <div class="eyebrow">Android Play · iOS App Store · All ratings 1★–5★ · Last 200 days</div>
+    <h1>Voice of the customer for <span>HDFC Bank App</span></h1>
     <p class="hero-lead" id="heroLead"></p>
     <div class="meta-row" id="metaChips"></div>
   </header>
@@ -55,6 +56,35 @@
   <div id="alertBanner" class="alert-banner u-hidden" aria-live="polite"></div>
 
   <div class="lane-grid" id="platformLanes"></div>
+
+  <section class="section" id="sentiment">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Sentiment</div>
+        <h2>Happy vs issues</h2>
+        <p>4★–5★ praise themes versus 1★–2★ pain points — what delighted customers and what blocked them.</p>
+      </div>
+    </div>
+    <div class="grid grid-3" id="sentimentKpis"></div>
+    <div class="panel" id="ratingMixPanel">
+      <h3>Rating mix (Android + iOS)</h3>
+      <div class="rating-mix" id="ratingMix"></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel sentiment-happy">
+        <h3>What made customers happy</h3>
+        <div class="bars" id="happyThemeBars"></div>
+        <div class="words" id="happyWordCloud"></div>
+        <div id="happyEvidence"></div>
+      </div>
+      <div class="panel sentiment-sad">
+        <h3>What made them sad / had issues</h3>
+        <div class="bars" id="sadThemeBars"></div>
+        <div class="words" id="sadWordCloud"></div>
+        <div id="sadEvidence"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="versions">
     <div class="section-head">
@@ -105,21 +135,24 @@
       <div>
         <div class="platform-tag android">Android · Google Play</div>
         <h2>Android deep dive</h2>
-        <p>Full public 1★ + 2★ comment set for <code>com.hdfcbank.android.now</code> — themes, weekly volume, and issue detail.</p>
+        <p>Full public 1★–5★ comment set for <code>com.hdfcbank.android.now</code> — rating mix, themes, weekly volume, and issue detail (fix plan from 1★/2★).</p>
       </div>
     </div>
     <div class="grid grid-4" id="androidKpis"></div>
     <div class="panel android-panel" id="androidRatingCompare"></div>
     <div class="grid grid-2">
       <div class="panel android-panel">
-        <h3>Weekly 1★ + 2★ volume (Android)</h3>
+        <h3>Weekly volume by rating (Android)</h3>
         <div class="week-chart-wrap">
           <div class="week-chart" id="weekChart"></div>
           <div class="version-marker-legend faint" id="versionMarkerLegend"></div>
         </div>
         <div class="legend">
-          <span><i class="dot one"></i> 1-star</span>
-          <span><i class="dot two"></i> 2-star</span>
+          <span><i class="dot one"></i> 1★</span>
+          <span><i class="dot two"></i> 2★</span>
+          <span><i class="dot three"></i> 3★</span>
+          <span><i class="dot four"></i> 4★</span>
+          <span><i class="dot five"></i> 5★</span>
           <span><i class="dot marker"></i> Version first seen</span>
         </div>
       </div>
@@ -162,7 +195,7 @@
       <div>
         <div class="platform-tag ios">iOS · App Store</div>
         <h2>iOS deep dive</h2>
-        <p>Public Customer Reviews API sample for App Store id <code>6504402552</code> — same 200-day 1★/2★ filter.</p>
+        <p>Public Customer Reviews API sample for App Store id <code>6504402552</code> — 200-day window, all ratings 1★–5★.</p>
       </div>
     </div>
     <div class="grid grid-4" id="iosKpis"></div>
@@ -206,7 +239,7 @@
     <div class="section-head">
       <div>
         <h2>Comment explorer</h2>
-        <p>Server-side search with shareable deep-links and saved presets. Press <kbd>/</kbd> to focus search.</p>
+        <p>Server-side search across 1★–5★ with shareable deep-links and saved presets. Press <kbd>/</kbd> to focus search.</p>
       </div>
     </div>
     <div class="toolbar">
@@ -220,6 +253,11 @@
         <option value="all">All ratings</option>
         <option value="1">1-star only</option>
         <option value="2">2-star only</option>
+        <option value="3">3-star only</option>
+        <option value="4">4-star only</option>
+        <option value="5">5-star only</option>
+        <option value="low">1★–2★ issues</option>
+        <option value="happy">4★–5★ happy</option>
       </select>
       <select id="themeFilter"><option value="all">All themes</option></select>
       <select id="versionFilter"><option value="all">All versions</option></select>

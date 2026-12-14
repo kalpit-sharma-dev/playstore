@@ -4,7 +4,7 @@
 **iOS:** [App Store](https://apps.apple.com/in/app/hdfc-bank-app-banking-cards/id6504402552) (`6504402552`)  
 **Window:** last **200 days** (Asia/Calcutta)  
 
-> Public APIs only unless Play Console credentials are bound (`PLAY-CONSOLE.md`). Apple’s public Customer Reviews API caps at ~500 reviews (10 pages); iOS counts are a 1★/2★ subset after filter, not a full App Store Connect export.
+> Public APIs only unless Play Console credentials are bound (`PLAY-CONSOLE.md`). Dashboard now loads **1★–5★**; the fix playbook is still sized from **1★/2★** issue themes. Apple’s public Customer Reviews API caps at ~500 reviews (10 pages); not a full App Store Connect export.
 
 ## Open first
 

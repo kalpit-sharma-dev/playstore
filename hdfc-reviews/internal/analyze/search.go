@@ -13,7 +13,7 @@ import (
 type ReviewQuery struct {
 	Q        string
 	Platform string // all|android|ios
-	Score    string // all|1|2
+	Score    string // all|1|2|3|4|5|low|happy
 	Theme    string // all|theme id
 	Version  string // all|__none__|version
 	Sort     string // date-desc|date-asc|thumbs-desc|len-desc
@@ -65,8 +65,21 @@ func SearchReviews(android, ios *store.ReviewBundle, q ReviewQuery) (rows []stor
 		if q.Platform != "all" && r.Platform != q.Platform {
 			continue
 		}
-		if q.Score != "all" && strconv.Itoa(r.Score) != q.Score {
-			continue
+		if q.Score != "all" {
+			switch q.Score {
+			case "low":
+				if r.Score != 1 && r.Score != 2 {
+					continue
+				}
+			case "happy":
+				if r.Score != 4 && r.Score != 5 {
+					continue
+				}
+			default:
+				if strconv.Itoa(r.Score) != q.Score {
+					continue
+				}
+			}
 		}
 		if q.Theme != "all" && r.Primary != q.Theme {
 			continue

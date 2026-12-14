@@ -23,7 +23,7 @@ type AndroidOptions struct {
 const playRPC = "oCPfdb"
 const playBase = "https://play.google.com"
 
-// FetchAndroid pulls 1★ then 2★ newest reviews via Play batchexecute (same approach as google-play-scraper).
+// FetchAndroid pulls 1★–5★ newest reviews via Play batchexecute (same approach as google-play-scraper).
 func FetchAndroid(opts AndroidOptions) (*store.ReviewBundle, error) {
 	if opts.AppID == "" {
 		opts.AppID = "com.hdfcbank.android.now"
@@ -38,16 +38,18 @@ func FetchAndroid(opts AndroidOptions) (*store.ReviewBundle, error) {
 		opts.Days = 200
 	}
 	if opts.Max <= 0 {
-		opts.Max = 12000
+		opts.Max = 25000
 	}
 	cutoff := time.Now().UTC().AddDate(0, 0, -opts.Days)
 	client := &http.Client{Timeout: 60 * time.Second}
 	seen := map[string]struct{}{}
 	var all []store.Review
+	pageCap := map[int]int{1: 80, 2: 60, 3: 40, 4: 40, 5: 50}
 
-	for _, stars := range []int{1, 2} {
+	for _, stars := range []int{1, 2, 3, 4, 5} {
 		token := ""
-		for pages := 0; pages < 80 && len(all) < opts.Max; pages++ {
+		maxPages := pageCap[stars]
+		for pages := 0; pages < maxPages && len(all) < opts.Max; pages++ {
 			batch, next, err := fetchAndroidPage(client, opts, stars, token)
 			if err != nil {
 				if pages == 0 && stars == 1 {
@@ -82,25 +84,25 @@ func FetchAndroid(opts AndroidOptions) (*store.ReviewBundle, error) {
 		}
 	}
 
-	one, two := 0, 0
+	byScore := map[string]int{"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}
 	for _, r := range all {
-		if r.Score == 1 {
-			one++
-		} else if r.Score == 2 {
-			two++
+		key := fmt.Sprintf("%d", r.Score)
+		if _, ok := byScore[key]; ok {
+			byScore[key]++
 		}
 	}
 
 	return &store.ReviewBundle{
-		Platform:  "android",
-		AppID:     store.FlexString(opts.AppID),
-		AppName:   "HDFC Bank App: Banking & Cards",
-		Days:      opts.Days,
-		CutoffISO: cutoff.Format(time.RFC3339),
-		FetchedAt: time.Now().UTC().Format(time.RFC3339),
-		Count:     len(all),
-		ByScore:   map[string]int{"1": one, "2": two},
-		Reviews:   all,
+		Platform:        "android",
+		AppID:           store.FlexString(opts.AppID),
+		AppName:         "HDFC Bank App: Banking & Cards",
+		Days:            opts.Days,
+		CutoffISO:       cutoff.Format(time.RFC3339),
+		FetchedAt:       time.Now().UTC().Format(time.RFC3339),
+		Count:           len(all),
+		ByScore:         byScore,
+		RatingsIncluded: []int{1, 2, 3, 4, 5},
+		Reviews:         all,
 	}, nil
 }
 

@@ -3,8 +3,8 @@
 //
 // Refresh before building:
 //
-//	cp low-star.json internal/seeddata/android.json
-//	cp ios-low-star.json internal/seeddata/ios.json
+//	cp all-ratings.json internal/seeddata/android.json   # or low-star.json
+//	cp ios-all-ratings.json internal/seeddata/ios.json   # or ios-low-star.json
 //	go build -o bin/service ./cmd/hdfc-reviews
 package seeddata
 

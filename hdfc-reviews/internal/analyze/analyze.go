@@ -30,6 +30,18 @@ var categories = []Category{
 	{ID: "customer_support", Name: "Customer support / complaint resolution", Severity: "P2", Summary: "Support dead-ends and unresolved complaints.", Owner: "Support", Patterns: comps(`\bcustomer care\b`, `\bsupport\b`, `\bhelpline\b`, `\bcomplaint\b`)},
 }
 
+// Praise themes for 4★/5★ reviews (what made customers happy).
+var praiseCategories = []Category{
+	{ID: "ease_of_use", Name: "Easy to use / simple", Severity: "Happy", Summary: "Customers praise simple navigation and ease of banking.", Owner: "Product + Design", Patterns: comps(`\beasy\b`, `\bsimple\b`, `\bconvenient\b`, `\buser.?friendly\b`, `\bsmooth\b`, `\bhassle.?free\b`)},
+	{ID: "speed_performance", Name: "Fast / responsive", Severity: "Happy", Summary: "App feels fast and responsive for everyday tasks.", Owner: "Mobile", Patterns: comps(`\bfast\b`, `\bquick\b`, `\bspeed\b`, `\binstant\b`, `\bspeedy\b`)},
+	{ID: "upi_payments_love", Name: "UPI / payments work well", Severity: "Happy", Summary: "Payments and UPI transfers succeed reliably.", Owner: "Payments", Patterns: comps(`\bupi\b`, `\bpayment\b`, `\btransfer\b`, `\btransaction\b`)},
+	{ID: "features_utility", Name: "Useful features / services", Severity: "Happy", Summary: "Feature set (cards, statements, FD, etc.) meets needs.", Owner: "Product", Patterns: comps(`\bfeature\b`, `\buseful\b`, `\bservice\b`, `\bbanking\b`, `\bstatement\b`, `\bfixed deposit\b`, `\bfd\b`)},
+	{ID: "ui_design_love", Name: "UI / design / look", Severity: "Happy", Summary: "Visual design and layout appreciated.", Owner: "Design", Patterns: comps(`\bdesign\b`, `\bui\b`, `\binterface\b`, `\blook\b`, `\bbeautiful\b`, `\bclean\b`, `\bmodern\b`)},
+	{ID: "reliability_love", Name: "Reliable / stable", Severity: "Happy", Summary: "App works consistently without crashes.", Owner: "Mobile", Patterns: comps(`\breliable\b`, `\bstable\b`, `\bworks?\s+(well|fine|great|perfect)\b`, `\bno\s+issue\b`, `\bperfect\b`)},
+	{ID: "support_love", Name: "Good support / help", Severity: "Happy", Summary: "Support or in-app help resolved issues.", Owner: "Support", Patterns: comps(`\bsupport\b`, `\bhelp\b`, `\bcustomer\s+care\b`, `\bresolv`)},
+	{ID: "overall_love", Name: "Overall love / recommend", Severity: "Happy", Summary: "General satisfaction and recommendations.", Owner: "Brand", Patterns: comps(`\bgreat\b`, `\bexcellent\b`, `\bawesome\b`, `\blove\b`, `\bbest\b`, `\brecommend\b`, `\bamazing\b`, `\bgood\s+app\b`, `\bnice\s+app\b`)},
+}
+
 func comps(xs ...string) []*regexp.Regexp {
 	out := make([]*regexp.Regexp, 0, len(xs))
 	for _, x := range xs {
@@ -54,11 +66,35 @@ func categorize(text string) []string {
 	return tags
 }
 
+func categorizePraise(text string) []string {
+	var tags []string
+	for _, c := range praiseCategories {
+		for _, p := range c.Patterns {
+			if p.MatchString(text) {
+				tags = append(tags, c.ID)
+				break
+			}
+		}
+	}
+	if len(tags) == 0 {
+		return []string{"praise_other"}
+	}
+	return tags
+}
+
 func nameOf(id string) string {
 	for _, c := range categories {
 		if c.ID == id {
 			return c.Name
 		}
+	}
+	for _, c := range praiseCategories {
+		if c.ID == id {
+			return c.Name
+		}
+	}
+	if id == "praise_other" {
+		return "General praise / unspecified"
 	}
 	return "Other / unclear / general dissatisfaction"
 }
@@ -81,15 +117,24 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 	tagReviews(aReviews)
 	tagReviews(iReviews)
 
+	aLow := filterScores(aReviews, 1, 2)
+	iLow := filterScores(iReviews, 1, 2)
+	aHappy := filterScores(aReviews, 4, 5)
+	iHappy := filterScores(iReviews, 4, 5)
+	aMixed := filterScores(aReviews, 3)
+	iMixed := filterScores(iReviews, 3)
+
 	all := append(append([]store.Review{}, aReviews...), iReviews...)
 	sort.Slice(all, func(i, j int) bool { return all[i].Date > all[j].Date })
 
-	issues := buildIssues(aReviews)
+	// Fix plan / issues stay focused on painful 1★/2★ feedback
+	issues := buildIssues(aLow)
 	fixPlan := buildFixPlan(issues)
-	insights := buildInsights(issues, len(aReviews))
+	insights := buildInsights(issues, len(aLow))
+	sentiment := buildSentiment(aReviews, iReviews, aHappy, iHappy, aLow, iLow, aMixed, iMixed)
 
-	a1, a2 := scoreSplit(aReviews)
-	i1, i2 := scoreSplit(iReviews)
+	aBy := scoreByMap(aReviews)
+	iBy := scoreByMap(iReviews)
 
 	meta := map[string]any{
 		"appName":         pick(android, func(b *store.ReviewBundle) string { return b.AppName }, "HDFC Bank App: Banking & Cards"),
@@ -105,19 +150,24 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		"appVersion":      pick(android, func(b *store.ReviewBundle) string { return first(b.AppVersion, b.Version) }, ""),
 		"appRatings":      pickI(android, func(b *store.ReviewBundle) int { return b.AppRatings }),
 		"total":           len(aReviews),
-		"byScore":         map[string]int{"1": a1, "2": a2},
+		"byScore":         aBy,
 		"androidTotal":    len(aReviews),
-		"androidByScore":  map[string]int{"1": a1, "2": a2},
+		"androidByScore":  aBy,
+		"androidLowStar":  len(aLow),
+		"androidHappy":    len(aHappy),
 		"iosTotal":        len(iReviews),
-		"iosByScore":      map[string]int{"1": i1, "2": i2},
+		"iosByScore":      iBy,
+		"iosLowStar":      len(iLow),
+		"iosHappy":        len(iHappy),
 		"combinedTotal":   len(all),
+		"ratingsIncluded": []int{1, 2, 3, 4, 5},
 		"days":            lookbackDays(from, to, android),
 		"windowLabel":     label,
 		"fetchedLabel":    time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
 		"generatedLabel":  time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
-		"note":            "Public store feeds + optional imported data. Device model requires Play Console.",
+		"note":            "Public store feeds 1★–5★ + optional imported data. Fix plan sized from 1★/2★. Device model requires Play Console.",
 		"iosApiNote":      pick(ios, func(b *store.ReviewBundle) string { return b.APINote }, ""),
-		"slowPct":         pctMention(aReviews, `(?i)\bslow\b|\bloading\b`),
+		"slowPct":         pctMention(aLow, `(?i)\bslow\b|\bloading\b`),
 		"range":           rangeKey,
 		"rangeLabel":      label,
 		"month":           month,
@@ -126,17 +176,19 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 
 	cross := map[string]any{
 		"android": map[string]any{
-			"count":   len(aReviews),
-			"byScore": map[string]int{"1": a1, "2": a2},
-			"themes":  themeCounts(aReviews),
-			"versions": versionTop(aReviews, 12),
+			"count":            len(aReviews),
+			"byScore":          aBy,
+			"themes":           themeCounts(aLow),
+			"happyThemes":      praiseThemeCounts(aHappy),
+			"versions":         versionTop(aReviews, 12),
 			"developerReplies": replyStats(aReviews),
 		},
 		"ios": map[string]any{
-			"count":   len(iReviews),
-			"byScore": map[string]int{"1": i1, "2": i2},
-			"themes":  themeCounts(iReviews),
-			"apiNote": meta["iosApiNote"],
+			"count":       len(iReviews),
+			"byScore":     iBy,
+			"themes":      themeCounts(iLow),
+			"happyThemes": praiseThemeCounts(iHappy),
+			"apiNote":     meta["iosApiNote"],
 		},
 		"playConsole": map[string]any{"available": false, "reason": "Use Play Console credentials for device/OS"},
 	}
@@ -151,6 +203,11 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		}
 	}
 
+	byRating := map[string]any{}
+	for score := 1; score <= 5; score++ {
+		byRating[strconv.Itoa(score)] = map[string]any{"weeklyVolume": weekly(filterScore(aReviews, score))}
+	}
+
 	// Alerts always use full history (not the UI range filter) so regressions stay visible.
 	fullA := filterReviews(nil, android, zero, zero)
 	fullI := filterReviews(nil, ios, zero, zero)
@@ -161,25 +218,29 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 	markers := VersionMarkers(aReviews, 8)
 
 	return map[string]any{
-		"meta":            meta,
-		"combined":        map[string]any{"primaryCounts": themeCounts(aReviews), "weeklyVolume": weekly(aReviews)},
-		"byRating":        map[string]any{"1": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 1))}, "2": map[string]any{"weeklyVolume": weekly(filterScore(aReviews, 2))}},
-		"insights":        insights,
-		"fixPlan":         fixPlan,
-		"issueDetails":    issues,
-		"signalLexicon":   signalLexicon(aReviews),
-		"words":           topWords(aReviews, 48),
-		"iosWords":        topWords(iReviews, 24),
-		"lengthBuckets":   lengthBuckets(aReviews),
-		"versions":        versionTop(aReviews, 12),
-		"iosVersions":     versionTop(iReviews, 8),
-		"iosThemes":       themeCounts(iReviews),
-		"daily":           daily(aReviews),
-		"reviews":         all,
-		"crossPlatform":   cross,
-		"months":          monthBuckets(monthSource),
-		"alerts":          alerts,
-		"versionMarkers":  markers,
+		"meta":           meta,
+		"combined":       map[string]any{"primaryCounts": themeCounts(aLow), "weeklyVolume": weekly(aReviews), "happyCounts": praiseThemeCounts(aHappy)},
+		"byRating":       byRating,
+		"sentiment":      sentiment,
+		"insights":       insights,
+		"fixPlan":        fixPlan,
+		"issueDetails":   issues,
+		"signalLexicon":  signalLexicon(aLow),
+		"words":          topWords(aLow, 48),
+		"happyWords":     topWords(aHappy, 36),
+		"iosWords":       topWords(iLow, 24),
+		"iosHappyWords":  topWords(iHappy, 18),
+		"lengthBuckets":  lengthBuckets(aReviews),
+		"versions":       versionTop(aReviews, 12),
+		"iosVersions":    versionTop(iReviews, 8),
+		"iosThemes":      themeCounts(iLow),
+		"iosHappyThemes": praiseThemeCounts(iHappy),
+		"daily":          daily(aReviews),
+		"reviews":        all,
+		"crossPlatform":  cross,
+		"months":         monthBuckets(monthSource),
+		"alerts":         alerts,
+		"versionMarkers": markers,
 	}
 }
 
@@ -237,7 +298,7 @@ func filterReviews(dst []store.Review, b *store.ReviewBundle, from, to time.Time
 		return dst
 	}
 	for _, r := range b.Reviews {
-		if r.Score != 1 && r.Score != 2 {
+		if r.Score < 1 || r.Score > 5 {
 			continue
 		}
 		if !from.IsZero() || !to.IsZero() {
@@ -257,6 +318,101 @@ func filterReviews(dst []store.Review, b *store.ReviewBundle, from, to time.Time
 		dst = append(dst, r)
 	}
 	return dst
+}
+
+func filterScores(reviews []store.Review, scores ...int) []store.Review {
+	want := map[int]struct{}{}
+	for _, s := range scores {
+		want[s] = struct{}{}
+	}
+	out := make([]store.Review, 0, len(reviews)/2)
+	for _, r := range reviews {
+		if _, ok := want[r.Score]; ok {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+func scoreByMap(reviews []store.Review) map[string]int {
+	m := map[string]int{"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}
+	for _, r := range reviews {
+		if r.Score >= 1 && r.Score <= 5 {
+			m[strconv.Itoa(r.Score)]++
+		}
+	}
+	return m
+}
+
+func buildSentiment(aAll, iAll, aHappy, iHappy, aLow, iLow, aMixed, iMixed []store.Review) map[string]any {
+	happyAll := append(append([]store.Review{}, aHappy...), iHappy...)
+	lowAll := append(append([]store.Review{}, aLow...), iLow...)
+	praise := praiseThemeCounts(happyAll)
+	issues := themeCounts(lowAll)
+	samplesHappy := evidenceQuotes(happyAll, 8)
+	samplesSad := evidenceQuotes(lowAll, 8)
+	return map[string]any{
+		"happy": map[string]any{
+			"label":       "What made customers happy",
+			"count":       len(happyAll),
+			"android":     len(aHappy),
+			"ios":         len(iHappy),
+			"pctOfTotal":  pct(len(happyAll), len(aAll)+len(iAll)),
+			"themes":      praise,
+			"words":       topWords(happyAll, 24),
+			"evidence":    samplesHappy,
+			"scoreRange":  "4★–5★",
+		},
+		"issues": map[string]any{
+			"label":       "What made customers sad / had issues",
+			"count":       len(lowAll),
+			"android":     len(aLow),
+			"ios":         len(iLow),
+			"pctOfTotal":  pct(len(lowAll), len(aAll)+len(iAll)),
+			"themes":      issues,
+			"words":       topWords(lowAll, 24),
+			"evidence":    samplesSad,
+			"scoreRange":  "1★–2★",
+		},
+		"mixed": map[string]any{
+			"label":      "Mixed / neutral",
+			"count":      len(aMixed) + len(iMixed),
+			"android":    len(aMixed),
+			"ios":        len(iMixed),
+			"pctOfTotal": pct(len(aMixed)+len(iMixed), len(aAll)+len(iAll)),
+			"scoreRange": "3★",
+		},
+		"byScore": map[string]any{
+			"android": scoreByMap(aAll),
+			"ios":     scoreByMap(iAll),
+			"combined": scoreByMap(append(append([]store.Review{}, aAll...), iAll...)),
+		},
+	}
+}
+
+func praiseThemeCounts(reviews []store.Review) []map[string]any {
+	m := map[string]*struct {
+		ID, Name string
+		Count    int
+	}{}
+	for _, r := range reviews {
+		text := strings.TrimSpace(r.Title + " " + r.Text)
+		tags := categorizePraise(text)
+		id := tags[0]
+		if m[id] == nil {
+			m[id] = &struct {
+				ID, Name string
+				Count    int
+			}{ID: id, Name: nameOf(id)}
+		}
+		m[id].Count++
+	}
+	out := make([]map[string]any, 0, len(m))
+	for _, v := range m {
+		out = append(out, map[string]any{"id": v.ID, "name": v.Name, "count": v.Count})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i]["count"].(int) > out[j]["count"].(int) })
+	return out
 }
 
 func tagReviews(list []store.Review) {

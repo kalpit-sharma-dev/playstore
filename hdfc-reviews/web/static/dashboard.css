@@ -373,6 +373,37 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .compare-head .col-ios { color: var(--ios); }
 .legend .dot.one { background: var(--one); }
 .legend .dot.two { background: var(--two); }
+.legend .dot.three { background: #c4a35a; }
+.legend .dot.four { background: var(--accent2); }
+.legend .dot.five { background: var(--android); }
+.rating-mix { display: flex; flex-direction: column; gap: 10px; }
+.rating-mix-row { display: grid; grid-template-columns: 40px 1fr 64px; gap: 10px; align-items: center; }
+.rm-label { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rm-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 13px; }
+.rating-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+}
+.rating-tile {
+  padding: 14px 10px; border-radius: 14px; border: 1px solid var(--stroke);
+  background: var(--surface2); text-align: center;
+}
+.rating-tile .rt-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+.rating-tile .rt-num {
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;
+  margin-top: 6px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+}
+.rating-tile.star-1 .rt-num { color: var(--one); }
+.rating-tile.star-2 .rt-num { color: var(--two); }
+.rating-tile.star-3 .rt-num { color: #c4a35a; }
+.rating-tile.star-4 .rt-num { color: var(--accent2); }
+.rating-tile.star-5 .rt-num { color: var(--android); }
+.panel.sentiment-happy { border-color: color-mix(in srgb, var(--android) 35%, var(--stroke)); }
+.panel.sentiment-sad { border-color: color-mix(in srgb, var(--danger) 35%, var(--stroke)); }
+.word.happy { border-color: color-mix(in srgb, var(--android) 40%, var(--stroke)); }
+.word.sad { border-color: color-mix(in srgb, var(--danger) 40%, var(--stroke)); }
+@media (max-width: 700px) {
+  .rating-strip { grid-template-columns: repeat(3, 1fr); }
+}
 .section-head h2.subhead { font-size: 1.45rem; }
 .toolbar.toolbar-flush { margin: 0; }
 #exportCsv { margin-top: 0; }
@@ -671,6 +702,18 @@ td.text-cell { max-width: 480px; line-height: 1.45; }
 .bar-svg rect.neutral { fill: var(--accent2); }
 .bar-svg rect.one { fill: var(--one); }
 .bar-svg rect.two { fill: var(--two); }
+.bar-svg rect.happy { fill: var(--android); }
+.bar-svg rect.danger { fill: var(--danger); }
+.bar-svg rect.star-1 { fill: var(--one); }
+.bar-svg rect.star-2 { fill: var(--two); }
+.bar-svg rect.star-3 { fill: #c4a35a; }
+.bar-svg rect.star-4 { fill: var(--accent2); }
+.bar-svg rect.star-5 { fill: var(--android); }
+.week-svg rect.s1 { fill: var(--one); }
+.week-svg rect.s2 { fill: var(--two); }
+.week-svg rect.s3 { fill: #c4a35a; }
+.week-svg rect.s4 { fill: var(--accent2); }
+.week-svg rect.s5 { fill: var(--android); }
 #android.section code { color: var(--android); }
 #ios.section code { color: var(--ios); }
 .week-svg { width: 100%; height: 120px; display: block; }
