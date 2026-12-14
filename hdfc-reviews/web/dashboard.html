@@ -70,18 +70,20 @@
       <h3>Rating mix (Android + iOS)</h3>
       <div class="rating-mix" id="ratingMix"></div>
     </div>
-    <div class="grid grid-2">
+    <div class="grid sentiment-pair">
       <div class="panel sentiment-happy">
         <h3>What made customers happy</h3>
-        <div class="bars" id="happyThemeBars"></div>
+        <p class="sentiment-sub">Praise themes from 4★–5★ reviews</p>
+        <div class="bars sentiment-bars" id="happyThemeBars"></div>
         <div class="words" id="happyWordCloud"></div>
-        <div id="happyEvidence"></div>
+        <div class="sentiment-evidence" id="happyEvidence"></div>
       </div>
       <div class="panel sentiment-sad">
         <h3>What made them sad / had issues</h3>
-        <div class="bars" id="sadThemeBars"></div>
+        <p class="sentiment-sub">Issue themes from 1★–2★ reviews</p>
+        <div class="bars sentiment-bars" id="sadThemeBars"></div>
         <div class="words" id="sadWordCloud"></div>
-        <div id="sadEvidence"></div>
+        <div class="sentiment-evidence" id="sadEvidence"></div>
       </div>
     </div>
   </section>

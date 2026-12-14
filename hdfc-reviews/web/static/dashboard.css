@@ -402,6 +402,67 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
 .panel.sentiment-sad { border-color: color-mix(in srgb, var(--danger) 35%, var(--stroke)); }
 .word.happy { border-color: color-mix(in srgb, var(--android) 40%, var(--stroke)); }
 .word.sad { border-color: color-mix(in srgb, var(--danger) 40%, var(--stroke)); }
+
+/* Equal-width happy/sad columns — prevent long quotes from blowing out 1fr */
+.sentiment-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  column-gap: 20px;
+  row-gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+.sentiment-pair > .panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.sentiment-pair > .panel > h3 {
+  margin: 0;
+  min-height: 2.6em; /* keep titles on the same baseline even when wrapping */
+  line-height: 1.3;
+}
+.sentiment-sub {
+  margin: 6px 0 14px;
+  color: var(--faint);
+  font-size: 12px;
+  min-height: 1.4em;
+}
+.sentiment-bars {
+  margin-bottom: 14px;
+}
+.sentiment-pair .bar-row {
+  grid-template-columns: minmax(0, 1.35fr) minmax(48px, 1fr) 52px;
+  gap: 8px;
+}
+.sentiment-pair .bar-label {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.sentiment-pair .words {
+  margin-bottom: 12px;
+}
+.sentiment-evidence {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 2px;
+}
+.sentiment-evidence .quote {
+  margin: 0;
+}
+@media (max-width: 980px) {
+  .sentiment-pair { grid-template-columns: 1fr; }
+  .sentiment-pair > .panel > h3 { min-height: 0; }
+}
 @media (max-width: 700px) {
   .rating-strip { grid-template-columns: repeat(3, 1fr); }
 }

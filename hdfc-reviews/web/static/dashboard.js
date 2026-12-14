@@ -254,26 +254,28 @@ document.getElementById('metaChips').innerHTML = [
     <div class="bar-row">
       <div class="bar-label" title="${esc(t.name)}">${esc(shortTheme(t.name))}</div>
       <div class="bar-track">${barSvg((100*t.count/hMax).toFixed(1), "happy")}</div>
-      <div class="bar-val">${t.count}</div>
+      <div class="bar-val">${Number(t.count).toLocaleString()}</div>
     </div>`).join('') || '<p class="muted">No praise themes yet — fetch 4★/5★ reviews.</p>';
   document.getElementById('sadThemeBars').innerHTML = sadThemes.map(t => `
     <div class="bar-row">
       <div class="bar-label" title="${esc(t.name)}">${esc(shortTheme(t.name))}</div>
       <div class="bar-track">${barSvg((100*t.count/sMax).toFixed(1), "danger")}</div>
-      <div class="bar-val">${t.count}</div>
+      <div class="bar-val">${Number(t.count).toLocaleString()}</div>
     </div>`).join('') || '<p class="muted">No issue themes.</p>';
 
-  document.getElementById('happyWordCloud').innerHTML = (happy.words || DATA.happyWords || []).slice(0, 20).map(w =>
+  const wordSlice = 16;
+  document.getElementById('happyWordCloud').innerHTML = (happy.words || DATA.happyWords || []).slice(0, wordSlice).map(w =>
     `<span class="word happy"><b>${esc(w.word)}</b> · ${w.count}</span>`
-  ).join('') || '';
-  document.getElementById('sadWordCloud').innerHTML = (issues.words || DATA.words || []).slice(0, 20).map(w =>
+  ).join('') || '<p class="muted">No happy terms.</p>';
+  document.getElementById('sadWordCloud').innerHTML = (issues.words || DATA.words || []).slice(0, wordSlice).map(w =>
     `<span class="word sad"><b>${esc(w.word)}</b> · ${w.count}</span>`
-  ).join('') || '';
+  ).join('') || '<p class="muted">No issue terms.</p>';
 
-  document.getElementById('happyEvidence').innerHTML = (happy.evidence || []).slice(0, 5).map(q =>
+  const quoteSlice = 5;
+  document.getElementById('happyEvidence').innerHTML = (happy.evidence || []).slice(0, quoteSlice).map(q =>
     `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)}</span><br>${esc(q.text)}</div>`
   ).join('') || '<p class="muted">No happy evidence quotes yet.</p>';
-  document.getElementById('sadEvidence').innerHTML = (issues.evidence || []).slice(0, 5).map(q =>
+  document.getElementById('sadEvidence').innerHTML = (issues.evidence || []).slice(0, quoteSlice).map(q =>
     `<div class="quote">${STAR(q.score)} <span class="faint">${esc(q.date)}</span><br>${esc(q.text)}</div>`
   ).join('') || '<p class="muted">No issue evidence quotes.</p>';
 })();
