@@ -2,12 +2,12 @@
   "appId": "com.hdfcbank.android.now",
   "appName": "HDFC Bank App: Banking & Cards",
   "developer": "HDFC BANK",
-  "appScore": 4.5373626,
-  "appRatings": 1409354,
+  "appScore": 4.537288,
+  "appRatings": 1409362,
   "appVersion": "11.1.0",
   "days": 200,
-  "cutoffISO": "2026-05-28T05:11:46.026Z",
-  "fetchedAt": "2026-12-14T05:12:34.391Z",
+  "cutoffISO": "2026-05-28T07:49:21.583Z",
+  "fetchedAt": "2026-12-14T07:50:03.107Z",
   "ratingsIncluded": [
     2
   ],
@@ -30,7 +30,7 @@
       "date": "2026-12-12T07:28:18.292Z",
       "score": 2,
       "text": "The reliably slow, its so slow that it opens some time and some it doesn't. It never responds for the first time. Otherwise other features are ok. Shows data reliably. So the only constant is it's slowness and unresponsiveness. It's easier to check balance using upi apps.",
-      "thumbsUp": 0,
+      "thumbsUp": 1,
       "version": "11.1.0",
       "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB12122647410 in the subject line for us to track it.",
       "source": "en-in"

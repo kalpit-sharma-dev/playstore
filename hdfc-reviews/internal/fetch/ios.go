@@ -49,7 +49,7 @@ func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 		}
 		pastCutoff := false
 		for _, e := range entries {
-			if e.Score != 1 && e.Score != 2 {
+			if e.Score < 1 || e.Score > 5 {
 				continue
 			}
 			ts, _ := time.Parse(time.RFC3339, e.Date)
@@ -77,7 +77,7 @@ func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 			break
 		}
 		for _, e := range entries {
-			if e.Score != 1 && e.Score != 2 {
+			if e.Score < 1 || e.Score > 5 {
 				continue
 			}
 			ts, _ := time.Parse(time.RFC3339, e.Date)
@@ -93,28 +93,28 @@ func FetchIOS(opts IOSOptions) (*store.ReviewBundle, error) {
 		time.Sleep(250 * time.Millisecond)
 	}
 
-	one, two := 0, 0
+	byScore := map[string]int{"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}
 	for _, r := range all {
-		if r.Score == 1 {
-			one++
-		} else {
-			two++
+		key := fmt.Sprintf("%d", r.Score)
+		if _, ok := byScore[key]; ok {
+			byScore[key]++
 		}
 	}
 
 	return &store.ReviewBundle{
-		Platform:  "ios",
-		AppID:     store.FlexString(opts.AppID),
-		Title:     "HDFC Bank App: Banking & Cards",
-		BundleID:  "com.hdfcbank.ios.now",
-		URL:       fmt.Sprintf("https://apps.apple.com/%s/app/id%s", opts.Country, opts.AppID),
-		Days:      opts.Days,
-		CutoffISO: cutoff.Format(time.RFC3339),
-		FetchedAt: time.Now().UTC().Format(time.RFC3339),
-		Count:     len(all),
-		ByScore:   map[string]int{"1": one, "2": two},
-		Reviews:   all,
-		APINote:   "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, filtered to 1★/2★.",
+		Platform:        "ios",
+		AppID:           store.FlexString(opts.AppID),
+		Title:           "HDFC Bank App: Banking & Cards",
+		BundleID:        "com.hdfcbank.ios.now",
+		URL:             fmt.Sprintf("https://apps.apple.com/%s/app/id%s", opts.Country, opts.AppID),
+		Days:            opts.Days,
+		CutoffISO:       cutoff.Format(time.RFC3339),
+		FetchedAt:       time.Now().UTC().Format(time.RFC3339),
+		Count:           len(all),
+		ByScore:         byScore,
+		RatingsIncluded: []int{1, 2, 3, 4, 5},
+		Reviews:         all,
+		APINote:         "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, all star ratings 1★–5★.",
 	}, nil
 }
 

@@ -2,17 +2,72 @@
   "appId": "com.hdfcbank.android.now",
   "appName": "HDFC Bank App: Banking & Cards",
   "developer": "HDFC BANK",
-  "appScore": 4.5373626,
-  "appRatings": 1409354,
+  "appScore": 4.537288,
+  "appRatings": 1409362,
   "appVersion": "11.1.0",
   "days": 200,
-  "cutoffISO": "2026-05-28T05:11:46.026Z",
-  "fetchedAt": "2026-12-14T05:12:29.457Z",
+  "cutoffISO": "2026-05-28T07:49:21.583Z",
+  "fetchedAt": "2026-12-14T07:49:58.098Z",
   "ratingsIncluded": [
     1
   ],
-  "count": 6095,
+  "count": 6098,
   "reviews": [
+    {
+      "id": "4c09c79b-d332-4166-b027-20e97f4e62ad",
+      "userName": "Regency Joy",
+      "date": "2026-12-13T07:35:19.173Z",
+      "score": 1,
+      "text": "why there is so much server issue lately with hdfc app.",
+      "thumbsUp": 0,
+      "version": null,
+      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB13122666569 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "565ec04a-0116-44cf-b3ba-2a6892b5591e",
+      "userName": "Siddhesh Nandgaonkar (Acoustic Musical)",
+      "date": "2026-12-13T07:07:26.622Z",
+      "score": 1,
+      "text": "App is very slow and not responsive",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Siddhesh, we regret the inconvenience caused. Please ensure you're using the latest app version and a stable internet connection. If the issue persists, kindly write to us at support@hdfc.bank.in with your registered details and reference ID NMB13122637872 for assistance.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "a886c4bd-de0a-436b-84cc-d4db74ae61d6",
+      "userName": "Rajender Bhardwaj",
+      "date": "2026-12-13T05:56:32.945Z",
+      "score": 1,
+      "text": "The worst App ever its new version launched. I installed several times but had to uninstall because of its irritating experience. Why the Bank is unconcerned and unempatheic towards it's customers? HDFC, please dare not to test the patience of your own clients. Not at all appreciated.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Rajender, we regret the inconvenience caused. Please ensure you're using the latest app version and a stable internet connection. If the issue persists, kindly write to us at support@hdfc.bank.in with your registered details and reference ID NMB13122658662 for assistance.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "844e1870-c456-4cc7-8349-747685cd6d46",
+      "userName": "Amal Paul",
+      "date": "2026-12-13T05:39:07.536Z",
+      "score": 1,
+      "text": "The app errenously shows unsecured device warning in my oneplus 15R running in Android 17 version even when developer options/ third party app installation is not enabled, play integrity test shows no issues and latest mobile app version is used. All my mobile banking apps such as FedMobile and SBI apps are functioning smoothly whereas I am not able to use the HDFC app itself. learn more link URL itself not existing in the warning window as well. very pathetic and unprofessional",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Amal, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details and mention the reference ID NMB13122638156 in the subject for further assistance.",
+      "source": "en-in"
+    },
+    {
+      "id": "1abaf8ee-6e8c-4fed-a4b3-4182af8f409d",
+      "userName": "Pradeep Jaiswar",
+      "date": "2026-12-13T05:14:16.938Z",
+      "score": 1,
+      "text": "worst App..very slow",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we aim to deliver the best experience at all times. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB13122610666 in the subject line for us to track it.\n",
+      "source": "en-in"
+    },
     {
       "id": "2c5ac1ea-ecd5-4628-9e99-0eff111897ab",
       "userName": "Rajesh Choudhary",
@@ -5255,7 +5310,7 @@
       "date": "2026-11-25T09:36:55.498Z",
       "score": 1,
       "text": "This app tells me your mobile network is slow, but I have 5G connectivity. Worst mobile banking experience I've had. I log in successfully, and the app immediately throws up a \"Risky app detected\" message. No explanation of which app it's talking about, and no way to continue. I always have to reinstall the app again to see my banking information. it is displayed to protect you from any risk \"risky app detected please uninstall \"",
-      "thumbsUp": 76,
+      "thumbsUp": 77,
       "version": "11.1.0",
       "replyText": "Hi Mukesh, we aim to deliver the best experience at all times. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB25112667307 for us to track it and assist you further.",
       "source": "en-in"
@@ -67034,28 +67089,6 @@
       "thumbsUp": 0,
       "version": "9.0.4",
       "replyText": "Hi Ranjith, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB28052610029 in the subject for further assistance.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "ecd20a02-0088-4457-b72e-d8bb00a90634",
-      "userName": "Sandeep Sharda",
-      "date": "2026-05-28T06:16:45.358Z",
-      "score": 1,
-      "text": "worst ever app, most of the function are showing as \"coming soon\" whether previous app was perfect and user friendly.",
-      "thumbsUp": 0,
-      "version": null,
-      "replyText": "Hi, we regret any inconvenience caused. Please reach out to us at support@hdfc.bank.in with your full concern along with your registered contact details, and mention the reference ID NMB28052680502 in the subject for further assistance.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "c5962e33-7833-45ad-ab01-dbafdbd105d6",
-      "userName": "anil kumar",
-      "date": "2026-05-28T05:56:15.670Z",
-      "score": 1,
-      "text": "HDFC Bank the worst customer experiences when it comes to loan closure and NOC handling. For loan recovery, their agents can go to every possible address just to create pressure and harassment. But when it comes to sending the NOC, suddenly they show a notification saying that if the NOC goes into the wrong hands, it is completely the customer’s responsibility and the bank will not be liable. They force customers to agree to this condition just to close the ticket, but NOC not get delivered",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, we understand the inconvenience. Please click on https://1.hdfc.bank.in/HDFCBK/K/DUvfE7sKRFB and share the complete concern. Please mention reference number TT28052659201 along with the requested details for us to help you with the solution.",
       "source": "en-in"
     }
   ]

@@ -12,9 +12,10 @@ const OUT_DIR = process.env.HDFC_OUT_DIR
 
 const APP_ID = 'com.hdfcbank.android.now';
 const DAYS = 200;
-const MAX_PAGES = 250; // 1★ volume is high; paginate until cutoff
 const PAGE_SIZE = 150;
-const STARS = [1, 2];
+const STARS = [1, 2, 3, 4, 5];
+// Cap pages per star — 4★/5★ volume is huge; day cutoff still applies.
+const PAGE_CAP = { 1: 250, 2: 120, 3: 80, 4: 80, 5: 100 };
 const cutoff = Date.now() - DAYS * 24 * 60 * 60 * 1000;
 
 function writeJSON(filename, data) {
@@ -33,7 +34,8 @@ async function fetchStars(stars) {
   console.log(`\nFetching ${stars}★ reviews for ${APP_ID} (IN), last ${DAYS} days...`);
   console.log(`Cutoff: ${new Date(cutoff).toISOString()}`);
 
-  for (let page = 0; page < MAX_PAGES; page++) {
+  const maxPages = PAGE_CAP[stars] || 80;
+  for (let page = 0; page < maxPages; page++) {
     const opts = {
       appId: APP_ID,
       lang: 'en',
@@ -158,8 +160,8 @@ for (const stars of STARS) {
     count: list.length,
     reviews: list,
   };
-  const name = stars === 1 ? `one-star-${DAYS}d.json` : `two-star-${DAYS}d.json`;
-  const canonical = stars === 1 ? 'one-star.json' : 'two-star.json';
+  const name = `${stars}-star-${DAYS}d.json`;
+  const canonical = `${stars}-star.json`;
   writeJSON(name, single);
   writeJSON(canonical, single);
   console.log(`Saved ${list.length} ${stars}★ → ${name} (+ ${canonical})`);
@@ -183,10 +185,12 @@ const combined = {
   byScore,
   reviews: allReviews,
 };
+writeJSON(`all-ratings-${DAYS}d.json`, combined);
+writeJSON('all-ratings.json', combined);
+// Keep legacy filenames for seed sync / older scripts
 writeJSON(`low-star-${DAYS}d.json`, combined);
 writeJSON('low-star.json', combined);
-// Keep legacy filename for older scripts during transition
 writeJSON('low-star-60d.json', combined);
 console.log(
-  `\nCombined ${allReviews.length} reviews (byScore=${JSON.stringify(byScore)}) → low-star-${DAYS}d.json / low-star.json`
+  `\nCombined ${allReviews.length} reviews (byScore=${JSON.stringify(byScore)}) → all-ratings.json / low-star.json`
 );

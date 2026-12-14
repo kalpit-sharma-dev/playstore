@@ -19,7 +19,9 @@ Serves the dashboard from one Go binary. **Review JSON is embedded at build time
    # or temporarily:
    HDFC_INSECURE_TLS=1 npm run rebuild
    ```
-   If you already have `low-star.json` / `ios-low-star.json` and only need to rebuild HTML:
+   Scrapes now include **all ratings 1★–5★** (page caps on 3★–5★). Outputs:
+   `all-ratings.json` (+ legacy `low-star.json`) and `ios-all-ratings.json` (+ legacy `ios-low-star.json`).
+   If you already have those files and only need to rebuild HTML:
    `npm run rebuild:skip-fetch`
 2. Build binary (embeds `android.json` + `ios.json`):
    ```bash
