@@ -2,17 +2,50 @@
   "appId": "com.hdfcbank.android.now",
   "appName": "HDFC Bank App: Banking & Cards",
   "developer": "HDFC BANK",
-  "appScore": 4.537288,
-  "appRatings": 1409362,
+  "appScore": 4.536219,
+  "appRatings": 1409488,
   "appVersion": "11.1.0",
   "days": 200,
-  "cutoffISO": "2026-05-28T07:49:21.583Z",
-  "fetchedAt": "2026-12-14T07:50:03.107Z",
+  "cutoffISO": "2026-05-30T05:49:52.546Z",
+  "fetchedAt": "2026-12-16T05:50:47.199Z",
   "ratingsIncluded": [
     2
   ],
-  "count": 899,
+  "count": 895,
   "reviews": [
+    {
+      "id": "3bbd0c79-cfc7-4e4e-bcd4-891953fc7e2a",
+      "userName": "VIKAS THAKUR",
+      "date": "2026-12-15T02:21:09.559Z",
+      "score": 2,
+      "text": "These days I'm unable to redeem my cashback points for my debit card I'm not getting the confirm to proceed option even after i have sufficient cashback points.",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Vikas, this is not the experience we want you to have. Please email us at support@hdfcbank.com along with your registered contact details and issue details. Mention the reference ID NMB15122635848 in the subject line for us to track it.\n",
+      "source": "en-in"
+    },
+    {
+      "id": "0a85d1d8-0281-4c2b-ae22-c74f962a8c44",
+      "userName": "nikunj patel",
+      "date": "2026-12-14T03:33:52.846Z",
+      "score": 2,
+      "text": "App normally work fine,but most of time servers error, not expecting from top banking, mainly focus on upi",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB14122677645 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "c5e2cd68-0ce1-4229-b97c-37686e97c4fa",
+      "userName": "Arun S Das",
+      "date": "2026-12-13T15:20:42.775Z",
+      "score": 2,
+      "text": "not user-friendly, card details r not found almost every time",
+      "thumbsUp": 0,
+      "version": null,
+      "replyText": "Hi Arun, this is not the experience we want you to have. Please email us at support@hdfcbank.com along with your registered contact details and issue details. Mention the reference ID NMB13122657938 in the subject line for us to track it.",
+      "source": "en-in"
+    },
     {
       "id": "b7911b04-480b-4ef7-8678-8699dd01cc41",
       "userName": "Shivang Jain",
@@ -9823,83 +9856,6 @@
       "thumbsUp": 0,
       "version": "9.0.4",
       "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB30052607671 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "99596a77-f8cc-41d1-b155-52badb2eb04e",
-      "userName": "dinesh thosre",
-      "date": "2026-05-30T02:59:38.908Z",
-      "score": 2,
-      "text": "Good",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "c3328da1-25cd-4160-8cad-ac0e03df69ad",
-      "userName": "Ashok Maurya",
-      "date": "2026-05-29T16:48:43.888Z",
-      "score": 2,
-      "text": "not able to use the app, getting error message \"alert!unsecured device\"",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Ashok, thank you for your valuable feedback. We have forwarded the same to the relevant team, request your patience in the interim.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "344b8d14-4d2a-4082-9361-1f60d607ad34",
-      "userName": "Vinu Chaudhry",
-      "date": "2026-05-29T14:37:56.955Z",
-      "score": 2,
-      "text": "good",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.",
-      "source": "en-in"
-    },
-    {
-      "id": "f5596e64-df39-4f14-90a7-537a70da59a0",
-      "userName": "Harendra Singh",
-      "date": "2026-05-29T06:20:31.282Z",
-      "score": 2,
-      "text": "You have to register wkly in this app !!!! why so ???",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, this is not the experience we want you to have. Please let us know what went wrong, for us to assist you better. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB29052639293 in the subject line for us to track it.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "11cc551c-436d-4130-a495-2a0e9a4c05d9",
-      "userName": "padakanti balakrishna",
-      "date": "2026-05-29T01:34:23.975Z",
-      "score": 2,
-      "text": "good",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Balakrishna, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.",
-      "source": "en-in"
-    },
-    {
-      "id": "2c29b363-4ad6-4b5a-90c0-fd2fc0fe6f98",
-      "userName": "Gannu Sharma",
-      "date": "2026-05-28T14:40:00.960Z",
-      "score": 2,
-      "text": "Whenever an app updates from the Play Store, it stops working on my phone. I have to uninstall and reinstall it again, This is very irritating.Please fix this issue.It is happening in almost every 2 months.",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, we understand your concern. Kindly reach out to us at support@hdfc.bank.in with complete details of the issue along with your registered contact information. Please ensure to mention the reference ID NMB28052657394 in the subject line for faster resolution.\n",
-      "source": "en-in"
-    },
-    {
-      "id": "ef06c5bf-f025-4944-b1cc-a833a53811b0",
-      "userName": "Hemant Sharma",
-      "date": "2026-05-28T11:32:32.962Z",
-      "score": 2,
-      "text": "good",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, thanks for the review. If you like our app, would you mind rating us 5 stars? That would be very encouraging for us.\n",
       "source": "en-in"
     }
   ]

@@ -3,8 +3,92 @@
   "appId": 6504402552,
   "title": "HDFC Bank App: Banking & Cards",
   "bundleId": "com.hdfcbank.ios.now",
-  "score": 4.7594,
+  "score": 4.75938,
   "reviews": [
+    {
+      "id": "14898019774",
+      "platform": "ios",
+      "userName": "malekmr",
+      "date": "2026-12-11T02:45:42.000Z",
+      "score": 1,
+      "title": "Need more improvement in app",
+      "text": "While making bill payments, we click for pay then the screen for payment option at below overlap at main menu and we cannot make payment so need to update the app i use 17pro max",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14895692625",
+      "platform": "ios",
+      "userName": "~K21~",
+      "date": "2026-12-10T13:42:11.000Z",
+      "score": 5,
+      "title": "Great App",
+      "text": "Great app. Best mobile banking app and easy to use. Please add some security to HDFC My Cards login as anyone can access it in case of sim is lost. Also remove the reset pin option from HDFC My Cards as a security concern. Also I like the smart buy interface one feedback please improve the filters in smart buy vouchers as not all vouchers are displayed if we select the particular category.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14886181110",
+      "platform": "ios",
+      "userName": "Nitin Dikshit",
+      "date": "2026-12-08T05:29:02.000Z",
+      "score": 5,
+      "title": "Feedback",
+      "text": "Hey kindly check the keyboard seems to have some glitch as I can’t choose the third page the one with all the signs … only alphabet and number screen is coming… I need to selects  “|” sign it’s not coming - please correct it",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14879376939",
+      "platform": "ios",
+      "userName": "Santa-banta",
+      "date": "2026-12-06T13:48:16.000Z",
+      "score": 1,
+      "title": "App not opening",
+      "text": "Trying to open the app from last 4 days. Everytime same message. Try after some time",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14874899499",
+      "platform": "ios",
+      "userName": "Rajendra modi",
+      "date": "2026-12-05T12:45:40.000Z",
+      "score": 5,
+      "title": "Fast",
+      "text": "HDFC mobile app provides all solutions in one app",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14874280733",
+      "platform": "ios",
+      "userName": "Spreddy.l",
+      "date": "2026-12-05T09:29:52.000Z",
+      "score": 5,
+      "title": "Statement add on’s",
+      "text": "Pls mention debit and credit time also in recent transactions for better visibility",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14871737768",
+      "platform": "ios",
+      "userName": "Sriniv09",
+      "date": "2026-12-04T17:44:34.000Z",
+      "score": 3,
+      "title": "Scheduled maintenance kept loading",
+      "text": "Scheduled maintenance kept loading and when click its showing another alert saying click home button and click ok once again schedule maintainance screen",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
     {
       "id": "14865734350",
       "platform": "ios",
@@ -114,6 +198,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14835020064",
+      "platform": "ios",
+      "userName": "InderSingh13",
+      "date": "2026-11-26T00:52:06.000Z",
+      "score": 5,
+      "title": "Works well",
+      "text": "It’s working fine!",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14833302585",
       "platform": "ios",
       "userName": "Neeraj manoj",
@@ -198,6 +294,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14815188530",
+      "platform": "ios",
+      "userName": "REENA619",
+      "date": "2026-11-21T04:00:12.000Z",
+      "score": 3,
+      "title": "App has issues",
+      "text": "Hi, There are a few minor issues like, I login with face id then I cannot access any option in the app. whether I click on cards or the menu or account, any option doesn’t work. Then i close the app, I can’t logout, and relogin similar way then I get a pop up the app is under maintenance then I can access what’s required .",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14812515979",
       "platform": "ios",
       "userName": "dkv122",
@@ -246,6 +354,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14803574859",
+      "platform": "ios",
+      "userName": "Aashish Bandarkar",
+      "date": "2026-11-18T04:09:02.000Z",
+      "score": 4,
+      "title": "Appel X",
+      "text": "There is no access for appel X and old version handset  please do something and run this same",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14800660054",
       "platform": "ios",
       "userName": "BehemothYK",
@@ -253,6 +373,30 @@
       "score": 1,
       "title": "So many bugs!",
       "text": "Why dont you support underscore input keyboard if it is allowed in password",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14798645584",
+      "platform": "ios",
+      "userName": "Sateesh9",
+      "date": "2026-11-16T17:42:34.000Z",
+      "score": 3,
+      "title": "Incorrect Balance Display in Account Statement – Urgent Bug Fix Required",
+      "text": "The HDFC Bank mobile application has an issue with the display of account statement details. The Transaction Balance and Available Balance are being displayed in the incorrect/reversed order, causing confusion and inconvenience while reviewing transactions.\n\nI request the technical team to investigate this issue and resolve it at the earliest. Such basic functionality should be thoroughly tested during quality assurance before releasing app updates.\n\nPlease prioritize this bug fix and ensure a seamless and accurate banking experience for customers.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14798198745",
+      "platform": "ios",
+      "userName": "Manmohan.vyas",
+      "date": "2026-11-16T15:21:23.000Z",
+      "score": 3,
+      "title": "Can’t register app on iPhone failed during SMS Vair",
+      "text": "While using face ID is unlocking the SMS before sending for a verification to Hdfc. screen changes and HDFC application fails. This has happened 6-7 times. I don’t think HDFC should have thought about that glitch!!",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -277,6 +421,18 @@
       "score": 1,
       "title": "Statements are unreliable and Safari web is broken",
       "text": "I've been using this bank for a while and the core banking works fine. But the statement section needs urgent attention.\n\nWrong numbers: The Debit, Credit, and Closing balance figures don't add up. The closing balance doesn't match the opening balance plus credits minus debits, so I can't trust the statement for reconciling my account. For a banking app, this is a serious problem.\n\nSafari web issue: On the web application in Safari, the dropdowns for switching between Recent Transactions and Dated Transactions (current month, previous month, custom date range) don't respond. I can't view any period other than the default, so I can't pull up older statements.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14792357985",
+      "platform": "ios",
+      "userName": "మార్ని రాజారామ్",
+      "date": "2026-11-15T04:32:57.000Z",
+      "score": 5,
+      "title": "చక్కటి అనువర్తనము",
+      "text": "దైనందిన రోజూవారీ వాడుకకు అనుగుణమైన తేలికపాటి అనువర్తనము.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -378,6 +534,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14768539988",
+      "platform": "ios",
+      "userName": "MONTU 1912",
+      "date": "2026-11-09T05:04:50.000Z",
+      "score": 5,
+      "title": "Update App",
+      "text": "Please Update App For iPhone Duo",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14766601617",
       "platform": "ios",
       "userName": "K7786kt",
@@ -438,6 +606,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14750996797",
+      "platform": "ios",
+      "userName": "Suhaib Shah11",
+      "date": "2026-11-04T18:55:31.000Z",
+      "score": 4,
+      "title": "Cards Details Missing in this App",
+      "text": "The app is quite good, but it is missing a feature the ability to view card details - such as the card number, expiry date, & CVV. While other banks have already implemented this, feature but the HDFC Bank App still lacks it, which is causing us significant inconvenience. I hope this feature is coming ASAP.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14746940174",
       "platform": "ios",
       "userName": "Mr_Chopra_",
@@ -462,6 +642,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14744461056",
+      "platform": "ios",
+      "userName": "Drank123",
+      "date": "2026-11-03T04:13:49.000Z",
+      "score": 5,
+      "title": "Awesome",
+      "text": "Great app",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14742071372",
       "platform": "ios",
       "userName": "Sandipranu Dey",
@@ -469,6 +661,30 @@
       "score": 1,
       "title": "Sandip",
       "text": "The most 3rd class aap it’s do not open, I hate this aap 0/10 from my side",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14738565292",
+      "platform": "ios",
+      "userName": "vlakshmi18",
+      "date": "2026-11-01T16:24:45.000Z",
+      "score": 5,
+      "title": "Wonderful app",
+      "text": "Easy to use and very beautiful home page looking bright Thanks for HDFC mobile app team",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14738322494",
+      "platform": "ios",
+      "userName": "Sayed Imran ali",
+      "date": "2026-11-01T15:16:13.000Z",
+      "score": 5,
+      "title": "Easy banking",
+      "text": "Banking in easy way",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -493,6 +709,18 @@
       "score": 1,
       "title": "SECURITY BREACH",
       "text": "SECURITY BREACH..Hdfc new mob app upi id mai mob no attached hai isliye merchant QR Scan n Pay karne se mob no Merchant ke pass ja raha.Axis,kotak,sbi,pnb sabhi bank Jaisa Customise upi id create karne ka option dijiye immediate . Why Compromise with Customers SECURITY ???",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14736534717",
+      "platform": "ios",
+      "userName": "Deep Khimasiya",
+      "date": "2026-11-01T06:17:13.000Z",
+      "score": 5,
+      "title": "Easy to use",
+      "text": "App is very convenient to use. Face problem while logging in apple device. App is not showing _ sign for netbanking password insertion. Have to use logging through debit card details. Please fix this glitch.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -541,6 +769,18 @@
       "score": 1,
       "title": "Change password",
       "text": "You can’t change the password of your accounts,as there is no option there. You can only change mPin. For changing passwords for cards you need to visit the bank.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14728261292",
+      "platform": "ios",
+      "userName": "Babitha Shetty",
+      "date": "2026-10-30T04:40:26.000Z",
+      "score": 4,
+      "title": "Verification while adding new beneficiary",
+      "text": "Am finding difficult to add new beneficiaries. Due to this, I am spending more time doing things on the Desktop. Please fix this bug ASAP.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -637,6 +877,18 @@
       "score": 1,
       "title": "Too slow",
       "text": "Hdfc treated the customer like criminals and hold their own money.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14712242880",
+      "platform": "ios",
+      "userName": "Rubanraj-R",
+      "date": "2026-10-26T04:08:06.000Z",
+      "score": 5,
+      "title": "UPI UX",
+      "text": "Swipe to pay in UPI in iPhone swipes to another app. Better keep it as a button to tap.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -762,6 +1014,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14688472402",
+      "platform": "ios",
+      "userName": "Yaqub mulla",
+      "date": "2026-10-20T08:15:21.000Z",
+      "score": 5,
+      "title": "HDFC bank service is very good",
+      "text": "Good",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14684954590",
       "platform": "ios",
       "userName": "Victor Vicu",
@@ -810,6 +1074,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14682709072",
+      "platform": "ios",
+      "userName": "icodewithcoffee",
+      "date": "2026-10-18T18:51:34.000Z",
+      "score": 3,
+      "title": "Bill Pay Ui issue",
+      "text": "While paying cc bill by my phone using hdfc app when i finally have to press pay button it is coming behind the navigation bar due to which i am unable to click the pay button, could you check and rectify in next update of app?",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14682064742",
+      "platform": "ios",
+      "userName": "Ram Niwas Jangid’s",
+      "date": "2026-10-18T15:41:17.000Z",
+      "score": 3,
+      "title": "HDFC bank app",
+      "text": "Not working proper, delaying in processing",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14676687051",
       "platform": "ios",
       "userName": "to much hidden charges",
@@ -829,6 +1117,18 @@
       "score": 1,
       "title": "worst",
       "text": "can’t login into app, every time it says check network",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14673707687",
+      "platform": "ios",
+      "userName": "M….anisha",
+      "date": "2026-10-16T14:42:26.000Z",
+      "score": 5,
+      "title": "Glitch",
+      "text": "There’s a glitch while opening the app . I installed and reinstalled it several times today . It’s not accepting my sim verification and takes me to use alternative method to sigh in . I want it to open through sim verification only .",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -858,6 +1158,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14668207386",
+      "platform": "ios",
+      "userName": "Santosh mohan",
+      "date": "2026-10-15T05:01:12.000Z",
+      "score": 3,
+      "title": "Mpin input slow lagging",
+      "text": "Hi team, Please fix the pin input element on pre login screen. Its very laggy and doesnt catch up with the speed i type.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14662812225",
       "platform": "ios",
       "userName": "VY129@",
@@ -882,6 +1194,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14658477506",
+      "platform": "ios",
+      "userName": "himans_07",
+      "date": "2026-10-12T16:44:15.000Z",
+      "score": 3,
+      "title": "Bad experience!!",
+      "text": "What the hell is wrong with this new update..  not able to sign in with face id nor mpin.. didn’t u guys did a testing before release.. utterly disappointed",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14656838615",
+      "platform": "ios",
+      "userName": "  Shekhar",
+      "date": "2026-10-12T07:30:28.000Z",
+      "score": 5,
+      "title": "Enhance keyboard layout",
+      "text": "I see that when i open this app and search something keyword layout is old please use the new one. Looking forward these changes in next updates",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14654112359",
       "platform": "ios",
       "userName": "Submit Vermin",
@@ -901,6 +1237,30 @@
       "score": 1,
       "title": "Credit card problem",
       "text": "This app is not good, I was using HDFC credit card previously we get the details in my cards HDFC it’s fine, but now they banned that and launched new app this one but in this app I was not able to login only to control my credit card options, so I was thinking to close my credit card if this app doesn’t works for me \nCompare to HDFC bank I think now other bank apps more better",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14645389493",
+      "platform": "ios",
+      "userName": "Poor moving company",
+      "date": "2026-10-09T11:01:01.000Z",
+      "score": 5,
+      "title": "Top class bank app that everyone should emulate",
+      "text": "This is a refreshed and improved hdfc bank app and what a release . Super intuitive , great colors and scheme, fast , minimal loading time .other banks are miles behind this experience",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14642898646",
+      "platform": "ios",
+      "userName": "Vikuuuuuuuuui",
+      "date": "2026-10-08T17:54:15.000Z",
+      "score": 4,
+      "title": "This app is very fast",
+      "text": "Any thing to check easily",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -985,6 +1345,18 @@
       "score": 1,
       "title": "Very very worst app",
       "text": "Even the Govt bank apps also performed well but not this HDFC. Please hire some good developers & do the work..",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14634147482",
+      "platform": "ios",
+      "userName": "Vallabh kalathiya",
+      "date": "2026-10-06T12:14:06.000Z",
+      "score": 5,
+      "title": "My heart",
+      "text": "Extant",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1086,6 +1458,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14625436943",
+      "platform": "ios",
+      "userName": "Bindal G",
+      "date": "2026-10-04T05:04:25.000Z",
+      "score": 3,
+      "title": "Basic app",
+      "text": "The app doesn’t have following features \n1. Auto sweep feature within app not available\n2. I can’t apply IPO using ASBA\n3. No spend analysis",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14624525853",
       "platform": "ios",
       "userName": "Bablu237",
@@ -1146,6 +1530,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14621884994",
+      "platform": "ios",
+      "userName": "AshiskDas",
+      "date": "2026-10-03T08:00:29.000Z",
+      "score": 5,
+      "title": "Much improved mobile app",
+      "text": "It’s great to use hdfc mobile app. Smooth and easy.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14621210846",
       "platform": "ios",
       "userName": "MUMBIKERPRASAD",
@@ -1182,6 +1578,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14614234028",
+      "platform": "ios",
+      "userName": "Rajesh Unde",
+      "date": "2026-10-01T09:29:55.000Z",
+      "score": 3,
+      "title": "Why it’s not working on old phone?",
+      "text": "I’ve iPhone SE and it has os ver 15+ but it’s not working on my phone earlier it was working in last week \n\nIs there any solution? Please reply",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14613957349",
       "platform": "ios",
       "userName": "praveensori",
@@ -1194,6 +1602,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14610616801",
+      "platform": "ios",
+      "userName": "Ueueihdhxyehwnskdnvzggebfnkg",
+      "date": "2026-09-30T11:37:46.000Z",
+      "score": 3,
+      "title": "Update problem",
+      "text": "Bank app update nahi ho rhi and update to pehla vdia chal rhi c .",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14610484061",
       "platform": "ios",
       "userName": "apoorvavg",
@@ -1201,6 +1621,42 @@
       "score": 1,
       "title": "Worse experience",
       "text": "The app was working well and then they asked to uninstall and reinstall for phone verification, and its failing :( coz of the system! \nNow i cant use movile app for HDFc!",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14610175792",
+      "platform": "ios",
+      "userName": "Rajat Vohra",
+      "date": "2026-09-30T08:43:09.000Z",
+      "score": 4,
+      "title": "Important UPI Privacy & Usability Features Missing",
+      "text": "The HDFC Bank app needs to improve its UPI functionality. Two basic and important features are currently missing:\n\n1. Option to use the mobile number as a default UPI number for receiving payments directly into the linked HDFC Bank account.\n\n2. Option to create a customizable UPI ID that does not expose the mobile number. Customers should be able to share their UPI ID or QR code with new or unknown people without being forced to reveal their personal mobile number.\n\nThis is not just about convenience—it is also a privacy and security concern. A customer’s mobile number is personal information, and UPI should provide better control over what information is exposed when receiving payments.\n\nHDFC Bank should seriously consider adding custom UPI IDs, privacy-focused QR codes, and flexible UPI number settings. These are important features for a modern banking app, and their absence makes the UPI experience unnecessarily restrictive.\n\nPlease address this in a future update.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14610132867",
+      "platform": "ios",
+      "userName": "kovactak",
+      "date": "2026-09-30T08:23:20.000Z",
+      "score": 5,
+      "title": "Good. Could have been better",
+      "text": "One of the best banking apps, have no doubt on it. But, some features like more variety in service requests should have been available. User interface is very good. Overall satisfied.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14607545608",
+      "platform": "ios",
+      "userName": "Kamtari",
+      "date": "2026-09-29T15:22:25.000Z",
+      "score": 5,
+      "title": "Kamtari",
+      "text": "Simple to use and very user friendly specially for senior citizens.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1225,6 +1681,18 @@
       "score": 1,
       "title": "terrible app",
       "text": "crashes soo often and need luck to open even when needed. i am set 5 yrs back due to it- always use net banking now",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14606214403",
+      "platform": "ios",
+      "userName": "ubikkv",
+      "date": "2026-09-29T07:25:20.000Z",
+      "score": 5,
+      "title": "User friendly",
+      "text": "Easy to use, nice App",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1290,6 +1758,54 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14602386403",
+      "platform": "ios",
+      "userName": "Anirban 87",
+      "date": "2026-09-28T06:54:32.000Z",
+      "score": 5,
+      "title": "Good Banking Application",
+      "text": "Very much user friendly",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14601151203",
+      "platform": "ios",
+      "userName": "Dkoti6",
+      "date": "2026-09-27T21:52:39.000Z",
+      "score": 3,
+      "title": "It crashes;Bugs",
+      "text": "The app randomly closes by itself while using it. Please fix this bug for iPhone 17.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14598600896",
+      "platform": "ios",
+      "userName": "Razman1",
+      "date": "2026-09-27T07:39:34.000Z",
+      "score": 5,
+      "title": "The best banking app",
+      "text": "Hdfc has set up cadence on the quality of the ui of the app. I love it and it has been a massive upgrade from their last app.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14598332568",
+      "platform": "ios",
+      "userName": "Uttamram",
+      "date": "2026-09-27T05:43:23.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Very helpful",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14596659417",
       "platform": "ios",
       "userName": "Sumit1306",
@@ -1309,6 +1825,42 @@
       "score": 1,
       "title": "Multiple Issues with New app",
       "text": "Login Issues \nUpi registration Issues\nNeft issues",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14594972385",
+      "platform": "ios",
+      "userName": "Reedayan",
+      "date": "2026-09-26T09:48:35.000Z",
+      "score": 5,
+      "title": "very good app no ads",
+      "text": "Very useful app",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14594421704",
+      "platform": "ios",
+      "userName": "Pool Madness",
+      "date": "2026-09-26T05:57:31.000Z",
+      "score": 5,
+      "title": "App Feedback",
+      "text": "Strongly Protected, Safe & Easy to Use.❤️👍🏻💯",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14592405034",
+      "platform": "ios",
+      "userName": "rohitnext",
+      "date": "2026-09-25T16:55:34.000Z",
+      "score": 5,
+      "title": "Amazing",
+      "text": "The new app is absolutely nice looking and amazing",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1362,6 +1914,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14580228036",
+      "platform": "ios",
+      "userName": "Alay26",
+      "date": "2026-09-22T14:12:26.000Z",
+      "score": 5,
+      "title": "Review",
+      "text": "Very easy",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14579328485",
       "platform": "ios",
       "userName": "Jsam143",
@@ -1369,6 +1933,30 @@
       "score": 1,
       "title": "The card Section",
       "text": "Please make your card section user friendly and ATLEAST show the breakdowns of the billed amount so we can know where we have spend the money.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14579319239",
+      "platform": "ios",
+      "userName": "Jais1993",
+      "date": "2026-09-22T08:57:17.000Z",
+      "score": 5,
+      "title": "User friendly",
+      "text": "User friendly app.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14579093282",
+      "platform": "ios",
+      "userName": "Lvkve",
+      "date": "2026-09-22T07:10:32.000Z",
+      "score": 3,
+      "title": "Always issue in ipo mandate",
+      "text": "IPO mandate is not possible from august",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1398,6 +1986,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14575509819",
+      "platform": "ios",
+      "userName": "DeepaPhilkha",
+      "date": "2026-09-21T09:12:34.000Z",
+      "score": 5,
+      "title": "Reliable, easy to use",
+      "text": "The App is fast, even on 4G and is easy to use for NEFT IMPS transfers",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14574730165",
       "platform": "ios",
       "userName": "NRaja123",
@@ -1410,6 +2010,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14574712530",
+      "platform": "ios",
+      "userName": "DicksonDsilva",
+      "date": "2026-09-21T03:01:02.000Z",
+      "score": 5,
+      "title": "Feedback",
+      "text": "The app is super intuitive and easy to use. I live using it.\n\nOne small feedback - in money transfer feature, at the end we have to perform swipe action. Could you please move the swipe button a little bit up, because iphone has a function to toggle between different apps. So while doing the swipe action it inadvertently toggles the app. Thanks.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14570654783",
+      "platform": "ios",
+      "userName": "bharat965",
+      "date": "2026-09-20T02:43:04.000Z",
+      "score": 3,
+      "title": "Statement Download options",
+      "text": "Please make it is to download statement FYs wise.\nGive option to select FY for upto 10 years in dropdown menu.\nCurrently have to select dates for each year.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14564506113",
+      "platform": "ios",
+      "userName": "Big Boss Gunners",
+      "date": "2026-09-18T14:32:19.000Z",
+      "score": 5,
+      "title": "Thank HDFC",
+      "text": "Very useful apps",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14564232529",
       "platform": "ios",
       "userName": "GeeteeG",
@@ -1417,6 +2053,18 @@
       "score": 1,
       "title": "bugs and glitches",
       "text": "So much worst every day. UPI has lot of bugs. Transaction keeps on showing “in progress “… if you press “raise the dispute “.. and you select the reason and press submit button, the app gives message oops sorry something went wrong on the server side please try again later. By the time the app hangs in this loop. You are forced to use different app like GPay etc. Your money gone twice never to get it back. Also refund from merchant doesn’t get credited to your bank account because error message technical failure please retry transaction. How can you retry transaction in this case. Merchant sent message of refund successfully completed. Where is my money gone? Are this bank servers are trustworthy anymore? UPI swipe to pay swipes entire screen than just a bar. Government bank like SBI has much better app and security than HDFC nowadays. Developers are deliberately placing the bugs so customers can’t send feedback or report. You can’t take screenshots to prove what you are experiencing.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14563575734",
+      "platform": "ios",
+      "userName": "Ashvin nagas",
+      "date": "2026-09-18T09:31:15.000Z",
+      "score": 3,
+      "title": "Please provide an option in the app to apply for ipos through ASBA",
+      "text": "Almost all other banks provide an option to apply for IPOs through ASBA in their mobile banking apps. I kindly request HDFC Bank to introduce this option in the HDFC Bank app at the earliest for the convenience of its customers",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1518,6 +2166,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14548174600",
+      "platform": "ios",
+      "userName": "Deva Ghosh",
+      "date": "2026-09-14T08:51:48.000Z",
+      "score": 4,
+      "title": "The symbol is missing in the onscreen keyboard",
+      "text": "The “_” symbol is missing in onscreen keyboard of mobile app. Hence cannot login.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14542352612",
       "platform": "ios",
       "userName": "gokukanishka",
@@ -1566,6 +2226,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14531561430",
+      "platform": "ios",
+      "userName": "Gopaldey88",
+      "date": "2026-09-10T03:04:32.000Z",
+      "score": 3,
+      "title": "Slowed down",
+      "text": "Latest update has slowed down the app on iPhone, seems like to stocks of Hdfc and tech team is also on downfall.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14530226171",
+      "platform": "ios",
+      "userName": "fa1zali",
+      "date": "2026-09-09T18:41:51.000Z",
+      "score": 4,
+      "title": "UI stuttering and Keyboard looks horrible",
+      "text": "After latest update UI has started stuttering and keyboard looks completely horrible, kindly fix",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14530081972",
       "platform": "ios",
       "userName": "Vishal S Mestha",
@@ -1597,6 +2281,18 @@
       "score": 1,
       "title": "App crashes while adding beneficiary",
       "text": "App crashes test cases and crash logs would help to find n fix",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14529390666",
+      "platform": "ios",
+      "userName": "Wildlifewith_sandeep",
+      "date": "2026-09-09T14:27:42.000Z",
+      "score": 5,
+      "title": "Best service",
+      "text": "One of the best bank as I live outside India and I never face any problems banking as so simple so you can go freely wherever you want  thankyou so much HDFC bank",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1662,6 +2358,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14520238185",
+      "platform": "ios",
+      "userName": "NikkyVijay",
+      "date": "2026-09-07T05:32:47.000Z",
+      "score": 4,
+      "title": "Statement issue",
+      "text": "I am expecting date and time for statements. Each transaction shows only date. Even in pdf also it shows date only. Not able to figure out when transaction is happened. If time added it could be helpful. Thanks",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14519812040",
       "platform": "ios",
       "userName": "Girish Agnani",
@@ -1681,6 +2389,18 @@
       "score": 1,
       "title": "Credit card fees",
       "text": "In the era of free credit card Hdfc bank make hidden charge of Rs 2950…which is totaly hidden…cred shows the hidden charge to me",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14512362016",
+      "platform": "ios",
+      "userName": "Chi11693",
+      "date": "2026-09-05T05:55:13.000Z",
+      "score": 3,
+      "title": "New Update",
+      "text": "You have just made the app unusable with the latest update. The app lags, stops working midway. There was no need to fix something that wasn’t broken.",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1794,6 +2514,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14496010512",
+      "platform": "ios",
+      "userName": "Viswas Prabhu",
+      "date": "2026-09-01T01:29:31.000Z",
+      "score": 5,
+      "title": "Awesome",
+      "text": "Wonderful service",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14495429491",
       "platform": "ios",
       "userName": "Yash_7256",
@@ -1854,6 +2586,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14487389931",
+      "platform": "ios",
+      "userName": "EmaadSufiyan",
+      "date": "2026-08-29T20:43:49.000Z",
+      "score": 3,
+      "title": "Apps is Good , but i have saw some limitations…",
+      "text": "1. Why there is no option to top-up the passion fund RD ?\n2. Why there is no option to break the passion fund RD ?",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14486329035",
       "platform": "ios",
       "userName": "aki2509",
@@ -1861,6 +2605,30 @@
       "score": 1,
       "title": "Working too slow",
       "text": "The app is working too slow after the update.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14485846416",
+      "platform": "ios",
+      "userName": "Hariy2k",
+      "date": "2026-08-29T12:46:34.000Z",
+      "score": 3,
+      "title": "Worst user experience - Offers on Home Screen",
+      "text": "After logging you are getting bombarded with too many offer banners for credit card, Personal loans, etc. if you click on something by mistake you will get many calls which is of useless. There special offers for you section which is also showing the same offers and meaning less. Compared to previous version is great but it’s better to show only the actual important account related info on the screen instead bombarding user with offer banners which causing worst user experience.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14485018669",
+      "platform": "ios",
+      "userName": "ANIL KUMAR PATNANA",
+      "date": "2026-08-29T07:32:55.000Z",
+      "score": 4,
+      "title": "Web login using qr is not working",
+      "text": "Trying to login to internet banking by scanning qr is not working.\n\nKavach feature is not working",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1902,6 +2670,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14478414029",
+      "platform": "ios",
+      "userName": "O&M cool",
+      "date": "2026-08-27T14:36:13.000Z",
+      "score": 3,
+      "title": "User interface",
+      "text": "Could be more better and user friendly",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14476793582",
       "platform": "ios",
       "userName": "Hiten Soni",
@@ -1909,6 +2689,42 @@
       "score": 1,
       "title": "Third class app",
       "text": "An application that’s never working always giving issues what kinda team you have to work such an app \nAs simple as checking a a cc statement gives me a nightmare to even login",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14473029446",
+      "platform": "ios",
+      "userName": "Aravindvnair",
+      "date": "2026-08-26T05:36:21.000Z",
+      "score": 5,
+      "title": "Aravind",
+      "text": "Best way to bank best app to use",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14471031835",
+      "platform": "ios",
+      "userName": "sumitpiplani",
+      "date": "2026-08-25T16:48:21.000Z",
+      "score": 5,
+      "title": "Best Bank",
+      "text": "HDFC Bank provides reliable and convenient banking services. The staff are professional, helpful, and responsive, while digital banking services are easy to use and efficient. Overall, I’m satisfied with the service quality and would recommend HDFC Bank for its customer service and smooth banking experience.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14470160124",
+      "platform": "ios",
+      "userName": "abhinav4eva",
+      "date": "2026-08-25T12:29:40.000Z",
+      "score": 3,
+      "title": "Fix login screen",
+      "text": "Hi,\n\nRequest you to fix login screen where we have to input MPIN. Once we click on the box to enter MPIN, iOS keyboard pops up but there is delay in input due to another menu popping after clicking empty box. This is ‘Reach us     More’ menu right above numerical keyboard. This cause delay in entry and therefore errors in typing MPIN. Please fix this popping menu or put it in different location.",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -1933,6 +2749,18 @@
       "score": 1,
       "title": "No open hdfc app",
       "text": "Zero riding",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14469337330",
+      "platform": "ios",
+      "userName": "darshan a modi",
+      "date": "2026-08-25T07:18:03.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2022,6 +2850,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14450716363",
+      "platform": "ios",
+      "userName": "Sunil 0555",
+      "date": "2026-08-20T12:52:01.000Z",
+      "score": 3,
+      "title": "Good",
+      "text": "Good",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14449577057",
       "platform": "ios",
       "userName": "_DK$",
@@ -2034,6 +2874,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14446794227",
+      "platform": "ios",
+      "userName": "Sohan Saran",
+      "date": "2026-08-19T13:18:53.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good Service",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14445520471",
+      "platform": "ios",
+      "userName": "Baarin",
+      "date": "2026-08-19T05:17:35.000Z",
+      "score": 5,
+      "title": "Mobile banking @ its best",
+      "text": "This application is easy and safe with two factor password only known to user for transfer of any amount. There is no need of getting an sms. This saves time and is safe as only you know what is to be entered before transfering the Money !",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14443218102",
       "platform": "ios",
       "userName": "Harsh Bhandari",
@@ -2041,6 +2905,30 @@
       "score": 1,
       "title": "Pathetic app",
       "text": "After the latest app update, the app turned into a mess of all sorts. UPI payment screen keeps loading, keyboard interface is from 90’s and the laggy interface is the final nail in the coffin. Absolutely pathetic and haphazard release.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14441695944",
+      "platform": "ios",
+      "userName": "Arungty",
+      "date": "2026-08-18T06:38:24.000Z",
+      "score": 5,
+      "title": "Best",
+      "text": "Best Bank app for customers",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14440661420",
+      "platform": "ios",
+      "userName": "Pattobin",
+      "date": "2026-08-17T23:39:27.000Z",
+      "score": 4,
+      "title": "Alphanumeric Keyboard please",
+      "text": "The last update removed the Alphanumeric keyboard which was of immense help to remember a password. Please restore it.",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2082,6 +2970,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14429674729",
+      "platform": "ios",
+      "userName": "anil zabak",
+      "date": "2026-08-15T06:32:01.000Z",
+      "score": 5,
+      "title": "LIC",
+      "text": "Good",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14429127671",
+      "platform": "ios",
+      "userName": "Bala_sv",
+      "date": "2026-08-15T02:45:47.000Z",
+      "score": 4,
+      "title": "Rename",
+      "text": "Make app name HDFC Bank remove the app from the name",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14426039853",
       "platform": "ios",
       "userName": "Bosudika app",
@@ -2094,6 +3006,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14425558010",
+      "platform": "ios",
+      "userName": "Paloojs",
+      "date": "2026-08-14T06:11:40.000Z",
+      "score": 5,
+      "title": "Very useful",
+      "text": "Easy to use",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14425520888",
       "platform": "ios",
       "userName": "AAhujjhjjh",
@@ -2101,6 +3025,30 @@
       "score": 2,
       "title": "Worst experience",
       "text": "It take too much time to load the app. And it takes time to login also. Even on wifi it take time for everything like login, app working, etc",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14425320647",
+      "platform": "ios",
+      "userName": "kshubhamz",
+      "date": "2026-08-14T04:28:00.000Z",
+      "score": 4,
+      "title": "Lagging after latest update",
+      "text": "Scroll isn’t smooth after this latest update.",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14422686314",
+      "platform": "ios",
+      "userName": "Shivani Ele",
+      "date": "2026-08-13T13:20:20.000Z",
+      "score": 5,
+      "title": "Shivani Ele.",
+      "text": "Excellent",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2137,6 +3085,18 @@
       "score": 1,
       "title": "Non functional",
       "text": "It is the most non functional app ,never works and it’s always under maintenance so does not serve the purpose when needed",
+      "version": "11.0.1",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14413038618",
+      "platform": "ios",
+      "userName": "pradip dobariya",
+      "date": "2026-08-11T03:49:46.000Z",
+      "score": 3,
+      "title": "Home Screen page lagging",
+      "text": "In New update Home Screen page so legging. Kindly fix it I have new model pro iPhone but not scrolling good.",
       "version": "11.0.1",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2202,6 +3162,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14406693252",
+      "platform": "ios",
+      "userName": "2 min m maggi ready",
+      "date": "2026-08-09T13:49:33.000Z",
+      "score": 5,
+      "title": "Nice",
+      "text": "Nice",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14405801120",
+      "platform": "ios",
+      "userName": "R R Sharma",
+      "date": "2026-08-09T08:14:57.000Z",
+      "score": 5,
+      "title": "Mobile banking",
+      "text": "I have been using this app since a long time and found ease to do all transactions fastly including upi payments etc.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14405696201",
       "platform": "ios",
       "userName": "Umesh2291",
@@ -2250,6 +3234,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14393812889",
+      "platform": "ios",
+      "userName": "Rajendra Nimbalkar",
+      "date": "2026-08-06T06:17:51.000Z",
+      "score": 5,
+      "title": "Excellent app",
+      "text": "Simple and user friendly app",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14392289632",
       "platform": "ios",
       "userName": "AssGuardGod",
@@ -2286,6 +3282,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14390867394",
+      "platform": "ios",
+      "userName": "dear diary123",
+      "date": "2026-08-05T13:06:01.000Z",
+      "score": 5,
+      "title": "Good app",
+      "text": "Performance and design are beautiful",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14390753369",
       "platform": "ios",
       "userName": "Shyam696",
@@ -2317,6 +3325,18 @@
       "score": 1,
       "title": "Needs Urgent Fix",
       "text": "One of the worst mobile banking experiences. Payments frequently get stuck on the loading screen, making the app unreliable when it matters most. Restarting the phone every time is not a solution.\n\nI raised a complaint through the app, but it was ignored. A bank of HDFC’s reputation should provide a much more stable and responsive application. Please fix these issues instead of making customers struggle.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14386943566",
+      "platform": "ios",
+      "userName": "Athuinah",
+      "date": "2026-08-04T13:53:37.000Z",
+      "score": 5,
+      "title": "Convenient",
+      "text": "Its so comfortable using this app",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2370,6 +3390,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14381557862",
+      "platform": "ios",
+      "userName": "Happy9924",
+      "date": "2026-08-03T06:26:54.000Z",
+      "score": 4,
+      "title": "Review from 40yr old Sales Head",
+      "text": "Most of the processes have got streamline. Since the last the improvement is remarkable. Just don’t make us change passwords and go easy on security, better for old users like us.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14381360476",
+      "platform": "ios",
+      "userName": "Anil only",
+      "date": "2026-08-03T05:01:29.000Z",
+      "score": 4,
+      "title": "Great",
+      "text": "Not responsible",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14379263391",
+      "platform": "ios",
+      "userName": "peekay",
+      "date": "2026-08-02T16:19:05.000Z",
+      "score": 5,
+      "title": "Card limit and card status enhancements",
+      "text": "I need to enhance my card status",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14378144025",
       "platform": "ios",
       "userName": "Aadilaman",
@@ -2377,6 +3433,30 @@
       "score": 1,
       "title": "App is not working",
       "text": "Whenever I am logging in the app it only loading, not opening app. I have reinstalled multiple times but facing same issue",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14375296298",
+      "platform": "ios",
+      "userName": "binani97",
+      "date": "2026-08-01T16:24:26.000Z",
+      "score": 3,
+      "title": "App is good but needs more attention",
+      "text": "The app is good but needs more attention on transfer payment as it’s repeatedly show sorry, something went wrong , and there should be option to add more than three customer as many of us use same number for multiple accounts and user ID",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14375136908",
+      "platform": "ios",
+      "userName": "Jaspal jio fy",
+      "date": "2026-08-01T15:38:16.000Z",
+      "score": 5,
+      "title": "Nice this",
+      "text": "Good",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2430,6 +3510,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14372860994",
+      "platform": "ios",
+      "userName": "MKT16257",
+      "date": "2026-08-01T02:02:56.000Z",
+      "score": 5,
+      "title": "Manoj Tiwari",
+      "text": "Excellent !! Lightining speed !!",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14371001834",
+      "platform": "ios",
+      "userName": "Naveen Chandra Joshi",
+      "date": "2026-07-31T15:20:48.000Z",
+      "score": 5,
+      "title": "Very nice",
+      "text": "Improve UPI interface though. Finding mandates is a serious issue.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14369637828",
       "platform": "ios",
       "userName": "TSK1989",
@@ -2466,6 +3570,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14369246228",
+      "platform": "ios",
+      "userName": "Rjashish26",
+      "date": "2026-07-31T05:10:52.000Z",
+      "score": 5,
+      "title": "Amazing aap",
+      "text": "Hdfc mobile banking app is just fantastic",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14366833815",
       "platform": "ios",
       "userName": "Ebe_Robert",
@@ -2473,6 +3589,18 @@
       "score": 1,
       "title": "Absolute trash",
       "text": "Sorry, it’s not you. It’s your server",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14366257598",
+      "platform": "ios",
+      "userName": "Hitu Dave",
+      "date": "2026-07-30T12:11:49.000Z",
+      "score": 5,
+      "title": "Excellent service",
+      "text": "Easy, fast and secure.",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2502,6 +3630,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14363380680",
+      "platform": "ios",
+      "userName": "sat80",
+      "date": "2026-07-29T17:57:52.000Z",
+      "score": 4,
+      "title": "Nice app",
+      "text": "Very very good app!!! \nBut plz enable option to transfer max 50 lakh directly from App as earlier.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14362315647",
       "platform": "ios",
       "userName": "ravindra Hyderabaadhee !",
@@ -2509,6 +3649,30 @@
       "score": 1,
       "title": "UPI TRANSACTION",
       "text": "I am unable to transfer amount by PhonePe for my local purchases. Tried many times … but no use. I complained too at the HDFC1639.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14360747152",
+      "platform": "ios",
+      "userName": "Niradshah",
+      "date": "2026-07-29T02:31:37.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14359385883",
+      "platform": "ios",
+      "userName": "Sonuak47",
+      "date": "2026-07-28T18:15:44.000Z",
+      "score": 5,
+      "title": "Good experience",
+      "text": "Easy to use it",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2526,6 +3690,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14357792807",
+      "platform": "ios",
+      "userName": "Shivshanker Pathak",
+      "date": "2026-07-28T10:07:20.000Z",
+      "score": 5,
+      "title": "Smooth",
+      "text": "Smooth and quick",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14357725822",
       "platform": "ios",
       "userName": "Ramesh4680",
@@ -2533,6 +3709,30 @@
       "score": 1,
       "title": "App opening very slow response",
       "text": "HDFC wale ya kiya AAP banaya kbhi bhi open karu to ghumta hi raheta hai.. sahi karo jaldi dimag kharaf ho raha hai..",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14357485979",
+      "platform": "ios",
+      "userName": "door needs",
+      "date": "2026-07-28T08:05:19.000Z",
+      "score": 3,
+      "title": "Very much complicated",
+      "text": "New banking app is very much complicated . The old app was user friendly . New app doesn’t have option to order new cheque book ..",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14356959550",
+      "platform": "ios",
+      "userName": "Use Jio",
+      "date": "2026-07-28T04:22:57.000Z",
+      "score": 3,
+      "title": "Fund transfer limit",
+      "text": "Need to increase it may be with a day earlier information sought to manage Bank flows",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2546,6 +3746,18 @@
       "title": "To HDFC branch manager,Juhu versova link Rd.",
       "text": "I am shocked to see I can’t you use this model I phone  I-phone 7 plus for net banking now .You are asking me to change the mobile to 17+ I-phone. Why ? I have no problem with this mobile. \n  I have no choice but to change. Even when this is working perfectly. I am not at all impressed\n  Thank you. Samirmaulik",
       "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14353776938",
+      "platform": "ios",
+      "userName": "Punit pune",
+      "date": "2026-07-27T10:27:43.000Z",
+      "score": 5,
+      "title": "Great experience",
+      "text": "Very good app",
+      "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
     },
@@ -2574,6 +3786,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14353042743",
+      "platform": "ios",
+      "userName": "Anugrah Das",
+      "date": "2026-07-27T05:22:55.000Z",
+      "score": 5,
+      "title": "Good Interface",
+      "text": "Best Bank",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14350524094",
+      "platform": "ios",
+      "userName": "Satyav",
+      "date": "2026-07-26T14:20:03.000Z",
+      "score": 5,
+      "title": "Hdfc app",
+      "text": "Excellent user experience",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14350115227",
+      "platform": "ios",
+      "userName": "Mehaboob Md",
+      "date": "2026-07-26T12:14:23.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Superb",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14346519390",
       "platform": "ios",
       "userName": "Pareshpatel73",
@@ -2586,6 +3834,66 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14345837169",
+      "platform": "ios",
+      "userName": "Alpha 551",
+      "date": "2026-07-25T09:54:05.000Z",
+      "score": 5,
+      "title": "Excellent app",
+      "text": "I will give 100/100 for this app",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14345764723",
+      "platform": "ios",
+      "userName": "indiadeepakkumar12",
+      "date": "2026-07-25T09:25:16.000Z",
+      "score": 5,
+      "title": "Net banking",
+      "text": "Always a great experience",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14344136070",
+      "platform": "ios",
+      "userName": "Premachandran",
+      "date": "2026-07-24T22:23:11.000Z",
+      "score": 5,
+      "title": "Forex card",
+      "text": "The experience of loading and account verification was something  stupendous. I wish how I missed this facility on my  18 years of US trips. Thank you HDFC",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14342209287",
+      "platform": "ios",
+      "userName": "Meenasaini",
+      "date": "2026-07-24T12:04:31.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "User friendly app",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14341652465",
+      "platform": "ios",
+      "userName": "Rpm@21",
+      "date": "2026-07-24T08:38:03.000Z",
+      "score": 4,
+      "title": "Good & smooth",
+      "text": "Can be improved further",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14341333240",
       "platform": "ios",
       "userName": "-ud",
@@ -2593,6 +3901,78 @@
       "score": 1,
       "title": "Isn't as easy as before",
       "text": "Apps become too complicated from before. User face should be far easier.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14341070098",
+      "platform": "ios",
+      "userName": "Abhisagar123",
+      "date": "2026-07-24T04:31:42.000Z",
+      "score": 5,
+      "title": "Seems awsm app",
+      "text": "All in one",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14340533088",
+      "platform": "ios",
+      "userName": "V Rau",
+      "date": "2026-07-24T01:02:59.000Z",
+      "score": 5,
+      "title": "Service",
+      "text": "Customer friendly services providing",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14339268380",
+      "platform": "ios",
+      "userName": "Loyola Shyam",
+      "date": "2026-07-23T17:24:10.000Z",
+      "score": 5,
+      "title": "Shyam",
+      "text": "Quick and Fast and user friendly",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14338432257",
+      "platform": "ios",
+      "userName": "sha63",
+      "date": "2026-07-23T13:24:29.000Z",
+      "score": 5,
+      "title": "Sharu",
+      "text": "Good service",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14337976838",
+      "platform": "ios",
+      "userName": "Vinay sethi",
+      "date": "2026-07-23T11:01:08.000Z",
+      "score": 5,
+      "title": "Fastest",
+      "text": "Excellent",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14337309861",
+      "platform": "ios",
+      "userName": "Om 910",
+      "date": "2026-07-23T06:36:55.000Z",
+      "score": 5,
+      "title": "Very Nice App",
+      "text": "UI is good",
       "version": "10.1.7",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2646,6 +4026,90 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14334531374",
+      "platform": "ios",
+      "userName": "™Moolagiri",
+      "date": "2026-07-22T14:12:25.000Z",
+      "score": 5,
+      "title": "Services",
+      "text": "Excellent",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14333421586",
+      "platform": "ios",
+      "userName": "Tukaram shelke",
+      "date": "2026-07-22T07:45:19.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Very nice",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14333184717",
+      "platform": "ios",
+      "userName": "Nivrutti.N",
+      "date": "2026-07-22T06:04:29.000Z",
+      "score": 5,
+      "title": "Improved UX",
+      "text": "I am using new App, it’s way way better than previous one… I always compare it with ICICI as they have best banking app among all.. but now they have brought too many menus and their UX seems have changed the track lil bit…I would suggest you not to bring so many product on home screen. Based on users current engagement with your product show them only those and should have small window on Home Screen to your new product",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14333138390",
+      "platform": "ios",
+      "userName": "DeepGsn",
+      "date": "2026-07-22T05:44:02.000Z",
+      "score": 5,
+      "title": "Easy to operate",
+      "text": "No bugs",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14331792935",
+      "platform": "ios",
+      "userName": "Schrodinger3012",
+      "date": "2026-07-21T20:55:12.000Z",
+      "score": 5,
+      "title": "Huge step up",
+      "text": "This app is a HUGE MASSIVE step up than its predecessor",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14329617918",
+      "platform": "ios",
+      "userName": "KKkahhsvsgs",
+      "date": "2026-07-21T09:21:02.000Z",
+      "score": 5,
+      "title": "So easy transaction",
+      "text": "So easy transaction, good service",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14329173892",
+      "platform": "ios",
+      "userName": "VYREDDY",
+      "date": "2026-07-21T06:13:30.000Z",
+      "score": 5,
+      "title": "Service",
+      "text": "Very good",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14328571832",
       "platform": "ios",
       "userName": "सुखवीर",
@@ -2658,6 +4122,78 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14328397169",
+      "platform": "ios",
+      "userName": "Jiju_t",
+      "date": "2026-07-21T01:02:10.000Z",
+      "score": 5,
+      "title": "Jiju",
+      "text": "Overall I had a good experience.",
+      "version": "10.1.7",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14326839054",
+      "platform": "ios",
+      "userName": "Rao tum",
+      "date": "2026-07-20T15:55:20.000Z",
+      "score": 5,
+      "title": "Rao",
+      "text": "Super service",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14326093021",
+      "platform": "ios",
+      "userName": "Cricranfan",
+      "date": "2026-07-20T12:14:42.000Z",
+      "score": 5,
+      "title": "Ease of working",
+      "text": "Very smooth to work with. Easier than net banking \nMany functions could be added to it though",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14325561612",
+      "platform": "ios",
+      "userName": "Jitu rajai",
+      "date": "2026-07-20T08:53:33.000Z",
+      "score": 3,
+      "title": "Very slow",
+      "text": "Very slow application",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14325560625",
+      "platform": "ios",
+      "userName": "dilbagsinghsaido",
+      "date": "2026-07-20T08:53:08.000Z",
+      "score": 5,
+      "title": "The HDFC bank app are good",
+      "text": "Its a very helpful and good experience",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14325071565",
+      "platform": "ios",
+      "userName": "Neetu_Raj",
+      "date": "2026-07-20T05:19:07.000Z",
+      "score": 5,
+      "title": "Nice bank",
+      "text": "100 % safe",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14325051822",
       "platform": "ios",
       "userName": "vm1881",
@@ -2665,6 +4201,30 @@
       "score": 1,
       "title": "Slow",
       "text": "Very slow",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14324625474",
+      "platform": "ios",
+      "userName": "Mukesh Badshah",
+      "date": "2026-07-20T02:12:37.000Z",
+      "score": 5,
+      "title": "Gud service and",
+      "text": "Fast app compare others bank gud HDFC",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14322440158",
+      "platform": "ios",
+      "userName": "Khyati hdfc",
+      "date": "2026-07-19T13:48:29.000Z",
+      "score": 5,
+      "title": "SO MUCH BETTER BANKING",
+      "text": "BEST BANKING EXPERIENCE",
       "version": "10.1.6",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2682,6 +4242,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14320985399",
+      "platform": "ios",
+      "userName": "Ashu’s food",
+      "date": "2026-07-19T04:55:53.000Z",
+      "score": 5,
+      "title": "HDFC EASY BANKING",
+      "text": "After using HDFC app it become more easy and convenient for me to pay my bills",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14319883031",
       "platform": "ios",
       "userName": "ajayand07",
@@ -2689,6 +4261,18 @@
       "score": 1,
       "title": "Poor",
       "text": "The HDFC mobile application has proven to be unreliable and difficult to navigate. Despite its intended purpose of providing convenient access, the interface has significantly deviated from the previous version, making it challenging to comprehend. Consequently, I have terminated my HDFC One credit card and am considering closing my savings account. The two HDFC mobile applications I currently use are both hazardous and frustrating, leaving me perplexed as to how to proceed. I kindly request that the developers address these issues or provide us with the previous version of the application.",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14318379407",
+      "platform": "ios",
+      "userName": "triveshlodhi",
+      "date": "2026-07-18T13:44:18.000Z",
+      "score": 5,
+      "title": "Bad interface",
+      "text": "I don’t like the interface of the app . Using this app is bit frustrating and difficult .",
       "version": "10.1.6",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2706,6 +4290,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14317864084",
+      "platform": "ios",
+      "userName": "Aaru2812",
+      "date": "2026-07-18T10:56:31.000Z",
+      "score": 5,
+      "title": "Great bank, superb service",
+      "text": "Always hospitable, both over the phone and in person branches! #1 in customer support that I’ve seen so far",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14317518824",
+      "platform": "ios",
+      "userName": "Chhunnar",
+      "date": "2026-07-18T08:40:51.000Z",
+      "score": 5,
+      "title": "Smooth operation",
+      "text": "Easy to use",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14317367755",
       "platform": "ios",
       "userName": "manu0826",
@@ -2713,6 +4321,30 @@
       "score": 1,
       "title": "Transfer money",
       "text": "Transfer money option is too hidden makes you feel bank don’t want you to move money so they’re not making it easy",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14314402711",
+      "platform": "ios",
+      "userName": "Draupadi fashion",
+      "date": "2026-07-17T14:03:43.000Z",
+      "score": 5,
+      "title": "Satisfied",
+      "text": "Faster service \nFaster results",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14313127915",
+      "platform": "ios",
+      "userName": "Ritu khanna",
+      "date": "2026-07-17T06:31:14.000Z",
+      "score": 5,
+      "title": "Good service",
+      "text": "Good experience",
       "version": "10.1.6",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2754,6 +4386,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14308621808",
+      "platform": "ios",
+      "userName": "Mahesh.P",
+      "date": "2026-07-16T03:18:05.000Z",
+      "score": 5,
+      "title": "Great app",
+      "text": "Great app user friendly",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14305728324",
       "platform": "ios",
       "userName": "@Rav@@@@@@@@@",
@@ -2790,6 +4434,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14303924840",
+      "platform": "ios",
+      "userName": "Samurai the OG",
+      "date": "2026-07-14T23:09:11.000Z",
+      "score": 5,
+      "title": "Easy",
+      "text": "Good",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14301837265",
+      "platform": "ios",
+      "userName": "RN SOLANKI",
+      "date": "2026-07-14T12:07:20.000Z",
+      "score": 5,
+      "title": "Excellent",
+      "text": "Awesome",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14301498431",
+      "platform": "ios",
+      "userName": "Lukky chandrakar",
+      "date": "2026-07-14T10:07:21.000Z",
+      "score": 5,
+      "title": "HDFC Bank",
+      "text": "Best bank app",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14300861134",
       "platform": "ios",
       "userName": "Ninta Thanteda thantha",
@@ -2797,6 +4477,18 @@
       "score": 1,
       "title": "Bugs everywhere",
       "text": "Recently the app is not even sending the OTP and statement are not available with error message..Ruined previous version",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14297694471",
+      "platform": "ios",
+      "userName": "TZaveri",
+      "date": "2026-07-13T11:24:32.000Z",
+      "score": 3,
+      "title": "Bill pay not reliable",
+      "text": "The old app was better. We cannot schedule a date of bill pay, neither pay a scheduled bill immediately, and lots of times scheduled bills are not paid\nVery unreliable app\nAlso lots of features not active",
       "version": "10.1.6",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2814,6 +4506,66 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14296258374",
+      "platform": "ios",
+      "userName": "@nant",
+      "date": "2026-07-13T01:41:19.000Z",
+      "score": 5,
+      "title": "HDFC bank app",
+      "text": "Its very simple app with all transactions related facilities and work very smooth",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14293338986",
+      "platform": "ios",
+      "userName": "Yougesh❤️",
+      "date": "2026-07-12T08:43:08.000Z",
+      "score": 5,
+      "title": "It’s good",
+      "text": "Acha",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14292603033",
+      "platform": "ios",
+      "userName": "SManasva",
+      "date": "2026-07-12T03:31:25.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Easy to use and very convinient",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14291420969",
+      "platform": "ios",
+      "userName": "Baljeet Mannat",
+      "date": "2026-07-11T20:04:55.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "User friendly",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14290593078",
+      "platform": "ios",
+      "userName": "Mudsii",
+      "date": "2026-07-11T15:37:01.000Z",
+      "score": 4,
+      "title": "Offers",
+      "text": "please provide more offers and benefits",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14289904408",
       "platform": "ios",
       "userName": "Suyash2599",
@@ -2821,6 +4573,30 @@
       "score": 1,
       "title": "Worst app",
       "text": "The app has so many basic bugs and glitches, feels like no one ever did any testing or they made the app using claude. \nThey ask for pincode in card section , but do not let me write one , asks to select a branch from the list.. but the options are not selectable … \nFrustrating experience..\nLet me know and i can do some basic testing so you can improve your app.",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14289891645",
+      "platform": "ios",
+      "userName": "Nimmikka",
+      "date": "2026-07-11T12:09:53.000Z",
+      "score": 5,
+      "title": "Banking",
+      "text": "Good experience. Easy and Smooth",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14289529333",
+      "platform": "ios",
+      "userName": "sgprajapati",
+      "date": "2026-07-11T09:57:51.000Z",
+      "score": 3,
+      "title": "UPI pin issue",
+      "text": "I was forgot my upi pin code and tried to update new one using the AADHAR as well as HDFC card but both options does not working. Got error upi pin failed, sorry server side something wrong. I have tried so many times even since 5 days but still same error.\n\nPlease debug the issue and fixed as well as before rollout the updates check everything works properly.",
       "version": "10.1.6",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2874,6 +4650,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14285781047",
+      "platform": "ios",
+      "userName": "Mahadevu s",
+      "date": "2026-07-10T11:46:50.000Z",
+      "score": 5,
+      "title": "Nice",
+      "text": "Nice",
+      "version": "10.1.6",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14285276560",
+      "platform": "ios",
+      "userName": "J-a-s-s",
+      "date": "2026-07-10T08:38:27.000Z",
+      "score": 5,
+      "title": "Rating",
+      "text": "Great",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14285125471",
+      "platform": "ios",
+      "userName": "Manmadha muni",
+      "date": "2026-07-10T07:34:27.000Z",
+      "score": 5,
+      "title": "Good one",
+      "text": "It’s better app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14284893772",
       "platform": "ios",
       "userName": "Abhay shersiya",
@@ -2881,6 +4693,18 @@
       "score": 1,
       "title": "Sarvice",
       "text": "Very poor sarvice i think i currant account i willl change from athor bank i am verry irited",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14284815366",
+      "platform": "ios",
+      "userName": "Sarath hardik",
+      "date": "2026-07-10T05:20:36.000Z",
+      "score": 5,
+      "title": "Good App",
+      "text": "Easy handling",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2910,6 +4734,54 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14281127106",
+      "platform": "ios",
+      "userName": "Skart2000",
+      "date": "2026-07-09T08:04:50.000Z",
+      "score": 3,
+      "title": "Stability and usability issuess",
+      "text": "The app is logging out suddenly while actively using it. Please fix it. The touch is not working properly. It’s less sensitive. Please improve the usability aspects.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14280905226",
+      "platform": "ios",
+      "userName": "hiteshjj",
+      "date": "2026-07-09T06:27:31.000Z",
+      "score": 5,
+      "title": "Service",
+      "text": "Service is faster and safe also i recommend",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14280659168",
+      "platform": "ios",
+      "userName": "Kuldeep singh mg",
+      "date": "2026-07-09T04:42:12.000Z",
+      "score": 5,
+      "title": "Good job",
+      "text": "Exellent App working",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14280446901",
+      "platform": "ios",
+      "userName": "Wajia ali",
+      "date": "2026-07-09T03:16:40.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Very good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14278634401",
       "platform": "ios",
       "userName": "-_-_____-AJ",
@@ -2929,6 +4801,42 @@
       "score": 1,
       "title": "Worst app ever",
       "text": "Since bcos we dont opt for bank loan it continuously shows “low network area”. Worst ever app which I didn’t want in the place & forced to use bcos of workplace. I don’t even want to give them 1 star. They truly DESERVE 0. Dont download it unless you opt for their loan scheme which can be a bigger scam!!",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14277185657",
+      "platform": "ios",
+      "userName": "Sandymoz",
+      "date": "2026-07-08T08:29:34.000Z",
+      "score": 4,
+      "title": "Needs better user interface and data analytics for users",
+      "text": "Same",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14276876047",
+      "platform": "ios",
+      "userName": "Salman7826",
+      "date": "2026-07-08T06:13:36.000Z",
+      "score": 5,
+      "title": "Feedback",
+      "text": "Easy to use",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14276627427",
+      "platform": "ios",
+      "userName": "CRAG fitness",
+      "date": "2026-07-08T04:24:49.000Z",
+      "score": 5,
+      "title": "CRAG",
+      "text": "Happy with the services. It is fast and safe.",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2958,6 +4866,66 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14276442830",
+      "platform": "ios",
+      "userName": "nkamal4",
+      "date": "2026-07-08T03:09:08.000Z",
+      "score": 5,
+      "title": "Review",
+      "text": "Good user interface",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273876988",
+      "platform": "ios",
+      "userName": "SANJAY PITHWA",
+      "date": "2026-07-07T12:47:19.000Z",
+      "score": 5,
+      "title": "HDFC Bank App",
+      "text": "Good experience with HDFC Bank App",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273437231",
+      "platform": "ios",
+      "userName": "kbjadeja1",
+      "date": "2026-07-07T10:17:38.000Z",
+      "score": 4,
+      "title": "Good",
+      "text": "Let me use more",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273417134",
+      "platform": "ios",
+      "userName": "Henu786@",
+      "date": "2026-07-07T10:09:51.000Z",
+      "score": 5,
+      "title": "Lik hi tha",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273374972",
+      "platform": "ios",
+      "userName": "H wani",
+      "date": "2026-07-07T09:53:21.000Z",
+      "score": 5,
+      "title": "Excellent",
+      "text": "This is excellent service",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14273158654",
       "platform": "ios",
       "userName": "Chitra talda",
@@ -2965,6 +4933,162 @@
       "score": 1,
       "title": "Stupid app",
       "text": "I just upgraded the app from App Store, when I click on open, a page appears which says “Your app needs an upgrade”and points me back to the App Store. I don’t think I can do anything now with this app until a new version is launched.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273114813",
+      "platform": "ios",
+      "userName": "Rupaam Saha",
+      "date": "2026-07-07T08:05:19.000Z",
+      "score": 5,
+      "title": "Best",
+      "text": "Very user friendly",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14273036891",
+      "platform": "ios",
+      "userName": "Ardhendu Sarkar",
+      "date": "2026-07-07T07:31:23.000Z",
+      "score": 5,
+      "title": "Appreciated",
+      "text": "Very good mobile app India best app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14272954795",
+      "platform": "ios",
+      "userName": "Vishvang",
+      "date": "2026-07-07T06:55:30.000Z",
+      "score": 5,
+      "title": "Very nice",
+      "text": "Very nice",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14272819188",
+      "platform": "ios",
+      "userName": "beingajit",
+      "date": "2026-07-07T05:55:29.000Z",
+      "score": 5,
+      "title": "HDFC",
+      "text": "Nice application",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14272688788",
+      "platform": "ios",
+      "userName": "Cmde Ajay Kumar Pandey VSM",
+      "date": "2026-07-07T04:57:46.000Z",
+      "score": 5,
+      "title": "New hdfc mobile app",
+      "text": "This new application of mobile banking is user friendly and very good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14269819854",
+      "platform": "ios",
+      "userName": "Nik borkar",
+      "date": "2026-07-06T12:38:54.000Z",
+      "score": 4,
+      "title": "App Not working in I phone 7",
+      "text": "Pls resolve the issues asap",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14269787107",
+      "platform": "ios",
+      "userName": "kunj pandit",
+      "date": "2026-07-06T12:28:33.000Z",
+      "score": 5,
+      "title": "Excellent service",
+      "text": "Excellent service",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14269769476",
+      "platform": "ios",
+      "userName": "Viji Arjun",
+      "date": "2026-07-06T12:22:53.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14269290908",
+      "platform": "ios",
+      "userName": "Itisha01",
+      "date": "2026-07-06T09:27:13.000Z",
+      "score": 5,
+      "title": "hdfc app",
+      "text": "The app is always working never a glitch, interface is very user friendly and easy to follow through various areas of tge app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14268852007",
+      "platform": "ios",
+      "userName": "Danhaokip",
+      "date": "2026-07-06T06:17:52.000Z",
+      "score": 5,
+      "title": "Update not happening",
+      "text": "Can’t open the app",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14268568862",
+      "platform": "ios",
+      "userName": "Ya allah rahem kar karam kar",
+      "date": "2026-07-06T04:12:39.000Z",
+      "score": 5,
+      "title": "Boss",
+      "text": "Very good working",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14266819948",
+      "platform": "ios",
+      "userName": "P Esteves",
+      "date": "2026-07-05T17:29:08.000Z",
+      "score": 5,
+      "title": "Good app",
+      "text": "Easy to instal and use.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14266435881",
+      "platform": "ios",
+      "userName": "SreyasVidhu",
+      "date": "2026-07-05T15:35:37.000Z",
+      "score": 4,
+      "title": "Unable to config UPI",
+      "text": "I was UPI user in the older hdfc app \nUnable configure UpI in the new app \nRest all functions works perfectly.",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -2982,6 +5106,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14265868488",
+      "platform": "ios",
+      "userName": "Radhaswami",
+      "date": "2026-07-05T12:50:09.000Z",
+      "score": 5,
+      "title": "Feedback",
+      "text": "Excellent",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14265383302",
       "platform": "ios",
       "userName": "Praphul Rai",
@@ -2994,6 +5130,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14265070762",
+      "platform": "ios",
+      "userName": "Pandy Kp",
+      "date": "2026-07-05T07:52:04.000Z",
+      "score": 4,
+      "title": "Ok",
+      "text": "Ok",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14265014677",
+      "platform": "ios",
+      "userName": "Sravanthi19",
+      "date": "2026-07-05T07:29:06.000Z",
+      "score": 4,
+      "title": "Bank statements not matching with downloaded statements",
+      "text": "There is a bug in the app. Which is confusing for customers. While I am reviewing statements in app and downloaded statements I see there is a difference, which is  misleading in total amount can you please resolve the issues. Make sure the downloaded statement and total balance amount at each statement matches with statements shown in app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14264888557",
+      "platform": "ios",
+      "userName": "pande Hriday",
+      "date": "2026-07-05T06:36:27.000Z",
+      "score": 5,
+      "title": "Money transfer",
+      "text": "Hassle free transfer.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14264663728",
       "platform": "ios",
       "userName": "amansharmav",
@@ -3001,6 +5173,78 @@
       "score": 1,
       "title": "Unable to do sim binding while doing registration",
       "text": "When I try to do sim binding then message window pop up and closes instantly without completing. \nHence Binding Fails each time.\n\nDevice - iPhone pro max 17\nOS - 26.5.1",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14264397522",
+      "platform": "ios",
+      "userName": "Hollowvijay",
+      "date": "2026-07-05T03:08:00.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14262062905",
+      "platform": "ios",
+      "userName": "Peetambar Mishra",
+      "date": "2026-07-04T13:24:18.000Z",
+      "score": 4,
+      "title": "Good",
+      "text": "Good service",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14261993384",
+      "platform": "ios",
+      "userName": "Bhatt akii",
+      "date": "2026-07-04T13:03:32.000Z",
+      "score": 5,
+      "title": "Good good service",
+      "text": "App will be very helpful not need a bank applications very useful easy to work",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14261678026",
+      "platform": "ios",
+      "userName": "Narender shrama",
+      "date": "2026-07-04T11:20:50.000Z",
+      "score": 5,
+      "title": "Excellent app",
+      "text": "Super Abhi upper ki app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14261176149",
+      "platform": "ios",
+      "userName": "mhd farz",
+      "date": "2026-07-04T08:07:52.000Z",
+      "score": 5,
+      "title": "HDFC",
+      "text": "highly recommended good and very fast service",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14261073078",
+      "platform": "ios",
+      "userName": "Nitish24",
+      "date": "2026-07-04T07:26:46.000Z",
+      "score": 5,
+      "title": "Aap experience",
+      "text": "Very good",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3030,6 +5274,90 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14258490762",
+      "platform": "ios",
+      "userName": "iPhone user/:;",
+      "date": "2026-07-03T15:53:14.000Z",
+      "score": 3,
+      "title": "Self transfer",
+      "text": "Self transfer is not working for IOS",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14258330534",
+      "platform": "ios",
+      "userName": "R i h",
+      "date": "2026-07-03T15:09:50.000Z",
+      "score": 5,
+      "title": "Well",
+      "text": "Nice",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14257240555",
+      "platform": "ios",
+      "userName": "Prabh ayurvedic store",
+      "date": "2026-07-03T09:34:12.000Z",
+      "score": 5,
+      "title": "Good bank app",
+      "text": "5",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14257136008",
+      "platform": "ios",
+      "userName": "Khiyansh  sharma",
+      "date": "2026-07-03T08:53:13.000Z",
+      "score": 5,
+      "title": "Nice",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14256590724",
+      "platform": "ios",
+      "userName": "Swayamprakash Patil",
+      "date": "2026-07-03T05:10:28.000Z",
+      "score": 5,
+      "title": "Credit Card Bill Payment",
+      "text": "I like this App, as it is very easy to navigate and performance of the transaction is very good without any latency",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14256535481",
+      "platform": "ios",
+      "userName": "iphoneapp53",
+      "date": "2026-07-03T04:48:30.000Z",
+      "score": 5,
+      "title": "New app is smooth",
+      "text": "Extremely quick to do transactions in seconds.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14256461794",
+      "platform": "ios",
+      "userName": "S@rvant",
+      "date": "2026-07-03T04:19:31.000Z",
+      "score": 5,
+      "title": "App service",
+      "text": "App service is excellent",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14254594052",
       "platform": "ios",
       "userName": "Goldy12121",
@@ -3037,6 +5365,18 @@
       "score": 1,
       "title": "Poor service",
       "text": "False commitments miss-selling",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14254557598",
+      "platform": "ios",
+      "userName": "Cjdirbj",
+      "date": "2026-07-02T17:10:32.000Z",
+      "score": 5,
+      "title": "Best",
+      "text": "best bank service of tha India",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3054,6 +5394,114 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14254077112",
+      "platform": "ios",
+      "userName": "Sourabh dadhich",
+      "date": "2026-07-02T14:58:19.000Z",
+      "score": 5,
+      "title": "Review",
+      "text": "Better working this Application",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14253922996",
+      "platform": "ios",
+      "userName": "kaluram pinjan",
+      "date": "2026-07-02T14:17:49.000Z",
+      "score": 5,
+      "title": "Good app",
+      "text": "Nice Sarvis",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14253434398",
+      "platform": "ios",
+      "userName": "dinesh589",
+      "date": "2026-07-02T12:01:15.000Z",
+      "score": 4,
+      "title": "It is good",
+      "text": "It is good app for HDFC banking",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14253411042",
+      "platform": "ios",
+      "userName": "Dr. Shanu",
+      "date": "2026-07-02T11:54:00.000Z",
+      "score": 5,
+      "title": "Good service",
+      "text": "Exactly work app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14253273873",
+      "platform": "ios",
+      "userName": "Read staff 17011",
+      "date": "2026-07-02T11:10:50.000Z",
+      "score": 5,
+      "title": "HDFC app",
+      "text": "Best app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14252719595",
+      "platform": "ios",
+      "userName": "Ratan Agrawal",
+      "date": "2026-07-02T07:41:16.000Z",
+      "score": 4,
+      "title": "Interest certificate option on app not there",
+      "text": "As above",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14252669613",
+      "platform": "ios",
+      "userName": "Manish Rajpurohit",
+      "date": "2026-07-02T07:20:59.000Z",
+      "score": 5,
+      "title": "Can we add saving accounts",
+      "text": "Team HDFC Superb performance hassles free Weldon Technical team \nRegards \nManish Rajpurohit",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14252603683",
+      "platform": "ios",
+      "userName": "lalji v parmar",
+      "date": "2026-07-02T06:54:16.000Z",
+      "score": 3,
+      "title": "Some time applications not working",
+      "text": "Server problem showing",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14252512322",
+      "platform": "ios",
+      "userName": "Jayu Maheshwari",
+      "date": "2026-07-02T06:16:57.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Very good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14252090811",
       "platform": "ios",
       "userName": "Nikitha Mahesh",
@@ -3061,6 +5509,18 @@
       "score": 1,
       "title": "App",
       "text": "Worst app ever, loading time is tooo slow, too much of app lags. Fed up by using this app.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14250372614",
+      "platform": "ios",
+      "userName": "Sumit Chaudhary Ji",
+      "date": "2026-07-01T17:29:21.000Z",
+      "score": 5,
+      "title": "Overall it was nice app",
+      "text": "It was easy to operate overall it was good app",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3078,6 +5538,30 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14250214146",
+      "platform": "ios",
+      "userName": "Sanjay Khandve",
+      "date": "2026-07-01T16:43:39.000Z",
+      "score": 5,
+      "title": "Very niece",
+      "text": "Very niece",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14249551679",
+      "platform": "ios",
+      "userName": "Gani bujji",
+      "date": "2026-07-01T13:45:07.000Z",
+      "score": 5,
+      "title": "Awesome",
+      "text": "Faster Fastest",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14248412835",
       "platform": "ios",
       "userName": "Xxvvvbbh",
@@ -3085,6 +5569,18 @@
       "score": 1,
       "title": "Horrific customer service at bank",
       "text": "Unaware of bank rules and not helpful to customers. Making us wait without any reason and not informing us of the right rules",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14248232766",
+      "platform": "ios",
+      "userName": "upset with service",
+      "date": "2026-07-01T06:08:53.000Z",
+      "score": 5,
+      "title": "Very good",
+      "text": "Very smooth",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3098,6 +5594,78 @@
       "title": "Buggy",
       "text": "The new app is still buggy. All of a sudden it stopped working either through biometrics or through PIN. Tried uninstalling and reinstalling but after 5 to 10 minutes, it is again showing error message",
       "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14247883379",
+      "platform": "ios",
+      "userName": "jjaiswal",
+      "date": "2026-07-01T03:53:44.000Z",
+      "score": 5,
+      "title": "Ok",
+      "text": "Best",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14247658698",
+      "platform": "ios",
+      "userName": "1hdfcc",
+      "date": "2026-07-01T02:33:41.000Z",
+      "score": 3,
+      "title": "App use",
+      "text": "Not user friendly",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14247387866",
+      "platform": "ios",
+      "userName": "Shashi Gahlot",
+      "date": "2026-07-01T01:00:51.000Z",
+      "score": 5,
+      "title": "Service",
+      "text": "Excellent",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14246358792",
+      "platform": "ios",
+      "userName": "Ayan engeeniaring",
+      "date": "2026-06-30T19:04:45.000Z",
+      "score": 5,
+      "title": "good",
+      "text": "good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14245905455",
+      "platform": "ios",
+      "userName": "HS Albal",
+      "date": "2026-06-30T16:51:31.000Z",
+      "score": 5,
+      "title": "It’s an excellent online app",
+      "text": "I wasn’t required to use cheque book for several months. Only for for RTGS/NEFT cheque book is required, if the beneficiary is added and you need to wait for 72 hours to transfer more than Rs 50000/-. Here there is a scope to improve the App",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14245533644",
+      "platform": "ios",
+      "userName": "-12asif",
+      "date": "2026-06-30T15:13:15.000Z",
+      "score": 4,
+      "title": "Update problems",
+      "text": "I have updated but it always shows updates please fix your bugs plz",
+      "version": "8.2.5",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
     },
@@ -3126,6 +5694,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14244077563",
+      "platform": "ios",
+      "userName": "Sagar0004",
+      "date": "2026-06-30T07:38:03.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14244046382",
       "platform": "ios",
       "userName": "Jay Kotadiya",
@@ -3134,6 +5714,30 @@
       "title": "Not good",
       "text": "After updating app and opening it is still asking for update dont know the solution",
       "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14243235519",
+      "platform": "ios",
+      "userName": "SHEELKAPOOR",
+      "date": "2026-06-30T02:01:50.000Z",
+      "score": 5,
+      "title": "Easy",
+      "text": "Very easy to use",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14241657552",
+      "platform": "ios",
+      "userName": "Chika.    Jjjah",
+      "date": "2026-06-29T16:49:07.000Z",
+      "score": 5,
+      "title": "Online payment",
+      "text": "Nice and quickly transaction",
+      "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
     },
@@ -3150,6 +5754,18 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14240027869",
+      "platform": "ios",
+      "userName": "Bagal kk",
+      "date": "2026-06-29T08:41:41.000Z",
+      "score": 5,
+      "title": "Exllent",
+      "text": "Exllent",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14239886675",
       "platform": "ios",
       "userName": "Mihir barot",
@@ -3157,6 +5773,30 @@
       "score": 1,
       "title": "To much bugs and errors",
       "text": "Too much bugs and errors",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14239768865",
+      "platform": "ios",
+      "userName": "Utsav_agg",
+      "date": "2026-06-29T06:51:02.000Z",
+      "score": 5,
+      "title": "Nice experience",
+      "text": "We get used to it",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14239448230",
+      "platform": "ios",
+      "userName": "KGK Raju",
+      "date": "2026-06-29T04:29:54.000Z",
+      "score": 5,
+      "title": "HDFC App",
+      "text": "Safe and secured",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3174,6 +5814,42 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14236341414",
+      "platform": "ios",
+      "userName": "bhosssssss",
+      "date": "2026-06-28T10:32:57.000Z",
+      "score": 5,
+      "title": "HDFC user review",
+      "text": "My experience with your bank, its services and bank apps have been up to the mark.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14235977168",
+      "platform": "ios",
+      "userName": "Sunil harchand",
+      "date": "2026-06-28T08:11:19.000Z",
+      "score": 5,
+      "title": "Good service",
+      "text": "Good",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14235840594",
+      "platform": "ios",
+      "userName": "YoursTrulySam",
+      "date": "2026-06-28T07:17:16.000Z",
+      "score": 3,
+      "title": "Doesn’t show credit cards",
+      "text": "Decent app with a few major bugs",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14235736506",
       "platform": "ios",
       "userName": "Revathy18",
@@ -3181,6 +5857,30 @@
       "score": 1,
       "title": "App not working",
       "text": "Since the last couple of weeks i am trying to update this app it is still not working",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14235584733",
+      "platform": "ios",
+      "userName": "shantirao",
+      "date": "2026-06-28T05:33:19.000Z",
+      "score": 4,
+      "title": "updates, look cleaner",
+      "text": "Focus seems to be more on appearance, then functionality, but still, it’s a good app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14232717482",
+      "platform": "ios",
+      "userName": "Adarsha Krupa",
+      "date": "2026-06-27T13:04:57.000Z",
+      "score": 5,
+      "title": "Very good banking",
+      "text": "Out of out",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -3210,6 +5910,90 @@
       "source": "ios-in-recent"
     },
     {
+      "id": "14231296120",
+      "platform": "ios",
+      "userName": "VamshiC",
+      "date": "2026-06-27T04:14:52.000Z",
+      "score": 4,
+      "title": "Provide cashback when paid using HDFC app",
+      "text": "Non banking apps are providing cash back or shopping vouchers or something when paid through their apps",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14228767176",
+      "platform": "ios",
+      "userName": "Po@67",
+      "date": "2026-06-26T14:00:50.000Z",
+      "score": 5,
+      "title": "Bank",
+      "text": "Very good experience",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14228611884",
+      "platform": "ios",
+      "userName": "ljpursufxu t FB j Gil",
+      "date": "2026-06-26T13:17:57.000Z",
+      "score": 5,
+      "title": "Great UX",
+      "text": "Simple app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14228337492",
+      "platform": "ios",
+      "userName": "mahalaksmxnxhhd",
+      "date": "2026-06-26T11:57:42.000Z",
+      "score": 5,
+      "title": "Love the improved version of the app!",
+      "text": "The old app was too outdated and i felt why hdfc is not good digitally but it is satisfying! Most things can be done by self using the app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14228103119",
+      "platform": "ios",
+      "userName": "@syed smart",
+      "date": "2026-06-26T10:40:26.000Z",
+      "score": 5,
+      "title": "SSA",
+      "text": "I love it",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14227917022",
+      "platform": "ios",
+      "userName": "RaiDhindsa",
+      "date": "2026-06-26T09:32:19.000Z",
+      "score": 5,
+      "title": "Bank",
+      "text": "aursm\n\nHjjjjj",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14227626931",
+      "platform": "ios",
+      "userName": "Jostin Babu",
+      "date": "2026-06-26T07:31:26.000Z",
+      "score": 5,
+      "title": "Great",
+      "text": "Very good than older version",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
       "id": "14227610147",
       "platform": "ios",
       "userName": "Aman0440",
@@ -3222,28 +6006,28 @@
       "source": "ios-in-recent"
     },
     {
-      "id": "14227531907",
+      "id": "14223869655",
       "platform": "ios",
-      "userName": "Arya N M",
-      "date": "2026-06-26T06:49:25.000Z",
-      "score": 1,
-      "title": "Very disappointing banking experience",
-      "text": "Very disappointing app. Most of the time,when I need to make an important payment, the transaction doesn’t go through. A banking app should work reliably during urgent situations, but this app often fails and causes frustration. Needs major improvements in performance and payment reliability",
+      "userName": "Jacky Kapadia",
+      "date": "2026-06-25T09:13:48.000Z",
+      "score": 5,
+      "title": "Best Banking App – Smooth & Secure",
+      "text": "Extremely user-friendly HDFC Bank app. Quick login with biometrics, seamless fund transfers, instant card management, and excellent UPI experience. The interface is clean, fast, and rarely lags. Best part – reliable security and useful features like bill payments & investment tracking. Highly recommended for all HDFC customers! ⭐⭐⭐⭐⭐",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
+      "source": "ios-in-helpful"
     },
     {
-      "id": "14225532314",
+      "id": "14212594767",
       "platform": "ios",
-      "userName": "Bhagwat k",
-      "date": "2026-06-25T17:59:21.000Z",
-      "score": 1,
-      "title": "Very bad experience",
-      "text": "HDFC BIG BANK ONLY FOR NAME NO OPTION FOR UPI MANDATE AND IN APP ONLY SHOWING FOR NAME ONLY … it’s not support …google pay and phone pay have better option … HDFC BANK USELESSNESS OPTION FOR UPI MANDAte",
+      "userName": "Keslskjsshsh",
+      "date": "2026-06-22T12:03:13.000Z",
+      "score": 5,
+      "title": "Use of app",
+      "text": "Its easy to access the App. And ordinary features. Easy to use the features. Easy to search and manage payee names for payments. Good from other banking Apps.",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
+      "source": "ios-in-helpful"
     },
     {
       "id": "14204135319",
@@ -3254,6 +6038,30 @@
       "title": "Unfair policy, Forced ios17 Update & No Service",
       "text": "I have been an HDFC Bank customer for years, but I am extremely disappointed by the decision to block access to the banking app unless users upgrade to iOS 17.\n\nI use an iPhone X, which Apple itself does not support beyond iOS 16. This means HDFC is effectively forcing customers to purchase a new phone just to access their bank account. That is neither reasonable nor customer-friendly.\n\nI fully understand the importance of security and keeping software updated. However, many banks around the world continue to support older operating systems while implementing appropriate risk controls, warnings, restricted features, or alternative authentication methods. Completely locking out customers who own perfectly functional devices is an excessive approach.\n\nThe relationship here is between the customer and the bank…not between the customer and Apple. Customers should not be forced into expensive hardware upgrades simply to perform basic banking activities.\n\nI urge HDFC Bank to reconsider this policy and provide a supported version for older devices or at least a limited-access mode for customers who understand and accept the associated risks. Banking services should remain accessible, inclusive, and customer-centric.\n\nPlease review this decision and provide a practical solution for customers using older iPhones or be ready for customers to start closing their banking relation with you.",
       "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14184247483",
+      "platform": "ios",
+      "userName": "FU.....Ch",
+      "date": "2026-06-15T03:58:39.000Z",
+      "score": 4,
+      "title": "A FRAUD MOVE",
+      "text": "I do understand why the phones needs update. Some us cannot upgrade our system phones, you ask for ios 17.2 so that app work but I can’t upgrade my system….. so is this the move so that customers must buy new phones? Please lookout for you customers not the manufacturing company…… well now they made it if Apple does not give us ( people having iPhone 8 Plus) this update, we’ll have to buy new phone.",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14184123253",
+      "platform": "ios",
+      "userName": "Sree87212",
+      "date": "2026-06-15T03:04:28.000Z",
+      "score": 5,
+      "title": "Wonderful New Update – Easy and Pleasant to Use",
+      "text": "The latest update to the HDFC Bank app is outstanding. The revamped user interface is highly intuitive, responsive, and user-centric. Navigation has been significantly optimized, making transactions and account management seamless and efficient.\n\nThe improved dashboard architecture, enhanced performance optimization, and streamlined workflow provide an excellent digital banking experience. Features load faster, the user journey is more logical, and the overall application stability has noticeably improved.\n\nA well-executed upgrade with a modern UI/UX design that sets a new benchmark for mobile banking applications. Kudos to the HDFC Bank technology and product teams for delivering such a robust and customer-friendly platform.",
+      "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
     },
@@ -3270,6 +6078,42 @@
       "source": "ios-in-helpful"
     },
     {
+      "id": "14169408295",
+      "platform": "ios",
+      "userName": "kalpeshbhai",
+      "date": "2026-06-11T10:41:53.000Z",
+      "score": 5,
+      "title": "Good",
+      "text": "This time hdfc bank app is very good but one problem of only 3 accounts allowed to add which again hedeq for me as I have current and savings account but only 3 customers id only can do work on app",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14168755839",
+      "platform": "ios",
+      "userName": "Saran_007",
+      "date": "2026-06-11T05:46:25.000Z",
+      "score": 5,
+      "title": "Excellent app",
+      "text": "Very good app especially the interface and usage friendly. I wish other banks in India made their app similiarly. Excellent work hdfc tech team for giving us such a good app for our banking usage",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14161311001",
+      "platform": "ios",
+      "userName": "AdeeReds",
+      "date": "2026-06-09T07:46:53.000Z",
+      "score": 4,
+      "title": "Update",
+      "text": "I’m facing issue opening the app as it says I need to update the application in order to use the app. However, when I am trying to click on update option I don’t see the app has any new update",
+      "version": "8.2.5",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
       "id": "14160712451",
       "platform": "ios",
       "userName": "kritifty",
@@ -3277,6 +6121,18 @@
       "score": 1,
       "title": "Very backdated bank won’t recommend",
       "text": "HDFC is such an old school bank. I have bought a NIXI KYC verified domain hooked up to my iCloud+ mail  which is accepted everywhere from SBI, RBI Retail direct, ITR, MF Central, ICICI but HDFC throws error asking to give valid email aka free Gmail or Outlook that anyone can create under 5 minutes. Such a stupid outdated bank. Customer service respond was use a Gmail address. They only know how to push customers into commission heavy products and loans and credit cards nothing else.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14158394298",
+      "platform": "ios",
+      "userName": "ItsShawnFernades",
+      "date": "2026-06-08T13:40:18.000Z",
+      "score": 5,
+      "title": "Improved UI",
+      "text": "The new app has a better ui than the previous. Continue the good work by simplifying the ui further",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
@@ -3306,6 +6162,18 @@
       "source": "ios-in-helpful"
     },
     {
+      "id": "14148788977",
+      "platform": "ios",
+      "userName": "vijaythanga",
+      "date": "2026-06-06T00:50:33.000Z",
+      "score": 5,
+      "title": "Mobile banking",
+      "text": "EC access to pay in thas access to pay the bill and credit card bills",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
       "id": "14147839720",
       "platform": "ios",
       "userName": "Hari 96",
@@ -3325,6 +6193,18 @@
       "score": 1,
       "title": "Worst app",
       "text": "Could you review the today’s log. Always throwing it’s not you, it’s server error. Shows timeout error but redirects to next page. Unable to set mpin even though I use a proper pin, shows error. How many times we need to resume the initial process? Every page keeps on loading in 5G network and taking more than 10 seconds to respond. Poor baking app.",
+      "version": "10.0.2",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-helpful"
+    },
+    {
+      "id": "14145664005",
+      "platform": "ios",
+      "userName": "amtvm 74",
+      "date": "2026-06-05T06:18:34.000Z",
+      "score": 5,
+      "title": "Great experience",
+      "text": "I’ve been using the HDFC banking app and it’s only been getting better. The content team deserves appreciation. Also the presentation of info/data is improving. We could continue this journey and display more individual trends via info-graphics. Kudos",
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
@@ -3352,18 +6232,6 @@
       "version": "9.0.4",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
-    },
-    {
-      "id": "14100539797",
-      "platform": "ios",
-      "userName": "Farrelldias",
-      "date": "2026-05-24T13:12:09.000Z",
-      "score": 2,
-      "title": "App not working on Wi-Fi",
-      "text": "I am currently working outside India and my sim is active but no network. I am trying to open this app using other Wi-Fi or sim networks, but this app doesn’t open… I am unable to check my balance atleast….previous app used to open on Wi-Fi …atleast ,if we cannot transact the money..there has be minimal option of checking balance and statements on Wi-Fi network.",
-      "version": "9.0.4",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
     }
   ],
   "version": "11.1.0",
@@ -3371,16 +6239,22 @@
   "updated": "2026-09-10T07:25:32Z",
   "country": "in",
   "days": 200,
-  "cutoffISO": "2026-05-20T13:27:02.796Z",
-  "fetchedAt": "2026-12-06T13:27:11.632Z",
+  "cutoffISO": "2026-05-30T05:49:52.685Z",
+  "fetchedAt": "2026-12-16T05:50:02.453Z",
   "ratingsIncluded": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
   ],
-  "count": 280,
+  "count": 519,
   "byScore": {
     "1": 255,
-    "2": 25
+    "2": 24,
+    "3": 34,
+    "4": 31,
+    "5": 175
   },
-  "apiNote": "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, filtered to 1★/2★ within 200 days. Not a full private App Store Connect export."
+  "apiNote": "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, all star ratings 1★–5★ within 200 days. Not a full private App Store Connect export."
 }
