@@ -3,7 +3,7 @@
   "appId": 6504402552,
   "title": "HDFC Bank App: Banking & Cards",
   "bundleId": "com.hdfcbank.ios.now",
-  "score": 4.75938,
+  "score": 4.75936,
   "reviews": [
     {
       "id": "14898019774",
@@ -6239,8 +6239,8 @@
   "updated": "2026-09-10T07:25:32Z",
   "country": "in",
   "days": 200,
-  "cutoffISO": "2026-05-30T05:49:52.685Z",
-  "fetchedAt": "2026-12-16T05:50:02.453Z",
+  "cutoffISO": "2026-05-31T11:45:17.757Z",
+  "fetchedAt": "2026-12-17T11:45:26.992Z",
   "ratingsIncluded": [
     1,
     2,
