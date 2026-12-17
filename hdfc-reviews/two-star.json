@@ -2,17 +2,39 @@
   "appId": "com.hdfcbank.android.now",
   "appName": "HDFC Bank App: Banking & Cards",
   "developer": "HDFC BANK",
-  "appScore": 4.536219,
-  "appRatings": 1409488,
+  "appScore": 4.5353475,
+  "appRatings": 1409574,
   "appVersion": "11.1.0",
   "days": 200,
-  "cutoffISO": "2026-05-30T05:49:52.546Z",
-  "fetchedAt": "2026-12-16T05:50:47.199Z",
+  "cutoffISO": "2026-05-31T11:45:17.640Z",
+  "fetchedAt": "2026-12-17T11:46:04.514Z",
   "ratingsIncluded": [
     2
   ],
-  "count": 895,
+  "count": 893,
   "reviews": [
+    {
+      "id": "4880a6ed-a351-4e8b-931f-4dc23ca82705",
+      "userName": "Vishal Shah",
+      "date": "2026-12-16T01:37:43.182Z",
+      "score": 2,
+      "text": "Taking too much time to open the application kindly resolve issues if you can",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi Vishal, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB16122649849 in the subject line for us to track it.",
+      "source": "en-in"
+    },
+    {
+      "id": "1abe96b9-bd44-47d3-a417-7561bd6bd63c",
+      "userName": "SEEPANA KRISHNA",
+      "date": "2026-12-15T10:31:44.686Z",
+      "score": 2,
+      "text": "not working app",
+      "thumbsUp": 0,
+      "version": "11.1.0",
+      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB15122692023 in the subject line for us to track it.",
+      "source": "en-in"
+    },
     {
       "id": "3bbd0c79-cfc7-4e4e-bcd4-891953fc7e2a",
       "userName": "VIKAS THAKUR",
@@ -9812,50 +9834,6 @@
       "thumbsUp": 0,
       "version": null,
       "replyText": "Hi Anand, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB31052626849 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "c38ffb25-f471-488a-b164-914e22f28e18",
-      "userName": "Hasim Khan",
-      "date": "2026-05-31T10:34:17.420Z",
-      "score": 2,
-      "text": "not good work",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Hasim, we understand the inconvenience. Please share the issue you are facing at support@hdfc.bank.in along with your registered contact details and reference ID NMB31052660821 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "4ce47109-6601-4c9b-b524-91f66244cb8c",
-      "userName": "Shilpi Mukherji",
-      "date": "2026-05-30T16:21:33.748Z",
-      "score": 2,
-      "text": "deteriorated",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi Shilpi, we understand the inconvenience. Please share the issue you are facing at support@hdfc.bank.in along with your registered contact details and reference ID NMB30052686043 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "97fff269-eba6-4573-9885-0866bed5288e",
-      "userName": "Hitu Prajapati",
-      "date": "2026-05-30T13:20:40.973Z",
-      "score": 2,
-      "text": "very slow",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB30052622924 in the subject line for us to track it.",
-      "source": "en-in"
-    },
-    {
-      "id": "332e7a0e-5a9d-4495-8dac-97924d4d7080",
-      "userName": "Sanikommu Raghunanda Reddy",
-      "date": "2026-05-30T08:16:29.819Z",
-      "score": 2,
-      "text": "slowly working",
-      "thumbsUp": 0,
-      "version": "9.0.4",
-      "replyText": "Hi, we regret the inconvenience caused. Please specify the issue that you are facing by emailing us at support@hdfc.bank.in along with your registered contact details. Mention the reference ID NMB30052607671 in the subject line for us to track it.",
       "source": "en-in"
     }
   ]
