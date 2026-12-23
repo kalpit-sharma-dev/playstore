@@ -3,8 +3,80 @@
   "appId": 6504402552,
   "title": "HDFC Bank App: Banking & Cards",
   "bundleId": "com.hdfcbank.ios.now",
-  "score": 4.75936,
+  "score": 4.75929,
   "reviews": [
+    {
+      "id": "14940156760",
+      "platform": "ios",
+      "userName": "Dhaadikaaran",
+      "date": "2026-12-21T08:45:32.000Z",
+      "score": 1,
+      "title": "Bad Cx Experience",
+      "text": "It’s a pain to reach their customer support",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14937883595",
+      "platform": "ios",
+      "userName": "Mr.Singh ji",
+      "date": "2026-12-20T18:06:48.000Z",
+      "score": 1,
+      "title": "Customise for IPhone Duo",
+      "text": "Customise for IPhone Duo",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14931951080",
+      "platform": "ios",
+      "userName": "Yashsharmajii",
+      "date": "2026-12-19T09:37:46.000Z",
+      "score": 1,
+      "title": "The app buttons on internal browser while applying for cards are glitchy/do not work",
+      "text": "Although you can apply for cards within the app but the portal buttons particularly the upload button while uploading document does not work.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14930607195",
+      "platform": "ios",
+      "userName": "bharat965",
+      "date": "2026-12-19T00:49:48.000Z",
+      "score": 3,
+      "title": "Statement Download options",
+      "text": "Show current AMB vs Require AMB.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14927163631",
+      "platform": "ios",
+      "userName": "Gudhi Kumar",
+      "date": "2026-12-18T05:14:27.000Z",
+      "score": 5,
+      "title": "Experience",
+      "text": "Great",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14919510277",
+      "platform": "ios",
+      "userName": "Saibadtalukdar",
+      "date": "2026-12-16T09:02:40.000Z",
+      "score": 2,
+      "title": "App is unresponsive",
+      "text": "The app is not letting me sign in using my face scan or my mpin. I need instant assistance and this to be resolved asap",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
     {
       "id": "14898019774",
       "platform": "ios",
@@ -2017,18 +2089,6 @@
       "score": 5,
       "title": "Feedback",
       "text": "The app is super intuitive and easy to use. I live using it.\n\nOne small feedback - in money transfer feature, at the end we have to perform swipe action. Could you please move the swipe button a little bit up, because iphone has a function to toggle between different apps. So while doing the swipe action it inadvertently toggles the app. Thanks.",
-      "version": "11.1.0",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14570654783",
-      "platform": "ios",
-      "userName": "bharat965",
-      "date": "2026-09-20T02:43:04.000Z",
-      "score": 3,
-      "title": "Statement Download options",
-      "text": "Please make it is to download statement FYs wise.\nGive option to select FY for upto 10 years in dropdown menu.\nCurrently have to select dates for each year.",
       "version": "11.1.0",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-recent"
@@ -5946,66 +6006,6 @@
       "source": "ios-in-recent"
     },
     {
-      "id": "14228337492",
-      "platform": "ios",
-      "userName": "mahalaksmxnxhhd",
-      "date": "2026-06-26T11:57:42.000Z",
-      "score": 5,
-      "title": "Love the improved version of the app!",
-      "text": "The old app was too outdated and i felt why hdfc is not good digitally but it is satisfying! Most things can be done by self using the app",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14228103119",
-      "platform": "ios",
-      "userName": "@syed smart",
-      "date": "2026-06-26T10:40:26.000Z",
-      "score": 5,
-      "title": "SSA",
-      "text": "I love it",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14227917022",
-      "platform": "ios",
-      "userName": "RaiDhindsa",
-      "date": "2026-06-26T09:32:19.000Z",
-      "score": 5,
-      "title": "Bank",
-      "text": "aursm\n\nHjjjjj",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14227626931",
-      "platform": "ios",
-      "userName": "Jostin Babu",
-      "date": "2026-06-26T07:31:26.000Z",
-      "score": 5,
-      "title": "Great",
-      "text": "Very good than older version",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14227610147",
-      "platform": "ios",
-      "userName": "Aman0440",
-      "date": "2026-06-26T07:24:01.000Z",
-      "score": 1,
-      "title": "Not able to log in",
-      "text": "After multiple attempts not able to log in to the app.",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
       "id": "14223869655",
       "platform": "ios",
       "userName": "Jacky Kapadia",
@@ -6160,78 +6160,6 @@
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
-    },
-    {
-      "id": "14148788977",
-      "platform": "ios",
-      "userName": "vijaythanga",
-      "date": "2026-06-06T00:50:33.000Z",
-      "score": 5,
-      "title": "Mobile banking",
-      "text": "EC access to pay in thas access to pay the bill and credit card bills",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14147839720",
-      "platform": "ios",
-      "userName": "Hari 96",
-      "date": "2026-06-05T18:51:26.000Z",
-      "score": 1,
-      "title": "Forcing me to update my mobile software in order to login to HDFC mobile app",
-      "text": "I’m using iPhone 11 and I have not updated my phone software. I’m not interested in updating it but why is HDFC bank app forcing me to update my software? It’s asking for HDFC version updates and when I want to App Store , it is showing the update will be available only for iPhone 17. xx .xx Something version. When I went back to the app without updating it, it’s only showing update and Cancel options . When clicked on cancel, it is asking me to click on home button to cancel but I don’t see the home button there.",
-      "version": "8.2.5",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14145768633",
-      "platform": "ios",
-      "userName": "RohiPJ",
-      "date": "2026-06-05T07:08:02.000Z",
-      "score": 1,
-      "title": "Worst app",
-      "text": "Could you review the today’s log. Always throwing it’s not you, it’s server error. Shows timeout error but redirects to next page. Unable to set mpin even though I use a proper pin, shows error. How many times we need to resume the initial process? Every page keeps on loading in 5G network and taking more than 10 seconds to respond. Poor baking app.",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14145664005",
-      "platform": "ios",
-      "userName": "amtvm 74",
-      "date": "2026-06-05T06:18:34.000Z",
-      "score": 5,
-      "title": "Great experience",
-      "text": "I’ve been using the HDFC banking app and it’s only been getting better. The content team deserves appreciation. Also the presentation of info/data is improving. We could continue this journey and display more individual trends via info-graphics. Kudos",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14137802697",
-      "platform": "ios",
-      "userName": "ayushi1313",
-      "date": "2026-06-03T04:44:54.000Z",
-      "score": 1,
-      "title": "Prepaid cards",
-      "text": "Receiving a prepaid cards from hdfc is next to impossible. No reply to emails except automated chatbots. No one at the other end to actually take a few minutes of their time and respond. \nThe mobile app does not provide even help section for prepaid cards. There is a separate net banking login for prepaid cards and it doesn’t help either. What is going on at this complacent of an Indian bank. Such a shame. \n\nFrom - a very frustrated preferred customer for more than 25 years",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14130381254",
-      "platform": "ios",
-      "userName": "C Ashu",
-      "date": "2026-06-01T08:25:08.000Z",
-      "score": 1,
-      "title": "Worst bank experience with HDFC",
-      "text": "Very disappointed with HDFC Bank after 7 years of banking.\n\nRecently, HDFC closed my Zumbo loan without informing me. No call, no SMS, no email. The EMI was deducted normally in April, but just one day before the May EMI due date, they suddenly sent an email asking me to pay the full outstanding amount because the loan was already closed. Due to the lack of notice, the auto-payment bounced, and they put my account on hold.\n\nAfter countless calls and emails, there is still no resolution. They promised to remove the charges if I paid the closure amount, but after payment, they generated a bill for the same charges. Every time I call, they say, \"Please wait 2 days, we have raised a request.\" It's been more than a month, and nothing has been resolved.\n\nCustomer support is terrible. Every call connects to a different person, and I have to explain everything again and again. Nobody takes ownership of the issue.\n\nThey charge unnecessary fees without proper intimation. In my case, even after informing them about an issue with my account, they charged a ₹500 credit card renewal fee and then another ₹450 renewal/return-related charge within 24 hours.\n\nAnother joke is their branch system. HDFC has so many branches, but every nearby branch asks customers to visit their \"main branch\" even for small issues. Then what's the purpose of having so many branches?\n\nI also raised a complaint regarding my debit card. Instead of helping me, an employee called and shouted at me for raising a complaint because it would affect their incentives and performance points. They seem more worried about employee ratings than customer problems.\n\nI have all the call recordings and emails. I never expected such poor service, poor communication, and poor customer handling from HDFC Bank. I would not recommend HDFC accounts, loans, or credit cards to anyone.",
-      "version": "9.0.4",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
     }
   ],
   "version": "11.1.0",
@@ -6239,8 +6167,8 @@
   "updated": "2026-09-10T07:25:32Z",
   "country": "in",
   "days": 200,
-  "cutoffISO": "2026-05-31T11:45:17.757Z",
-  "fetchedAt": "2026-12-17T11:45:26.992Z",
+  "cutoffISO": "2026-06-06T04:31:00.883Z",
+  "fetchedAt": "2026-12-23T04:31:09.847Z",
   "ratingsIncluded": [
     1,
     2,
@@ -6248,13 +6176,13 @@
     4,
     5
   ],
-  "count": 519,
+  "count": 513,
   "byScore": {
-    "1": 255,
-    "2": 24,
+    "1": 253,
+    "2": 25,
     "3": 34,
     "4": 31,
-    "5": 175
+    "5": 170
   },
   "apiNote": "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, all star ratings 1★–5★ within 200 days. Not a full private App Store Connect export."
 }
