@@ -109,7 +109,8 @@ document.getElementById('heroLead').innerHTML =
 
 document.getElementById('metaChips').innerHTML = [
   ['Window', m.windowLabel],
-  ['Fetched', m.fetchedLabel],
+  ['Android data', m.androidFetchedLabel || m.fetchedLabel],
+  ['iOS data', m.iosFetchedLabel || m.fetchedLabel],
   ['Android package', m.appId],
   ['iOS app id', m.iosAppId],
 ].map(([k,v]) => `<span class="chip">${esc(k)}: <strong>${esc(v)}</strong></span>`).join('');
@@ -454,7 +455,7 @@ document.getElementById('iosWordCloud').innerHTML = (DATA.iosWords||[]).slice(0,
 })();
 
 document.getElementById('iosSamples').innerHTML = iosReviews
-  .filter(r => (r.text||'').length > 30)
+  .filter(r => (r.score === 1 || r.score === 2) && (r.text||'').length > 30)
   .sort((a,b) => (b.text||'').length - (a.text||'').length)
   .slice(0, 14)
   .map(s => `

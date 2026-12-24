@@ -20,9 +20,9 @@ type Category struct {
 }
 
 var categories = []Category{
-	{ID: "login_auth", Name: "Login / Authentication failures", Severity: "P0", Summary: "Users cannot reach banking features: login hangs, MPIN/biometric loops, mid-session logout.", Owner: "Mobile + Identity", Patterns: comps(`\blogin\b`, `\bmpin\b`, `\bm-?pin\b`, `\botp\b`, `\bbiometric\b`, `\bfingerprint\b`, `\bface\s?id\b`, `\bpassword\b`, `\bsession\b`, `\bcannot log`, `\bcan'?t log`)},
-	{ID: "crash_stability", Name: "App crash / freeze / won't open", Severity: "P0", Summary: "App freezes on splash, refuses to open, or only recovers after reinstall.", Owner: "Mobile + Release Eng", Patterns: comps(`\bcrash`, `\bforce.?clos`, `\bfreezes?\b`, `\bfreezing\b`, `\bhang`, `\bnot open`, `\bwon'?t open`, `\bstuck\b`, `\bnot working\b`)},
-	{ID: "network_errors", Name: "Network / connectivity / timeout errors", Severity: "P0", Summary: "False slow network, endless loading, opaque try-again errors.", Owner: "Mobile + Backend", Patterns: comps(`\bnetwork\b`, `\binternet\b`, `\bslow\b`, `\bloading\b`, `\btimeout\b`, `\bconnection\b`, `\bserver\b`)},
+	{ID: "login_auth", Name: "Login / Authentication failures", Severity: "P0", Summary: "Users cannot reach banking features: login hangs, MPIN/biometric loops, mid-session logout.", Owner: "Mobile + Identity", Patterns: comps(`\blogin\b`, `\bsign\s?-?in\b`, `\bregistration\b`, `\bmpin\b`, `\bm-?pin\b`, `\botp\b`, `\bbiometric\b`, `\bfingerprint\b`, `\bface\s?id\b`, `\bpassword\b`, `\bsession\b`, `\bcannot log`, `\bcan'?t log`, `लॉगिन`)},
+	{ID: "crash_stability", Name: "App crash / freeze / won't open", Severity: "P0", Summary: "App freezes on splash, refuses to open, or only recovers after reinstall.", Owner: "Mobile + Release Eng", Patterns: comps(`\bcrash`, `\bforce.?clos`, `\bfreezes?\b`, `\bfreezing\b`, `\bhang`, `\bnot open`, `\bwon'?t open`, `\bstuck\b`, `\bnot working\b`, `\bnot responding\b`, `\bblank\b`, `\bunable to (use|access|open)\b`, `\bcan'?t (open|use|access)\b`, `\bnever.{0,24}open\b`, `नहीं खुल`)},
+	{ID: "network_errors", Name: "Network / connectivity / timeout errors", Severity: "P0", Summary: "False slow network, endless loading, opaque try-again errors.", Owner: "Mobile + Backend", Patterns: comps(`\bnetwork\b`, `\binternet\b`, `\bslow(ly)?\b`, `\bloading\b`, `\btimeout\b`, `\bconnection\b`, `\bserver\b`, `\btry again\b`)},
 	{ID: "upi_payments", Name: "UPI / payments / transfers", Severity: "P1", Summary: "UPI pending/failed clarity and transfer issues.", Owner: "Payments", Patterns: comps(`\bupi\b`, `\bpayment\b`, `\btransfer\b`, `\bneft\b`, `\bimps\b`)},
 	{ID: "cards", Name: "Credit / debit card management issues", Severity: "P1", Summary: "Card PIN, rewards, bill-pay friction.", Owner: "Cards", Patterns: comps(`\bcredit card\b`, `\bdebit card\b`, `\bcards?\b`)},
 	{ID: "update_install", Name: "Update / install / device compatibility", Severity: "P1", Summary: "Post-update regressions and install failures.", Owner: "Release Eng", Patterns: comps(`\bupdate\b`, `\binstall\b`, `\breinstall\b`)},
@@ -168,8 +168,10 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		"ratingsIncluded": []int{1, 2, 3, 4, 5},
 		"days":            lookbackDays(from, to, android),
 		"windowLabel":     label,
-		"fetchedLabel":    time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
-		"generatedLabel":  time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
+		"fetchedLabel":         dataFetchedLabel(android, ios),
+		"androidFetchedLabel":  bundleFetchedLabel(android),
+		"iosFetchedLabel":      bundleFetchedLabel(ios),
+		"generatedLabel":       time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
 		"note":            "Public store feeds 1★–5★ + optional imported data. Fix plan sized from 1★/2★. Device model requires Play Console.",
 		"iosApiNote":      pick(ios, func(b *store.ReviewBundle) string { return b.APINote }, ""),
 		"slowPct":         pctMention(lowAll, `(?i)\bslow\b|\bloading\b`),
@@ -864,6 +866,40 @@ func firstF(a, b float64) float64 {
 	}
 	return b
 }
+func bundleFetchedLabel(b *store.ReviewBundle) string {
+	if b == nil || strings.TrimSpace(b.FetchedAt) == "" {
+		return "—"
+	}
+	ts, err := time.Parse(time.RFC3339, b.FetchedAt)
+	if err != nil {
+		ts, err = time.Parse(time.RFC3339Nano, b.FetchedAt)
+	}
+	if err != nil {
+		return b.FetchedAt
+	}
+	return ts.In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST"
+}
+
+func dataFetchedLabel(android, ios *store.ReviewBundle) string {
+	latest := time.Time{}
+	for _, b := range []*store.ReviewBundle{android, ios} {
+		if b == nil || b.FetchedAt == "" {
+			continue
+		}
+		ts, err := time.Parse(time.RFC3339, b.FetchedAt)
+		if err != nil {
+			ts, _ = time.Parse(time.RFC3339Nano, b.FetchedAt)
+		}
+		if ts.After(latest) {
+			latest = ts
+		}
+	}
+	if latest.IsZero() {
+		return time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST"
+	}
+	return latest.In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST"
+}
+
 func lookbackDays(from, to time.Time, android *store.ReviewBundle) int {
 	if !from.IsZero() {
 		return int(to.Sub(from).Hours()/24) + 1
