@@ -181,6 +181,25 @@ Regex keyword categories (first match order in code; a review can match multiple
 
 ---
 
+## 5.4 Pulse metrics & impact ranking
+
+For the selected time window the dashboard computes:
+
+| Metric | Rule |
+|--------|------|
+| Average rating | Mean of 1★–5★ scores (Android, iOS, combined) |
+| NPS-like gap | `% happy (4–5★) − % issues (1–2★)` |
+| P0 share | Login + crash + network primary tags as % of 1★/2★ comments |
+| Unanswered issues | 1★/2★ comments with empty developer reply |
+| Riskiest Android version | Highest 1★/2★ rate among versions with ≥25 reviews |
+
+**Impact score** for each issue theme:
+
+`impact = primaryCount × severityWeight × (1 + 0.5 × 1★ share)`  
+where P0=3, P1=2, P2=1.
+
+Fix playbook is **sorted by impact**, not a hardcoded theme order. Issue details include **Android + iOS** counts.
+
 ## 6. Time windows & aggregation
 
 Dashboard `range` query (UI chips):

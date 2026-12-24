@@ -105,6 +105,15 @@ await pull(store.sort.RECENT, 'recent');
 await pull(store.sort.HELPFUL, 'helpful');
 
 all.sort((a, b) => new Date(b.date) - new Date(a.date));
+if (all.length === 0) {
+  const prev = path.join(OUT_DIR, 'ios-all-ratings.json');
+  const fallback = fs.existsSync(prev) ? prev : path.join(OUT_DIR, 'internal/seeddata/ios.json');
+  if (fs.existsSync(fallback)) {
+    console.error('iOS public API returned 0 reviews — keeping previous file', fallback);
+    process.exit(0);
+  }
+  throw new Error('Fetched 0 iOS reviews and no previous seed is available.');
+}
 const byScore = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 for (const r of all) {
   if (byScore[r.score] != null) byScore[r.score]++;

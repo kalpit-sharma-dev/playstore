@@ -25,7 +25,7 @@ window.__BASE_PATH__ = document.documentElement.getAttribute("data-base-path") |
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="error-banner">Failed to load dashboard data: '
       + String(err).replace(/</g,'&lt;') + '</div>');
-    DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], happyWords: [], iosWords: [], iosHappyWords: [], versions: [], iosVersions: [], iosThemes: [], iosHappyThemes: [], combined: { primaryCounts: [], weeklyVolume: [], happyCounts: [] }, byRating: {}, sentiment: { happy: {}, issues: {}, mixed: {}, byScore: {} }, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
+    DATA = { meta: { androidTotal: 0, iosTotal: 0, byScore: {}, androidByScore: {}, iosByScore: {} }, reviews: [], crossPlatform: {}, issueDetails: [], fixPlan: [], insights: [], words: [], happyWords: [], iosWords: [], iosHappyWords: [], versions: [], iosVersions: [], iosThemes: [], iosHappyThemes: [], combined: { primaryCounts: [], weeklyVolume: [], happyCounts: [] }, byRating: {}, sentiment: { happy: {}, issues: {}, mixed: {}, byScore: {} }, pulse: {}, lengthBuckets: { all: {} }, signalLexicon: [], months: [] };
   }
   const m = DATA.meta || {};
   const x = DATA.crossPlatform || {};
@@ -113,6 +113,24 @@ document.getElementById('metaChips').innerHTML = [
   ['Android package', m.appId],
   ['iOS app id', m.iosAppId],
 ].map(([k,v]) => `<span class="chip">${esc(k)}: <strong>${esc(v)}</strong></span>`).join('');
+
+/* Pulse KPIs */
+(function renderPulse(){
+  const p = DATA.pulse || m.pulse || {};
+  const worst = p.worstVersion || {};
+  const el = document.getElementById('pulseKpis');
+  if (!el) return;
+  el.innerHTML = [
+    { label: 'Avg rating (window)', value: (p.avgRating ?? '—'), sub: `Android ${p.androidAvg ?? '—'} · iOS ${p.iosAvg ?? '—'}`, cls: 'accent' },
+    { label: 'NPS-like gap', value: (p.npsLike ?? 0), sub: `${p.happyPct ?? 0}% happy − ${p.issuePct ?? 0}% issues`, cls: (p.npsLike||0) >= 0 ? 'teal' : 'danger' },
+    { label: 'P0 share of issues', value: (p.p0ShareOfIssues ?? 0) + '%', sub: `${Number(p.p0IssueCount||0).toLocaleString()} login/crash/network`, cls: 'danger' },
+    { label: 'Unanswered 1★–2★', value: (p.unansweredPct ?? 0) + '%', sub: `${Number(p.unansweredIssues||0).toLocaleString()} with no developer reply`, cls: 'android' },
+    { label: 'Issue comments', value: Number(p.issueCount||0).toLocaleString(), sub: `${p.issuePct ?? 0}% of all ratings`, cls: 'danger' },
+    { label: 'Happy comments', value: Number(p.happyCount||0).toLocaleString(), sub: `${p.happyPct ?? 0}% of all ratings`, cls: 'teal' },
+    { label: 'Reply rate (Android)', value: (p.replyPct ?? '—') + '%', sub: `Generic template ${p.genericReplyPct ?? '—'}%`, cls: 'ios' },
+    { label: 'Riskiest Android version', value: worst.version ? ('v' + worst.version) : '—', sub: worst.version ? `${worst.issueRate}% issue rate · ${worst.count} reviews` : 'Need ≥25 reviews/version', cls: 'accent' },
+  ].map(s => `<div class="stat ${s.cls}"><div class="label">${esc(s.label)}</div><div class="value u-fs-155">${esc(s.value)}</div><div class="sub">${esc(s.sub)}</div></div>`).join('');
+})();
 
 /* Trend / regression alerts */
 (function renderAlerts(){
@@ -522,9 +540,11 @@ function renderIssues() {
           <h3 class="issue-title">${esc(issue.name)}</h3>
           <p class="issue-summary">${esc(issue.summary)}</p>
           <div class="issue-meta">
-            <span class="badge android">Android</span>
             <span class="badge ${issue.severity}">${issue.severity}</span>
+            <span class="badge android">Android ${issue.androidCount ?? '—'}</span>
+            <span class="badge ios">iOS ${issue.iosCount ?? '—'}</span>
             <span class="badge neutral">Owner: ${esc(issue.ownerHint)}</span>
+            <span class="badge neutral">Impact ${issue.impact ?? '—'}</span>
             <span class="badge neutral">1★ ${issue.oneStar}</span>
             <span class="badge neutral">2★ ${issue.twoStar}</span>
           </div>
@@ -538,11 +558,11 @@ function renderIssues() {
         </div>
       </div>
       <div class="issue-body">
-        <div class="faint u-p-12-0-4">Android primary-tagged comments (${issue.reviews.length})</div>
+        <div class="faint u-p-12-0-4">Primary-tagged comments (${issue.reviews.length})</div>
         ${slice.map(r => `
           <div class="review">
             <div class="review-top">
-              ${PLAT('android')}
+              ${PLAT(r.platform || 'android')}
               ${STAR(r.score)}
               <span class="faint">${esc(r.date)}</span>
               <span class="faint">${esc(r.userName)}</span>
@@ -586,7 +606,7 @@ document.getElementById('issueList').addEventListener('click', (e) => {
 });
 document.getElementById('expandAll').addEventListener('click', () => {
   DATA.issueDetails.forEach(i => { issueState[i.id] = { open: true, shown: issueState[i.id]?.shown || PAGE }; });
-  renderIssues(); toast('Expanded Android issues');
+  renderIssues(); toast('Expanded all issues');
 });
 document.getElementById('collapseAll').addEventListener('click', () => {
   DATA.issueDetails.forEach(i => { issueState[i.id] = { open: false, shown: issueState[i.id]?.shown || PAGE }; });
@@ -599,10 +619,12 @@ document.getElementById('playbookList').innerHTML = DATA.fixPlan.map(f => `
   <article class="playbook-card" id="${esc(f.id)}">
     <div class="issue-meta u-mb-8">
       <span class="badge ${f.priority}">${f.priority}</span>
-      <span class="badge android">Android-sized</span>
+      <span class="badge neutral">Impact ${f.impact ?? '—'}</span>
+      <span class="badge android">Android ${f.androidCount ?? f.reviews}</span>
+      <span class="badge ios">iOS ${f.iosCount ?? 0}</span>
       <span class="badge neutral">${esc(f.theme)}</span>
       <span class="badge neutral">${f.reviews} primary reviews</span>
-      <a class="badge neutral" href="#issue-${esc(f.issueId||'')}">Android issue</a>
+      <a class="badge neutral" href="#issue-${esc(f.issueId||'')}">Issue detail</a>
     </div>
     <h3>${esc(f.title)}</h3>
     <div class="detail-cols">
@@ -631,7 +653,9 @@ document.getElementById('fixList').innerHTML = DATA.fixPlan.map(f => `
   <div class="fix">
     <div class="issue-meta u-mb-8">
       <span class="badge ${f.priority}">${f.priority}</span>
-      <span class="badge android">Android-sized</span>
+      <span class="badge neutral">Impact ${f.impact ?? '—'}</span>
+      <span class="badge android">Android ${f.androidCount ?? f.reviews}</span>
+      <span class="badge ios">iOS ${f.iosCount ?? 0}</span>
       <span class="badge neutral">${esc(f.theme)}</span>
       <a class="badge neutral" href="#${esc(f.id)}">Playbook</a>
     </div>
@@ -870,7 +894,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const sections = ['overview','versions','compare','android','ios','playbook','explorer'];
+const sections = ['overview','pulse','sentiment','playbook','android','ios','compare','versions','explorer'];
 const navLinks = [...document.querySelectorAll('#navLinks a')];
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {

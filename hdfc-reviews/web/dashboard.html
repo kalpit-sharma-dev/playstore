@@ -13,12 +13,13 @@
     <div class="u-flex">
       <div class="nav-links" id="navLinks">
         <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#pulse" data-nav="overview">Pulse</a>
         <a href="#sentiment" data-nav="overview">Happy / Issues</a>
+        <a href="#playbook" data-nav="playbook">What to fix</a>
         <a href="#android" data-nav="android">Android</a>
         <a href="#ios" data-nav="ios">iOS</a>
         <a href="#compare" data-nav="compare">Compare</a>
         <a href="#versions" data-nav="versions">Versions</a>
-        <a href="#playbook" data-nav="playbook">Fix playbook</a>
         <a href="#explorer" data-nav="explorer">Explorer</a>
       </div>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Light</button>
@@ -55,6 +56,18 @@
 
   <div id="alertBanner" class="alert-banner u-hidden" aria-live="polite"></div>
 
+  <section class="section" id="pulse">
+    <div class="section-head">
+      <div>
+        <div class="platform-tag shared">Pulse</div>
+        <h2>What the store is saying</h2>
+        <p>Window-level health: rating quality, promoter vs detractor gap, P0 share, and unanswered complaints.</p>
+      </div>
+    </div>
+    <div class="grid grid-4" id="pulseKpis"></div>
+    <div class="grid grid-3" id="insightGrid"></div>
+  </section>
+
   <div class="lane-grid" id="platformLanes"></div>
 
   <section class="section" id="sentiment">
@@ -88,48 +101,34 @@
     </div>
   </section>
 
-  <section class="section" id="versions">
+  <section class="section" id="playbook">
     <div class="section-head">
       <div>
-        <div class="platform-tag shared">Metadata coverage</div>
-        <h2>App version &amp; device model</h2>
-        <p>What we have from public feeds today, and what still needs Play Console credentials.</p>
+        <div class="platform-tag shared">What to fix</div>
+        <h2>Fix playbook</h2>
+        <p>Ranked by impact = volume × severity × 1★ share. Combined Android + iOS 1★/2★ comments.</p>
       </div>
     </div>
-    <div class="panel meta-panel">
-      <div class="coverage-grid" id="coverageCards"></div>
-      <p class="muted" id="deviceNote"></p>
-    </div>
-    <div class="grid grid-2">
-      <div class="panel android-panel">
-        <h3>Top Android app versions</h3>
-        <div class="bars" id="androidVersionBars"></div>
-      </div>
-      <div class="panel ios-panel">
-        <h3>Top iOS app versions</h3>
-        <div class="bars" id="iosVersionOverviewBars"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="compare">
+    <div class="playbook-grid" id="playbookList"></div>
     <div class="section-head">
       <div>
-        <div class="platform-tag shared">Cross-platform</div>
-        <h2>Android vs iOS compare</h2>
-        <p>Same window, side-by-side theme pressure — use this to prioritize shared reliability work.</p>
+        <h2 class="subhead">Assignable backlog</h2>
+        <p>Start at the top — highest impact first.</p>
       </div>
     </div>
-    <div class="grid grid-3" id="compareKpis"></div>
-    <div class="panel">
-      <div class="compare-head">
-        <div>Theme</div>
-        <div class="col-android">Android</div>
-        <div class="col-ios">iOS</div>
+    <div id="fixList"></div>
+    <div class="section-head">
+      <div>
+        <h2 class="subhead">All issues in detail</h2>
+        <p>Every primary-tagged 1★/2★ review, grouped by issue across both platforms.</p>
       </div>
-      <div id="compareThemes"></div>
+      <div class="toolbar toolbar-flush">
+        <div class="chips" id="severityChips"></div>
+        <button class="btn" id="expandAll" type="button">Expand all</button>
+        <button class="btn" id="collapseAll" type="button">Collapse all</button>
+      </div>
     </div>
-    <div class="grid grid-3" id="insightGrid"></div>
+    <div id="issueList"></div>
   </section>
 
   <section class="section" id="android" data-platform="android">
@@ -178,18 +177,6 @@
       <div id="androidEnrich"></div>
       <div id="playConsoleStatus"></div>
     </div>
-    <div class="section-head">
-      <div>
-        <h2 class="subhead">Android issues in detail</h2>
-        <p>Every primary-tagged Android review, grouped by issue.</p>
-      </div>
-      <div class="toolbar toolbar-flush">
-        <div class="chips" id="severityChips"></div>
-        <button class="btn" id="expandAll" type="button">Expand all</button>
-        <button class="btn" id="collapseAll" type="button">Collapse all</button>
-      </div>
-    </div>
-    <div id="issueList"></div>
   </section>
 
   <section class="section" id="ios" data-platform="ios">
@@ -219,22 +206,47 @@
     </div>
   </section>
 
-  <section class="section" id="playbook">
+  <section class="section" id="compare">
     <div class="section-head">
       <div>
-        <div class="platform-tag shared">Shared fix backlog</div>
-        <h2>Fix playbook</h2>
-        <p>Root causes, verification, done-when, telemetry, and evidence — primarily sized from Android volume, validated against iOS themes.</p>
+        <div class="platform-tag shared">Cross-platform</div>
+        <h2>Android vs iOS compare</h2>
+        <p>Same window, side-by-side theme pressure — use this to prioritize shared reliability work.</p>
       </div>
     </div>
-    <div class="playbook-grid" id="playbookList"></div>
+    <div class="grid grid-3" id="compareKpis"></div>
+    <div class="panel">
+      <div class="compare-head">
+        <div>Theme</div>
+        <div class="col-android">Android</div>
+        <div class="col-ios">iOS</div>
+      </div>
+      <div id="compareThemes"></div>
+    </div>
+  </section>
+
+  <section class="section" id="versions">
     <div class="section-head">
       <div>
-        <h2 class="subhead">Fix plan backlog</h2>
-        <p>Assignable actions — start with P0 reliability.</p>
+        <div class="platform-tag shared">Metadata coverage</div>
+        <h2>App version &amp; device model</h2>
+        <p>What we have from public feeds today, and what still needs Play Console credentials.</p>
       </div>
     </div>
-    <div id="fixList"></div>
+    <div class="panel meta-panel">
+      <div class="coverage-grid" id="coverageCards"></div>
+      <p class="muted" id="deviceNote"></p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel android-panel">
+        <h3>Top Android app versions</h3>
+        <div class="bars" id="androidVersionBars"></div>
+      </div>
+      <div class="panel ios-panel">
+        <h3>Top iOS app versions</h3>
+        <div class="bars" id="iosVersionOverviewBars"></div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="explorer">
