@@ -73,6 +73,15 @@ func TestBuildDashboardAllRatingsSentiment(t *testing.T) {
 	}
 }
 
+func TestCategorizeOpenAndSlowly(t *testing.T) {
+	if got := categorize("Never even open application"); got[0] != "crash_stability" {
+		t.Fatalf("open case got %v", got)
+	}
+	if got := categorize("app good but working very slowly"); got[0] != "network_errors" {
+		t.Fatalf("slowly case got %v", got)
+	}
+}
+
 func min(a, b int) int {
 	if a < b {
 		return a

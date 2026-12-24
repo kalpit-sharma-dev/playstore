@@ -3,8 +3,32 @@
   "appId": 6504402552,
   "title": "HDFC Bank App: Banking & Cards",
   "bundleId": "com.hdfcbank.ios.now",
-  "score": 4.75929,
+  "score": 4.75928,
   "reviews": [
+    {
+      "id": "14947858695",
+      "platform": "ios",
+      "userName": "Santa Manicka",
+      "date": "2026-12-23T05:11:51.000Z",
+      "score": 5,
+      "title": "Many features",
+      "text": "All work seamlessly",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
+    {
+      "id": "14944550611",
+      "platform": "ios",
+      "userName": "Kumar@231",
+      "date": "2026-12-22T10:27:02.000Z",
+      "score": 2,
+      "title": "ASBA",
+      "text": "Hdfc one of the leading bank in india but still Asba facility is not available in his mobile banking , Some small finance bank give this facility but hdfc no😒 need more improvement.",
+      "version": "11.1.0",
+      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
+      "source": "ios-in-recent"
+    },
     {
       "id": "14940156760",
       "platform": "ios",
@@ -5982,30 +6006,6 @@
       "source": "ios-in-recent"
     },
     {
-      "id": "14228767176",
-      "platform": "ios",
-      "userName": "Po@67",
-      "date": "2026-06-26T14:00:50.000Z",
-      "score": 5,
-      "title": "Bank",
-      "text": "Very good experience",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
-      "id": "14228611884",
-      "platform": "ios",
-      "userName": "ljpursufxu t FB j Gil",
-      "date": "2026-06-26T13:17:57.000Z",
-      "score": 5,
-      "title": "Great UX",
-      "text": "Simple app",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-recent"
-    },
-    {
       "id": "14223869655",
       "platform": "ios",
       "userName": "Jacky Kapadia",
@@ -6136,30 +6136,6 @@
       "version": "10.0.2",
       "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
       "source": "ios-in-helpful"
-    },
-    {
-      "id": "14151721021",
-      "platform": "ios",
-      "userName": "Subho_1991",
-      "date": "2026-06-06T18:38:28.000Z",
-      "score": 2,
-      "title": "Cards section",
-      "text": "Even though all the bank apps are providing virtual cards in their bank apps somehow hdfc always comes up with new apps devoid of these important features. We have to either carry our cards else there is no possibility of retrieving cards info. Please fire ur PM or download icici bank or axis bank mobile apps to see how an interface should look like.",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
-    },
-    {
-      "id": "14151162158",
-      "platform": "ios",
-      "userName": "Mahender Swamy Boddula",
-      "date": "2026-06-06T15:43:12.000Z",
-      "score": 2,
-      "title": "Don’t force to update until it’s mandatory.",
-      "text": "Please don’t force customer to update the app. Because any customer never use more than 20% of functionalities of the existing app. The app size is growing day by day which is not required to customer & its burden to mobile memory. I can write lot of things as a feedback I don’t have time.",
-      "version": "10.0.2",
-      "url": "https://itunes.apple.com/in/review?id=6504402552&type=Purple%20Software",
-      "source": "ios-in-helpful"
     }
   ],
   "version": "11.1.0",
@@ -6167,8 +6143,8 @@
   "updated": "2026-09-10T07:25:32Z",
   "country": "in",
   "days": 200,
-  "cutoffISO": "2026-06-06T04:31:00.883Z",
-  "fetchedAt": "2026-12-23T04:31:09.847Z",
+  "cutoffISO": "2026-06-07T12:33:30.359Z",
+  "fetchedAt": "2026-12-24T12:33:39.931Z",
   "ratingsIncluded": [
     1,
     2,
@@ -6176,13 +6152,13 @@
     4,
     5
   ],
-  "count": 513,
+  "count": 511,
   "byScore": {
     "1": 253,
-    "2": 25,
+    "2": 24,
     "3": 34,
     "4": 31,
-    "5": 170
+    "5": 169
   },
   "apiNote": "Apple public Customer Reviews API returns max 10 pages (≈500 reviews) per sort. Combined mostRecent + mostHelpful, deduped, all star ratings 1★–5★ within 200 days. Not a full private App Store Connect export."
 }

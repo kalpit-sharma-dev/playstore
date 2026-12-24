@@ -65,7 +65,7 @@
   --bg-glow-c: rgba(61, 220, 132, 0.05);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
   font-family: var(--font-body);
