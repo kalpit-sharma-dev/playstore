@@ -276,14 +276,12 @@ func (s *Server) RefreshNow() error {
 	if err != nil {
 		errs = append(errs, "ios: "+err.Error())
 		s.logger.Printf("ios fetch failed: %v", err)
+	} else if ios == nil || len(ios.Reviews) == 0 {
+		s.logger.Printf("ios fetch returned 0 reviews — keeping previous in-memory iOS set")
 	} else if _, err := s.store.MergeReviews("ios", ios.Reviews, ios); err != nil {
 		errs = append(errs, "ios save: "+err.Error())
 	} else {
-		note := ""
-		if ios != nil {
-			note = ios.APINote
-		}
-		s.logger.Printf("ios refresh ok count=%d note=%q", len(ios.Reviews), note)
+		s.logger.Printf("ios refresh ok count=%d note=%q", len(ios.Reviews), ios.APINote)
 	}
 
 	var fetchErr error

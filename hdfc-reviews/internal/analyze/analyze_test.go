@@ -60,6 +60,17 @@ func TestBuildDashboardAllRatingsSentiment(t *testing.T) {
 	if len(themes) == 0 {
 		t.Fatal("expected happy themes")
 	}
+	pulse, _ := dash["pulse"].(map[string]any)
+	if pulse == nil {
+		t.Fatal("expected pulse metrics")
+	}
+	if pulse["combinedTotal"].(int) != 7 {
+		t.Fatalf("combinedTotal=%v", pulse["combinedTotal"])
+	}
+	issuesList, _ := dash["issueDetails"].([]map[string]any)
+	if len(issuesList) == 0 {
+		t.Fatal("expected combined issue details")
+	}
 }
 
 func min(a, b int) int {

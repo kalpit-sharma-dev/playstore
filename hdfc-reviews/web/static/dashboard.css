@@ -303,6 +303,8 @@ body.view-ios .lane-grid .lane.android { opacity: 0.35; filter: grayscale(0.4); 
   row-gap: 20px;
 }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
+#pulseKpis { margin-bottom: 20px; }
+#pulse .insight { min-height: 100%; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 /* Stack rhythm previously set via inline margin-* (blocked by CSP) */

@@ -127,11 +127,16 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 	all := append(append([]store.Review{}, aReviews...), iReviews...)
 	sort.Slice(all, func(i, j int) bool { return all[i].Date > all[j].Date })
 
-	// Fix plan / issues stay focused on painful 1★/2★ feedback
-	issues := buildIssues(aLow)
+	// Issues / fix plan stay focused on painful 1★/2★ feedback, now combined Android+iOS.
+	lowAll := append(append([]store.Review{}, aLow...), iLow...)
+	issues := buildIssues(lowAll)
+	stampIssuePlatforms(issues, lowAll)
+	attachImpact(issues)
 	fixPlan := buildFixPlan(issues)
-	insights := buildInsights(issues, len(aLow))
+	insights := buildInsights(issues, len(lowAll), aReviews, iReviews)
 	sentiment := buildSentiment(aReviews, iReviews, aHappy, iHappy, aLow, iLow, aMixed, iMixed)
+	replies := replyStats(aReviews)
+	pulse := buildPulse(aReviews, iReviews, aLow, iLow, issues, replies)
 
 	aBy := scoreByMap(aReviews)
 	iBy := scoreByMap(iReviews)
@@ -167,7 +172,8 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 		"generatedLabel":  time.Now().In(time.FixedZone("IST", 19800)).Format("2/1/2006, 3:04:05 pm") + " IST",
 		"note":            "Public store feeds 1★–5★ + optional imported data. Fix plan sized from 1★/2★. Device model requires Play Console.",
 		"iosApiNote":      pick(ios, func(b *store.ReviewBundle) string { return b.APINote }, ""),
-		"slowPct":         pctMention(aLow, `(?i)\bslow\b|\bloading\b`),
+		"slowPct":         pctMention(lowAll, `(?i)\bslow\b|\bloading\b`),
+		"pulse":           pulse,
 		"range":           rangeKey,
 		"rangeLabel":      label,
 		"month":           month,
@@ -181,7 +187,7 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 			"themes":           themeCounts(aLow),
 			"happyThemes":      praiseThemeCounts(aHappy),
 			"versions":         versionTop(aReviews, 12),
-			"developerReplies": replyStats(aReviews),
+			"developerReplies": replies,
 		},
 		"ios": map[string]any{
 			"count":       len(iReviews),
@@ -221,6 +227,7 @@ func BuildDashboard(android, ios *store.ReviewBundle, rangeKey, month string) ma
 	return map[string]any{
 		"meta":           meta,
 		"combined":       map[string]any{"primaryCounts": themeCounts(aLow), "weeklyVolume": weekly(aReviews), "happyCounts": praiseThemeCounts(aHappy)},
+		"pulse":          pulse,
 		"byRating":       byRating,
 		"sentiment":      sentiment,
 		"insights":       insights,
@@ -474,46 +481,68 @@ func buildIssues(reviews []store.Review) []map[string]any {
 }
 
 func buildFixPlan(issues []map[string]any) []map[string]any {
-	want := []string{"network_errors", "login_auth", "crash_stability", "update_install", "cards", "upi_payments", "ux_performance"}
-	byID := map[string]map[string]any{}
-	for _, is := range issues {
-		byID[is["id"].(string)] = is
-	}
+	ranked := append([]map[string]any{}, issues...)
+	sort.SliceStable(ranked, func(i, j int) bool {
+		return toFloat(ranked[i]["impact"]) > toFloat(ranked[j]["impact"])
+	})
 	out := []map[string]any{}
-	for _, id := range want {
-		is := byID[id]
-		if is == nil {
+	for _, is := range ranked {
+		id, _ := is["id"].(string)
+		if id == "" || id == "other" {
+			continue
+		}
+		n, _ := is["primaryCount"].(int)
+		if n == 0 {
 			continue
 		}
 		out = append(out, map[string]any{
 			"id": "fix-" + id, "issueId": id, "priority": is["severity"], "theme": is["name"],
-			"title": is["name"], "reviews": is["primaryCount"],
+			"title": is["name"], "reviews": n, "impact": is["impact"],
+			"androidCount": is["androidCount"], "iosCount": is["iosCount"],
 			"rootCauses": is["rootCauses"], "howToVerify": is["howToVerify"],
 			"telemetry": is["telemetry"], "evidence": is["evidence"],
+			"ownerHint": is["ownerHint"],
 			"actions": [][]string{
-				{is["ownerHint"].(string), "Investigate and ship fix", "Metric improves for 2 release cycles"},
-				{"QA", "Verify critical journeys", "No P0 repro on latest build"},
+				{fmtString(is["ownerHint"]), "Ship a measurable fix for this theme", "Theme share drops for 2 release cycles"},
+				{"QA", "Verify critical journeys on latest build", "No P0 repro on current store version"},
 			},
 		})
+		if len(out) >= 8 {
+			break
+		}
 	}
 	return out
 }
 
-func buildInsights(issues []map[string]any, total int) []map[string]any {
+func buildInsights(issues []map[string]any, total int, aReviews, iReviews []store.Review) []map[string]any {
 	find := func(id string) map[string]any {
 		for _, is := range issues {
 			if is["id"] == id {
 				return is
 			}
 		}
-		return map[string]any{"pctPrimary": 0}
+		return map[string]any{"pctPrimary": 0, "name": id, "primaryCount": 0, "impact": 0}
 	}
 	net, login, crash := find("network_errors"), find("login_auth"), find("crash_stability")
 	rel := toFloat(net["pctPrimary"]) + toFloat(login["pctPrimary"]) + toFloat(crash["pctPrimary"])
+	topName := "issues"
+	topN := 0
+	if len(issues) > 0 {
+		topName = fmtString(issues[0]["name"])
+		if n, ok := issues[0]["primaryCount"].(int); ok {
+			topN = n
+		}
+	}
+	iosLow := 0
+	for _, r := range iReviews {
+		if r.Score <= 2 {
+			iosLow++
+		}
+	}
 	return []map[string]any{
-		{"title": "Reliability still blocks the funnel", "body": "Network, crash, and login remain the dominant primary themes (" + trimFloat(rel) + "% combined). Fix open → login before feature polish."},
-		{"title": "Version-tagged complaints concentrate on latest builds", "body": "Use the Versions section and explorer version filter to isolate regressions by release."},
-		{"title": "Same themes appear on iOS", "body": "Treat login/crash/network as shared mobile platform work, not Android-only."},
+		{"title": "Fix the highest-impact reliability theme first", "body": topName + " is the top ranked issue (" + strconv.Itoa(topN) + " primary 1★/2★ comments). Network, crash, and login together are " + trimFloat(rel) + "% of the issue set."},
+		{"title": "Unblock open → login before feature polish", "body": "Customers who cannot open or sign in never reach UPI, cards, or statements. Treat crash, network, and login as one funnel."},
+		{"title": "iOS shows the same pain on a smaller sample", "body": "Public iOS reviews in this window include " + strconv.Itoa(iosLow) + " issue comments. Shared mobile work beats platform-only patches. Device/OS still needs Console credentials."},
 	}
 }
 
